@@ -643,6 +643,8 @@ button.chip:active { background: rgba(255,255,255,.12); }
   margin: -10px -16px 0; padding: 30px 16px 40px;
   -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.12) 12px, rgba(0,0,0,.4) 26px, rgba(0,0,0,.75) 42px, #000 58px);
           mask-image: linear-gradient(180deg, transparent 0, rgba(0,0,0,.12) 12px, rgba(0,0,0,.4) 26px, rgba(0,0,0,.75) 42px, #000 58px); }
+/* empty day: nothing scrolls, so no top fade; Chrome on Android painted the masked layer with a lemon band under the button */
+.day-ex-blk:has(#day-empty:not([hidden])) { -webkit-mask-image: none; mask-image: none; }
 .day-ex-blk::-webkit-scrollbar { display: none; }
 .day-ex-blk > * + * { margin-top: 12px; }
 
