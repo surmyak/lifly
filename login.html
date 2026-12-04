@@ -49,9 +49,16 @@ body { background: var(--page); color: var(--fg); font-family: var(--sys); margi
 }
 /* home-screen app: in iOS standalone 100dvh comes out shorter than the screen and a strip showed at the bottom; pin the stage to all four edges instead */
 @media (max-width: 500px) and (display-mode: standalone) {
-  html, body { height: 100%; }
-  .stage { position: fixed; inset: 0; height: auto; }
+  html, body { height: var(--app-h, 100%); }
+  .stage { position: fixed; top: 0; left: 0; right: 0; bottom: auto; height: var(--app-h, 100%); }
 }
+/* pages scroll up and down only: a photo or header wider than the screen let a finger drag the whole page sideways on iPhone
+   (chip rows keep their own sideways scroll) */
+.home, .page, .day-ex-blk, .lib-list, .exc-page, .ex-list, .rec-body { overflow-x: hidden; }
+html, body { overscroll-behavior: none; }
+/* Home greeting scrolls away with the page (owner, 2026-12-04); the soft top band fades in instead, as on the photo screens */
+.home-head { position: relative !important; top: auto !important; }
+.home-head::before { display: none !important; }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 
 .screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #030204; overflow: hidden; overflow: clip; transition: transform .38s cubic-bezier(.2,.8,.2,1), opacity .3s; }
@@ -1533,6 +1540,7 @@ input, textarea { caret-color: var(--accent); }
     <!-- Home -->
     <section class="screen off-right" id="s-home">
       <div class="auth-glow" aria-hidden="true"></div>
+      <div class="top-blur" aria-hidden="true"></div>
       <div class="home">
         <header class="home-head">
           <button type="button" class="home-avatar glass" id="home-avatar" aria-label="Профіль"></button>
@@ -1966,6 +1974,13 @@ input, textarea { caret-color: var(--accent); }
 <script src="data/exercises.js"></script>
 <script>
 // Desktop preview: scale the whole phone (390x844 + 10px ring) to fit the window, never stretch or squash it.
+// iPhone home-screen app: under a see-through status bar iOS makes the page one status bar shorter than the screen,
+// so 100dvh and a fixed bottom left a strip at the bottom. The app takes the screen's own height there.
+(function fullHeight() {
+  if (!navigator.standalone) return;
+  const set = () => document.documentElement.style.setProperty('--app-h', Math.max(screen.height, window.innerHeight) + 'px');
+  set(); window.addEventListener('resize', set); window.addEventListener('orientationchange', set);
+})();
 // iPhone keyboard: Safari does not shrink the page when the keyboard opens, it only shrinks the visual viewport, so a
 // bottom sheet stayed under the keyboard. --kb is the keyboard height; open sheets ride up by it.
 (function keyboardLift() {
@@ -3598,7 +3613,7 @@ paintBody();
   new MutationObserver(ms => ms.forEach(m => { const t = m.target.nodeType === 3 ? m.target.parentElement : m.target; if (t) run(t.closest?.(SEL) || t); })).observe(document.body, { childList: true, subtree: true, characterData: true });
 })();
 // photo screens: fade the top blur band in as the page scrolls (0 → 1 over the first 90px)
-document.querySelectorAll('.top-blur').forEach(b => { const pg = b.parentElement.querySelector('.page'); if (!pg) return;
+document.querySelectorAll('.top-blur').forEach(b => { const pg = b.parentElement.querySelector('.page, .home'); if (!pg) return;
   const upd = () => { b.style.opacity = Math.min(1, pg.scrollTop / 90); }; pg.addEventListener('scroll', upd, { passive: true }); upd(); });
 // Home: the same for the band under the pinned greeting (0 → 1 over the first 40px)
 (() => { const h = document.querySelector('.home-head'), sc = h && h.closest('.home'); if (!sc) return;
