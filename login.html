@@ -3,8 +3,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Training Log">
-<title>Training Log — вхід</title>
+<meta name="apple-mobile-web-app-title" content="Lifly">
+<title>Lifly — вхід</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&display=swap">
 <style>
@@ -3427,7 +3427,7 @@ $('u-export').onclick = () => {
   const data = { app: 'training-log', version: 1, at: new Date().toISOString(), name: nameIn.value.trim(), gender, body, lang,
     programs: progs.map(p => ({ ...p, eq: [...(p.eq || [])] })), activeId, records: RECORDS };
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
-  a.download = `training-log-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  a.download = `lifly-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(UPL().exported);
 };
 $('u-import').onclick = () => $('u-import-file').click();
