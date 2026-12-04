@@ -771,7 +771,9 @@ button.chip:active { background: rgba(255,255,255,.12); }
 .exc-remove svg { width: 17px; height: 17px; }
 .exc-foot { position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 3; }
 .exc-foot::before { content: ""; position: absolute; left: -16px; right: -16px; bottom: -40px; height: 140px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(18,18,19,0) 0%, rgba(18,18,19,.85) 55%, #121213 100%); }
-@media (max-width: 500px) { .exc-page { padding-top: 70px; } .exc-media { margin-top: -70px; } .exc-foot { bottom: 16px; } }
+@media (max-width: 500px) { .exc-page { padding-top: 70px; } .exc-media { margin-top: -70px; } .exc-foot { bottom: max(34px, calc(env(safe-area-inset-bottom) + 12px)); } }
+/* phone: floating main buttons (exercise card, library) sit at the same height as the tab bar */
+@media (max-width: 500px) { .lib-foot { bottom: max(34px, calc(env(safe-area-inset-bottom) + 12px)); } }
 
 
 .stepper input { width: 52px; text-align: center; background: transparent; border: 0; outline: 0; color: var(--fg); font: 600 20px var(--display); font-variant-numeric: tabular-nums; padding: 0; }
