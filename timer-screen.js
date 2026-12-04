@@ -87,13 +87,47 @@ function frame(animate = false) {
   tm.m?.set(left / dur(), animate);
   if (tm.st === 'run' && curScreen === 'timer') tm.raf = requestAnimationFrame(() => frame());
 }
+// sound when the time is up: three short soft tones made in the page (no sound file). Safari only lets a page play
+// sound after a tap, so the Start tap wakes the audio up. It plays while the app is open and the screen is on;
+// with the screen locked or the app in the background iPhone keeps web apps silent, and the silent switch mutes it.
+let actx = null;
+function wakeAudio() {
+  try {
+    actx ||= new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === 'suspended') actx.resume();
+    const s = actx.createBufferSource(); s.buffer = actx.createBuffer(1, 1, 22050); s.connect(actx.destination); s.start(0);
+  } catch {}
+}
+function chime() {
+  if (!actx) return;
+  try {
+    actx.resume?.();
+    const t0 = actx.currentTime + 0.03;
+    [[0, 880], [0.3, 880], [0.6, 1175]].forEach(([d, f]) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + d);
+      g.gain.exponentialRampToValueAtTime(0.45, t0 + d + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + (d === 0.6 ? 0.5 : 0.22));
+      o.connect(g).connect(actx.destination); o.start(t0 + d); o.stop(t0 + d + 0.55);
+    });
+  } catch {}
+}
 function finish() {
+  clearTimeout(tm.to);
+  const late = Date.now() - tm.end > 3000; // reopened long after the end: no sound out of the blue
   tm.st = 'done'; tm.left = 0; save();
-  try { navigator.vibrate?.([200, 100, 200]); } catch {}
+  if (!late) { chime(); try { navigator.vibrate?.([200, 100, 200]); } catch {} }
+  if (!late && curScreen !== 'timer') toast(T().done);
   paint();
 }
+// the end is caught even when another screen is open (the frame loop runs only on the timer screen)
+function watchEnd() {
+  clearTimeout(tm.to);
+  if (tm.st === 'run') tm.to = setTimeout(() => { if (tm.st === 'run' && Date.now() >= tm.end - 50) finish(); else watchEnd(); }, Math.max(0, tm.end - Date.now()) + 30);
+}
 // on the way back (screen unlocked, app reopened) the clock decides what happened meanwhile
-document.addEventListener('visibilitychange', () => { if (!document.hidden && curScreen === 'timer') frame(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (curScreen === 'timer') frame(); else if (tm.st === 'run' && Date.now() >= tm.end) finish(); else watchEnd(); });
 
 function toIdle(animate = true) { tm.st = 'idle'; tm.left = dur(); save(); paint(animate); }
 function openTimer() {
@@ -114,6 +148,7 @@ function main() {
   if (tm.st === 'idle' || tm.st === 'pause') { tm.end = Date.now() + (tm.st === 'idle' ? dur() : tm.left) * 1000; tm.st = 'run'; }
   else if (tm.st === 'run') { tm.left = Math.max(0, (tm.end - Date.now()) / 1000); tm.st = 'pause'; }
   else { tm.left = dur(); tm.end = Date.now() + dur() * 1000; tm.st = 'run'; tm.m?.set(1, true); }
+  wakeAudio(); watchEnd();
   save(); paint();
 }
 el('tm-main').onclick = () => { tm.m?.press(); main(); };
