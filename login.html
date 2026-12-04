@@ -1471,7 +1471,7 @@ input, textarea { caret-color: var(--accent); }
         </div>
         <input type="file" id="photo-input" accept="image/*" hidden>
         <label class="lbl" for="name" data-t="nameLbl">Ім'я</label>
-        <div class="field"><input id="name" type="text" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="Як до вас звертатись"></div>
+        <div class="field"><input id="name" type="text" maxlength="30" autocomplete="given-name" autocapitalize="words" enterkeyhint="done" placeholder="Як до вас звертатись"></div>
         <button type="button" class="btn primary" id="name-next" data-t="next" disabled>Далі</button>
       </div>
     </section>
@@ -1859,7 +1859,8 @@ input, textarea { caret-color: var(--accent); }
       <div class="stack" id="reset-form">
         <h3 id="sheet-title" data-t="resetTitle">Скинути пароль</h3>
         <p data-t="resetText">Надішлемо лист із посиланням. Задайте новий пароль і поверніться сюди.</p>
-        <div class="field"><input id="reset-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@mail.com" aria-label="Email"></div>
+        <div class="field" id="f-reset"><input id="reset-email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@mail.com" aria-label="Email"></div>
+        <p class="hint" id="reset-hint" aria-live="polite" hidden></p>
         <button type="button" class="btn primary" id="send" data-t="send">Надіслати лист</button>
       </div>
       <div class="stack" id="reset-done" hidden>
@@ -2012,7 +2013,7 @@ input, textarea { caret-color: var(--accent); }
 const T = {
   uk: { h1a:'Ваша програма.', h1b:'Ваш прогрес.', lead:'Дні та вправи в одному місці. Без порад, реклами й підписок.',
     langLbl:'Мова', langName:'Українська', create:'Створити акаунт', have:'У мене вже є акаунт', haveQ:'Уже є акаунт?', back:'Назад', forgot:'Забули пароль?',
-    inA:'З поверненням', inB:'Ваші дні, вправи й записи на місці', upA:'Новий акаунт', upB:'Хвилина — і можна починати', btnIn:'Увійти', btnUp:'Створити акаунт', pass:'Пароль', passPh:'Щонайменше 6 символів',
+    inA:'З поверненням', inB:'Ваші дні, вправи й записи на місці', upA:'Новий акаунт', upB:'Хвилина — і можна починати', btnIn:'Увійти', btnUp:'Створити акаунт', pass:'Пароль', passPh:'Щонайменше 6 символів', badEmail:'Перевірте адресу пошти', shortPass:'Пароль — щонайменше 6 символів',
     resetTitle:'Скинути пароль', resetText:'Надішлемо лист із посиланням. Задайте новий пароль і поверніться сюди.',
     send:'Надіслати лист', sentTitle:'Лист надіслано', ok:'Зрозуміло',
     sent: e => `Надіслали посилання на <b class="mail">${e}</b>. Відкрийте лист і задайте новий пароль.`, spamNote:'Листа немає? Гляньте в «Спамі».', resend:'Надіслати ще раз', resendIn: s => `Надіслати ще раз · 0:${String(s).padStart(2, '0')}`, resent:'Лист надіслано ще раз', accTitle:'Акаунт створено', accText: e => `Надіслали лист на <b class="mail">${e}</b>. Підтвердіть пошту, коли буде зручно: так ви зможете відновити пароль.`, accNext:'Далі',
@@ -2022,7 +2023,7 @@ const T = {
     genderTitle:'Ваша стать', genderCap:"Щоб мапа м'язів показувала правильний силует", female:'Жіноча', male:'Чоловіча', genderNote:'Можна змінити пізніше в профілі', nextBody:'Далі — про тіло (крок 3 з 3)', skippedBody:'Пропущено. Далі — про тіло' },
   en: { h1a:'Your program.', h1b:'Your progress.', lead:'Days and exercises in one place. No tips, ads or subscriptions.',
     langLbl:'Language', langName:'English', create:'Create account', have:'I already have an account', haveQ:'Already have an account?', back:'Back', forgot:'Forgot password?',
-    inA:'Welcome back', inB:'Your days, exercises and logs are waiting', upA:'New account', upB:'One minute and you are in', btnIn:'Sign in', btnUp:'Create account', pass:'Password', passPh:'At least 6 characters',
+    inA:'Welcome back', inB:'Your days, exercises and logs are waiting', upA:'New account', upB:'One minute and you are in', btnIn:'Sign in', btnUp:'Create account', pass:'Password', passPh:'At least 6 characters', badEmail:'Check the e-mail address', shortPass:'Password: at least 6 characters',
     resetTitle:'Reset password', resetText:'We will email you a link. Set a new password and come back here.',
     send:'Send email', sentTitle:'Email sent', ok:'Got it',
     sent: e => `We sent a link to <b class="mail">${e}</b>. Open the email and set a new password.`, spamNote:'No email? Check your spam folder.', resend:'Send again', resendIn: s => `Send again · 0:${String(s).padStart(2, '0')}`, resent:'Email sent again', accTitle:'Account created', accText: e => `We sent an email to <b class="mail">${e}</b>. Confirm your address when it suits you: it lets you reset your password.`, accNext:'Continue',
@@ -2049,7 +2050,7 @@ function render() {
   $('auth-a').textContent = mode === 'in' ? L().inA : L().upA;
   $('auth-b').textContent = mode === 'in' ? L().inB : L().upB;
   submit.innerHTML = busy ? '<span class="spinner"></span>' : (mode === 'in' ? L().btnIn : L().btnUp);
-  submit.disabled = busy;
+  submit.disabled = busy || !formOk();
   pass.placeholder = L().passPh;
   pass.autocomplete = mode === 'up' ? 'new-password' : 'current-password';
   $('forgot').hidden = mode === 'up';
@@ -2085,7 +2086,13 @@ function show(id) {
 function hideToastsExcept(keep) { ['toast', 'done-toast', 'day-toast'].forEach(id => { const el = $(id); if (el && el !== keep) el.classList.remove('show'); }); }
 let toastTimer = null;
 function toast(msg) { const t = $('toast'); hideToastsExcept(t); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
-function clearError() { hint.textContent = ''; hint.classList.remove('bad'); $('f-pass').classList.remove('bad'); }
+function clearError() { hint.textContent = ''; hint.classList.remove('bad'); $('f-pass').classList.remove('bad'); $('f-email').classList.remove('bad'); }
+// the form: the main button wakes up only when the address looks like one and the password is long enough
+// (6+ characters for a new account, anything for signing in); a mistake is named when the field is left
+const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)*\.[^\s@.]{2,}$/;
+const emailOk = v => EMAIL_RE.test(v.trim());
+const formOk = () => emailOk(email.value) && pass.value.length >= (mode === 'up' ? 6 : 1);
+const syncSubmit = () => { if (!busy) submit.disabled = !formOk(); };
 
 document.querySelectorAll('[data-flag]').forEach(el => { el.innerHTML = FLAG[el.dataset.flag]('opt-' + el.dataset.flag); });
 const langSheet = $('lang-sheet');
@@ -2095,20 +2102,30 @@ document.querySelectorAll('.lang-opt').forEach(b => b.onclick = () => { lang = b
 $('go-in').onclick = () => { mode = 'in'; clearError(); render(); show('auth'); };
 $('go-up').onclick = () => { mode = 'up'; clearError(); render(); show('auth'); };
 $('back').onclick = () => show('welcome');
-email.addEventListener('input', clearError);
-pass.addEventListener('input', clearError);
+// typing clears a shown mistake; autofill (iCloud Keychain, Google) may only fire change, so both are watched
+['input', 'change'].forEach(t => { email.addEventListener(t, () => { clearError(); syncSubmit(); }); pass.addEventListener(t, () => { clearError(); syncSubmit(); }); });
+email.addEventListener('blur', () => { if (email.value.trim() && !emailOk(email.value)) authError(L().badEmail, 'email'); });
+pass.addEventListener('blur', () => { if (mode === 'up' && pass.value && pass.value.length < 6 && !hint.classList.contains('bad')) authError(L().shortPass, 'pass'); });
 $('eye').onclick = () => { const s = pass.type === 'password'; pass.type = s ? 'text' : 'password'; $('eye').setAttribute('aria-label', s ? L().hide : L().show); };
 
 // sign-in and sign-up go to Firebase (cloud.js); without it (opened as a file) the prototype just walks on
-function authError(msg) { hint.textContent = msg; hint.classList.add('bad'); $('f-pass').classList.add('bad'); }
+// field: 'email', 'pass' or 'both' (wrong e-mail or password) — the red frame goes where the mistake is; none for network and the like
+function authError(msg, field) {
+  hint.textContent = msg; hint.classList.add('bad');
+  $('f-email').classList.toggle('bad', field === 'email' || field === 'both');
+  $('f-pass').classList.toggle('bad', field === 'pass' || field === 'both');
+}
 $('form').addEventListener('submit', async e => {
   e.preventDefault();
   if (busy) return;
+  // Enter on the keyboard submits too: the same checks as the button
+  if (!emailOk(email.value)) { authError(L().badEmail, 'email'); return; }
+  if (pass.value.length < (mode === 'up' ? 6 : 1)) { authError(mode === 'up' ? L().shortPass : L().passPh, 'pass'); return; }
   busy = true; render();
   if (!window.cloud) { await new Promise(r => setTimeout(r, 700)); busy = false; render(); if (mode === 'up') show('name'); else { home.hasProgram = true; paintHome(); show('home'); } return; }
   const err = await window.cloud.auth(mode, email.value.trim(), pass.value);
   busy = false; render();
-  if (err) { authError(err); return; }
+  if (err) { authError(err.msg || err, err.field); return; }
   pass.value = '';
   if (mode === 'up') { show('name'); setTimeout(() => openAccSheet(email.value.trim()), 380); return; }
   if (!nameIn.value.trim()) { show('name'); return; }
@@ -2118,7 +2135,13 @@ const escHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&
 function openAccSheet(addr) { $('acc-text').innerHTML = L().accText(escHTML(addr)); $('acc-sheet').classList.add('open'); scrim.classList.add('open'); }
 
 const sheet = $('sheet'), scrim = $('scrim'), rEmail = $('reset-email');
-$('forgot').onclick = () => { rEmail.value = email.value; $('reset-form').hidden = false; $('reset-done').hidden = true; sheet.classList.add('open'); scrim.classList.add('open'); };
+// reset sheet: the address is prefilled (from the form, or the signed-in account in the profile); «Send» waits for a real-looking address
+function openReset(addr) { rEmail.value = addr || ''; resetMsg(''); syncSend(); $('reset-form').hidden = false; $('reset-done').hidden = true; sheet.classList.add('open'); scrim.classList.add('open'); }
+function resetMsg(m) { $('reset-hint').textContent = m; $('reset-hint').hidden = !m; $('reset-hint').classList.toggle('bad', !!m); $('f-reset').classList.toggle('bad', !!m); }
+const syncSend = () => { $('send').disabled = !emailOk(rEmail.value); };
+['input', 'change'].forEach(t => rEmail.addEventListener(t, () => { resetMsg(''); syncSend(); }));
+rEmail.addEventListener('blur', () => { if (rEmail.value.trim() && !emailOk(rEmail.value)) resetMsg(L().badEmail); });
+$('forgot').onclick = () => openReset(email.value.trim());
 const closeSheet = () => { [sheet, langSheet, $('photo-sheet'), $('phsrc-sheet'), $('pick-sheet'), $('ex-sheet'), $('prog-sheet'), $('rec-sheet'), $('opt-sheet'), $('ph-sheet'), $('menu-sheet'), $('confirm-sheet'), $('acc-sheet')].forEach(x => x.classList.remove('open')); scrim.classList.remove('open'); };
 scrim.onclick = closeSheet; $('done').onclick = closeSheet; $('acc-next').onclick = closeSheet;
 // reset e-mail: «sent» state with the address, and a resend that waits 30 s between tries
@@ -2128,9 +2151,15 @@ function resendWait(s) {
   const tick = () => { b.disabled = s > 0; b.textContent = s > 0 ? L().resendIn(s) : L().resend; if (s-- <= 0) clearInterval(resendTimer); };
   tick(); resendTimer = setInterval(tick, 1000);
 }
-async function sendReset() { if (window.cloud) { const err = await window.cloud.reset(rEmail.value.trim()); if (err) { toast(err); return false; } } return true; }
+async function sendReset() {
+  if (!emailOk(rEmail.value)) { resetMsg(L().badEmail); return false; }
+  if (window.cloud) { const err = await window.cloud.reset(rEmail.value.trim()); if (err) { if ($('reset-done').hidden) resetMsg(err); else toast(err); return false; } }
+  return true;
+}
 $('send').onclick = async () => {
-  if (!(await sendReset())) return;
+  const b = $('send'); if (b.disabled) return; b.disabled = true; // no second letter from a double tap
+  const ok = await sendReset(); syncSend();
+  if (!ok) return;
   $('sent-text').innerHTML = L().sent(escHTML(rEmail.value.trim())); $('reset-form').hidden = true; $('reset-done').hidden = false; resendWait(30);
 };
 // the restarted countdown is the feedback (a toast would sit under the sheet)
@@ -3508,7 +3537,7 @@ function paintUser() {
 }
 // name: the same pen as program and day names
 $('user-name').oninput = () => fitTitle($('user-name'));
-$('user-name').onchange = () => { nameIn.value = $('user-name').value.trim(); paintUser(); paintHome(); };
+$('user-name').onchange = () => { const v = $('user-name').value.trim(); if (v) nameIn.value = v; $('user-name').value = nameIn.value; paintUser(); paintHome(); }; // an empty name keeps the old one
 $('user-name').onkeydown = e => { if (e.key === 'Enter') $('user-name').blur(); };
 ['blur', 'change'].forEach(ev => $('user-name').addEventListener(ev, () => lockTitle('user-name')));
 // photo: the onboarding sheet (another / remove) or straight to the picker when there is none
@@ -3578,7 +3607,7 @@ $('u-import-file').onchange = () => {
   });
 };
 // account
-$('u-pass').onclick = () => { rEmail.value = email.value; $('reset-form').hidden = false; $('reset-done').hidden = true; sheet.classList.add('open'); scrim.classList.add('open'); };
+$('u-pass').onclick = () => openReset(window.cloud?.user()?.email || email.value.trim());
 $('u-logout').onclick = () => confirmSheet(UPL().logoutQ, UPL().logoutText, UPL().logoutOk, async () => { if (window.cloud?.user()) { await window.cloud.signOut(); location.reload(); return; } document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === 'home')); mode = 'in'; render(); show('welcome'); });
 $('u-delete').onclick = () => confirmSheet(UPL().deleteQ, UPL().deleteText, UPL().deleteOk, async () => {
   if (window.cloud?.user()) { const err = await window.cloud.deleteAccount(); if (err) { toast(err); return; } location.reload(); return; }
@@ -3716,4 +3745,4 @@ window.addEventListener('resize', () => { const el = $('day-mus'); if (el.datase
 <!-- calorie reference: its own two screens (list and food card) -->
 <script type="module" src="food-screen.js?v=h6"></script>
 <!-- accounts and data: Firebase (sign-in by e-mail, one Firestore record per account) -->
-<script type="module" src="cloud.js?v=2"></script>
+<script type="module" src="cloud.js?v=3"></script>

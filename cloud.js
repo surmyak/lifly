@@ -44,6 +44,15 @@ function why(e) {
   console.warn('[cloud]', e); return T().fail;
 }
 
+// which field the mistake belongs to, so the form frames the right one in red
+function fieldOf(e) {
+  const c = (e && e.code) || '';
+  if (/invalid-credential|wrong-password|user-not-found|invalid-login/.test(c)) return 'both';
+  if (/email/.test(c)) return 'email';
+  if (/password/.test(c)) return 'pass';
+  return '';
+}
+
 let ready = false, lastSaved = '', saveTimer = null, handling = false;
 const ref = () => doc(db, 'users', auth.currentUser.uid);
 const snapshot = () => { const s = { ...appState() }; delete s.at; return JSON.stringify(s); };
@@ -89,7 +98,7 @@ window.cloud = {
       await load();
       if (mode === 'up') save();
       return null;
-    } catch (e) { return why(e); }
+    } catch (e) { return { msg: why(e), field: fieldOf(e) }; }
     finally { handling = false; }
   },
   async reset(email) {
