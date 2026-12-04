@@ -13,7 +13,7 @@ const CSS = `
 /* frosted header panel (same as Progress / Programs): back, title, search and pills stay pinned,
    the list scrolls under it and shows through blurred; its own air at the bottom */
 .fd-hdr.panel-hdr { padding: 58px 16px 16px; gap: 14px; background: linear-gradient(180deg, rgba(255,255,255,.07) 0%, rgba(255,255,255,.03) 100%), rgba(34,34,37,.52); -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%); }
-@media (max-width: 500px) { .fd-hdr.panel-hdr { padding-top: 10px; } }
+@media (max-width: 500px) { .fd-hdr.panel-hdr { padding-top: calc(10px + var(--sat)); } }
 .fd-hdr .lib-search { margin: 0; }
 .fd-hdr .lib-chips { margin: 0 -16px; padding: 0 16px; }
 .fd-hdr .back { background: #1f1f21; border: 1px solid rgba(255,255,255,.08); color: var(--fg); }

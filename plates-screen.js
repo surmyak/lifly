@@ -9,7 +9,7 @@ const CSS = `
 .pl-nav { justify-content: flex-start; gap: 12px; position: relative; z-index: 3; }
 .pl-title { position: absolute; left: 70px; right: 70px; bottom: 0; height: 46px; display: grid; place-items: center; pointer-events: none; margin: 0; font: 600 22px/1.1 var(--display); letter-spacing: -0.03em; color: var(--fg); white-space: nowrap; }
 .pl-page { padding-top: 10px; gap: 20px; }
-@media (max-width: 500px) { .pl-page { padding-top: 6px; } }
+@media (max-width: 500px) { .pl-page { padding-top: calc(6px + var(--sat)); } }
 /* the 3D stage takes the spare height, so the controls sit at the bottom, within thumb reach */
 .pl-stage { position: relative; flex: 1 0 300px; margin: -2px -16px -40px; }
 .pl-3d { position: absolute; inset: 0; }
