@@ -58,7 +58,7 @@ html, body { touch-action: manipulation; }
 /* pages scroll up and down only: a photo or header wider than the screen let a finger drag the whole page sideways on iPhone
    (chip rows keep their own sideways scroll) */
 .home, .page, .day-ex-blk, .lib-list, .exc-page, .ex-list, .rec-body { overflow-x: hidden; }
-html, body { overscroll-behavior: none; }
+/* no overscroll-behavior on html/body: in iPhone Safari it stopped Home (a scroll area inside the page) from scrolling */
 /* Home greeting scrolls away with the page (owner, 2026-12-04); the soft top band fades in instead, as on the photo screens */
 .home-head { position: relative !important; top: auto !important; }
 .home-head::before { display: none !important; }
@@ -1998,6 +1998,13 @@ input, textarea { caret-color: var(--accent); }
   let taps = [], box = null, lastTouch = '';
   const fmt = el => el ? (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '') || el.tagName : '—';
   document.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) lastTouch = fmt(document.elementFromPoint(t.clientX, t.clientY)) + ` @${Math.round(t.clientX)},${Math.round(t.clientY)}`; }, { passive: true, capture: true });
+  // does a finger drag reach the page, and does anything cancel it; does Home actually scroll; any script errors
+  const n = { move: 0, blocked: 0, scroll: 0, maxTop: 0, cancel: 0, errs: [] };
+  window.addEventListener('touchmove', e => { n.move++; if (e.defaultPrevented) n.blocked++; }, { passive: true });
+  document.addEventListener('touchcancel', () => n.cancel++, { capture: true });
+  setTimeout(() => { const h = document.querySelector('#s-home .home'); h?.addEventListener('scroll', () => { n.scroll++; n.maxTop = Math.max(n.maxTop, Math.round(h.scrollTop)); }, { passive: true }); }, 0);
+  window.addEventListener('error', e => n.errs.push((e.message || '?') + ' ' + (e.lineno || '')));
+  window.addEventListener('unhandledrejection', e => n.errs.push('promise: ' + (e.reason?.message || e.reason)));
   function paint() {
     if (!box) return;
     const h = document.querySelector('#s-home .home'), st = document.querySelector('.stage'), cs = h && getComputedStyle(h);
@@ -2009,6 +2016,8 @@ input, textarea { caret-color: var(--accent); }
       `home: видно ${h?.clientHeight} · всього ${h?.scrollHeight} · прокручено ${Math.round(h?.scrollTop || 0)} · overflow ${cs?.overflowY}`,
       `екран зараз: ${curScreen} · під пальцем: ${lastTouch || '—'}`,
       `центр: ${fmt(document.elementFromPoint(innerWidth / 2, innerHeight / 2))}`,
+      `рухи пальцем ${n.move} · заблоковано ${n.blocked} · скасовано ${n.cancel} · прокрутка подій ${n.scroll} · макс ${n.maxTop}`,
+      `помилки: ${n.errs.length ? n.errs.slice(-3).join(' | ') : 'немає'}`,
     ].join('\n');
   }
   function open() {
