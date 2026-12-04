@@ -809,7 +809,7 @@ button.chip:active { background: rgba(255,255,255,.12); }
 .stepper output { min-width: 52px; text-align: center; font: 600 20px var(--display); font-variant-numeric: tabular-nums; }
 .last { margin: 0; padding: 0 4px; color: var(--muted); font-size: 14px; }
 .last b { color: var(--fg); font-weight: 600; }
-.exc-remove { align-self: center; display: inline-flex; align-items: center; gap: 7px; color: #E07A72; font-size: 15px; }
+.exc-remove { align-self: center; display: inline-flex; align-items: center; gap: 7px; color: var(--danger); font-size: 15px; }
 .exc-remove svg { width: 17px; height: 17px; }
 .exc-foot { position: absolute; left: 16px; right: 16px; bottom: 28px; z-index: 3; }
 .exc-foot::before { content: ""; position: absolute; left: -16px; right: -16px; bottom: -40px; height: 140px; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(18,18,19,0) 0%, rgba(18,18,19,.85) 55%, #121213 100%); }
@@ -1138,11 +1138,11 @@ input, textarea { caret-color: var(--accent); }
 .prow.u-row > span[data-t] { flex: 1; }
 .u-ic { width: 32px; height: 32px; flex: none; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.06); color: #d1d1d6; }
 .u-ic svg { width: 18px; height: 18px; }
-.prow.u-logout { color: #E07A72; }
-.prow.u-logout .u-ic { color: #E07A72; }
+.prow.u-logout { color: var(--danger); }
+.prow.u-logout .u-ic { color: var(--danger); }
 .prow.u-logout > span { flex: 1; }
 .uval { color: var(--muted); font: 400 16px var(--sys); white-space: nowrap; }
-.u-delete { justify-self: center; margin-top: 6px; color: var(--muted); font-size: 14px; }  /* quiet grey; the red is kept for the confirmation */
+.u-delete { justify-self: center; margin-top: 6px; color: var(--danger); font-size: 14px; } /* every delete action is the same red (owner, 2026-12-05) */
 #opt-list .lang-opt .check { opacity: 0; }
 #opt-list .lang-opt[aria-checked="true"] .check { opacity: 1; }
 .seg.wide.stats-seg { grid-template-columns: repeat(3, 1fr); border-radius: 999px; box-sizing: border-box; }
@@ -1385,7 +1385,8 @@ input, textarea { caret-color: var(--accent); }
 @media (max-width: 500px) { #s-day .day-page { padding-top: calc(70px + var(--sat)); } }
 #s-day .top-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 6; }
 /* red round delete button (Day screen: delete is its only action) */
-.back.del { background: rgba(224,122,114,.14); border-color: rgba(224,122,114,.22); color: #E07A72; }
+/* every delete control is the same red; the id rules for Day / Program back buttons would otherwise paint it grey glass */
+.back.del, .exc .back.del, .pv .back.del, #s-day .back.del, #s-prog .back.del { background: rgba(255,69,58,.14); border-color: rgba(255,69,58,.24); color: var(--danger); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 .back.del svg { margin-left: 0; }
 .back.back-pill { width: auto; max-width: 220px; padding: 0 16px 0 10px; gap: 4px; display: inline-flex; align-items: center; border-radius: 999px; color: var(--fg); }
 .back-pill svg { width: 20px; height: 20px; flex: none; }
@@ -1764,7 +1765,7 @@ input, textarea { caret-color: var(--accent); }
         <div class="top-nav">
           <button type="button" class="back" id="pv-back" aria-label="Назад"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17L12.237 15.2527C10.8311 13.8592 10.1281 13.1625 10.0199 12.3133C9.99337 12.1053 9.99337 11.8947 10.0199 11.6867C10.1281 10.8375 10.8311 10.1408 12.237 8.74731L14 7"/></svg></button>
           <span class="pv-date" id="pv-date"></span>
-          <button type="button" class="back" id="pv-del" aria-label="Видалити фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7L6.55 18.15C6.73 20.27 7.55 21.25 9.55 21.25H14.45C16.45 21.25 17.27 20.27 17.45 18.15L18.5 7M20 7H4M10 17V11M14 17V11M16 7V6C16 3.79086 14.2091 2 12 2C9.79086 2 8 3.79086 8 6V7"/></svg></button>
+          <button type="button" class="back del" id="pv-del" aria-label="Видалити фото"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7L6.55 18.15C6.73 20.27 7.55 21.25 9.55 21.25H14.45C16.45 21.25 17.27 20.27 17.45 18.15L18.5 7M20 7H4M10 17V11M14 17V11M16 7V6C16 3.79086 14.2091 2 12 2C9.79086 2 8 3.79086 8 6V7"/></svg></button>
         </div>
         <div class="pv-strip" id="pv-strip"></div>
         <button type="button" class="pv-note" id="pv-note"></button>
