@@ -2060,7 +2060,8 @@ function show(id) {
   const prevScreen = curScreen;
   curScreen = id;
   // Android paints its status and navigation bars with theme-color: match the screen so no grey frame shows around it
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', id === 'welcome' ? '#1C1C1E' : '#28282B');
+  // (Progress and Programs open with the frosted header panel, which is lighter than the page top)
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', id === 'welcome' ? '#1C1C1E' : id === 'stats' || id === 'progs' ? '#343436' : '#28282B');
   if (id === 'home' && $('s-prog')) { $('s-prog').classList.remove('as-tab'); document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === 'home')); }
   const k = ORDER.indexOf(id);
   // deeper screens always sit above shallower ones, whatever their order in the markup
