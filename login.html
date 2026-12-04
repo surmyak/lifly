@@ -3019,7 +3019,18 @@ const planEntry = () => card.from === 'day' ? curDay().ex[card.idx] : card.draft
 // repaint only the plan block in place (the video, photo, figure and steps stay as they are)
 function repaintPlan() {
   const l = libById(card.id), sec = $('exc-plan'), pe = planEntry(); if (!l || !sec || !pe) return paintCard();
-  sec.outerHTML = planSec(l, pe); bindPlan(l); paintDay();
+  // patch numbers, labels and disabled states into the existing nodes: rebuilding the frosted block made it blink
+  const t = document.createElement('template'); t.innerHTML = planSec(l, pe).trim();
+  const fresh = t.content.firstElementChild, oldRows = sec.querySelectorAll('.step-row'), newRows = fresh.querySelectorAll('.step-row');
+  if (oldRows.length !== newRows.length) { sec.replaceWith(fresh); bindPlan(l); return paintDay(); }
+  newRows.forEach((nr, k) => {
+    const or = oldRows[k];
+    or.querySelector('span').textContent = nr.querySelector('span').textContent;
+    const no = nr.querySelector('output'), oo = or.querySelector('output'); if (no && oo) oo.textContent = no.textContent;
+    const ni = nr.querySelector('input'), oi = or.querySelector('input'); if (ni && oi && document.activeElement !== oi) oi.value = ni.value;
+    const nb = nr.querySelectorAll('button'), ob = or.querySelectorAll('button'); nb.forEach((b, j) => { if (ob[j]) ob[j].disabled = b.disabled; });
+  });
+  paintDay();
 }
 function bindPlan(l) {
   $('exc-page').querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
