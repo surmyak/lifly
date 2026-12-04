@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>fig grid</title>
+<!-- tuning tool: a figure image with a pixel grid, to trace muscle outlines. ?img=male-front&x0=&y0=&x1=&y1= (image pixels) -->
+<style>html,body{margin:0;background:#1b1b1d}#w{position:relative}svg{position:absolute;inset:0}text{font:10px monospace;fill:#ff0}</style>
+<div id="w"></div>
+<script>
+const q = new URLSearchParams(location.search), name = q.get('img') || 'male-front';
+const x0 = +(q.get('x0') || 0), y0 = +(q.get('y0') || 0), x1 = +(q.get('x1') || 450), y1 = +(q.get('y1') || 1002);
+const k = innerWidth / (x1 - x0), W = innerWidth, H = (y1 - y0) * k;
+const w = document.getElementById('w');
+w.style.cssText = `width:${W}px;height:${H}px;overflow:hidden;position:relative`;
+w.innerHTML = `<img src="img/body/${name}.webp" style="position:absolute;left:${-x0 * k}px;top:${-y0 * k}px;width:${450 * k}px;transform-origin:0 0">`;
+const img = w.querySelector('img'); img.onload = () => { img.style.width = img.naturalWidth * k + 'px'; };
+let s = `<svg width="${W}" height="${H}">`;
+for (let x = Math.ceil(x0 / 10) * 10; x <= x1; x += 10) { const m = x % 50 === 0; s += `<line x1="${(x - x0) * k}" y1="0" x2="${(x - x0) * k}" y2="${H}" stroke="${m ? '#ff0' : '#0ff'}" stroke-opacity="${m ? .5 : .15}"/>`; if (m) s += `<text x="${(x - x0) * k + 2}" y="10">${x}</text>`; }
+for (let y = Math.ceil(y0 / 10) * 10; y <= y1; y += 10) { const m = y % 50 === 0; s += `<line x1="0" y1="${(y - y0) * k}" x2="${W}" y2="${(y - y0) * k}" stroke="${m ? '#ff0' : '#0ff'}" stroke-opacity="${m ? .5 : .15}"/>`; if (m) s += `<text x="2" y="${(y - y0) * k - 2}">${y}</text>`; }
+w.insertAdjacentHTML('beforeend', s + '</svg>');
+</script>

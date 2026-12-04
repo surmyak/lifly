@@ -1,0 +1,2196 @@
+[
+ {
+  "id": "front-squat",
+  "uk": "Фронтальні присідання",
+  "en": "Front squat",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "quadriceps",
+  "s": "gluteal abs upper-back",
+  "steps": [
+   [
+    "Покладіть гриф на передні дельти, лікті підніміть вперед.",
+    "Станьте, стопи на ширині плечей.",
+    "Опустіться, тримаючи корпус вертикально.",
+    "Підніміться, відштовхуючись усією стопою."
+   ],
+   [
+    "Rest the bar on your front delts, elbows up and forward.",
+    "Stand with feet shoulder-width apart.",
+    "Squat down, keeping your torso upright.",
+    "Stand up, pushing through the whole foot."
+   ]
+  ],
+  "tip": [
+   "Тримайте лікті високо, інакше гриф скотиться вперед.",
+   "Keep your elbows high or the bar will roll forward."
+  ],
+  "video_q": "barbell front squat"
+ },
+ {
+  "id": "box-squat",
+  "uk": "Присідання на лаву",
+  "en": "Box squat",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring lower-back",
+  "steps": [
+   [
+    "Поставте лаву позаду, гриф покладіть на трапеції.",
+    "Відведіть таз назад і опустіться до торкання лави.",
+    "Не розслабляйтесь на лаві, тримайте корпус напруженим.",
+    "Підніміться, відштовхуючись п’ятами."
+   ],
+   [
+    "Set a box behind you and place the bar on your traps.",
+    "Push your hips back and sit down until you touch the box.",
+    "Stay tight on the box, don’t relax.",
+    "Stand up, driving through your heels."
+   ]
+  ],
+  "tip": [
+   "Сідайте м’яко, не падайте на лаву.",
+   "Sit down softly, don’t drop onto the box."
+  ],
+  "video_q": "barbell box squat"
+ },
+ {
+  "id": "bulgarian-split-squat",
+  "uk": "Болгарські випади",
+  "en": "Bulgarian split squat",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring adductors",
+  "steps": [
+   [
+    "Візьміть гантелі, задню стопу покладіть на лаву.",
+    "Передню ногу поставте на крок уперед.",
+    "Опустіться, поки заднє коліно майже не торкнеться підлоги.",
+    "Підніміться, відштовхуючись передньою ногою."
+   ],
+   [
+    "Hold dumbbells and rest your rear foot on a bench.",
+    "Place your front foot a stride ahead.",
+    "Lower until your rear knee nearly touches the floor.",
+    "Push up through your front leg."
+   ]
+  ],
+  "tip": [
+   "Підберіть відстань до лави так, щоб переднє коліно не йшло різко вперед.",
+   "Set the distance so your front knee doesn’t shoot far forward."
+  ],
+  "video_q": "dumbbell bulgarian split squat"
+ },
+ {
+  "id": "sumo-squat",
+  "uk": "Присідання сумо з гантеллю",
+  "en": "Dumbbell sumo squat",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps adductors gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте широко, носки розверніть назовні.",
+    "Тримайте гантель обома руками між ногами.",
+    "Опустіться, розводячи коліна за носками.",
+    "Підніміться, стискаючи сідниці."
+   ],
+   [
+    "Take a wide stance, toes turned out.",
+    "Hold a dumbbell with both hands between your legs.",
+    "Squat down, pushing your knees out over your toes.",
+    "Stand up, squeezing your glutes."
+   ]
+  ],
+  "tip": [
+   "Коліна мають дивитися в той самий бік, що й носки.",
+   "Keep your knees pointing the same way as your toes."
+  ],
+  "video_q": "dumbbell sumo squat"
+ },
+ {
+  "id": "hack-squat",
+  "uk": "Гак-присідання в тренажері",
+  "en": "Hack squat",
+  "g": "legs",
+  "eq": "machine",
+  "p": "quadriceps",
+  "s": "gluteal adductors",
+  "steps": [
+   [
+    "Станьте в тренажер, спину притисніть до спинки.",
+    "Поставте стопи на платформу на ширині плечей.",
+    "Зніміть упори й опустіться до кута 90° у колінах або нижче.",
+    "Підніміться, не випрямляючи коліна повністю."
+   ],
+   [
+    "Step into the machine with your back against the pad.",
+    "Place your feet shoulder-width on the platform.",
+    "Release the safeties and lower to 90° or deeper.",
+    "Push back up without locking your knees."
+   ]
+  ],
+  "tip": [
+   "Не відривайте таз і п’яти від опор.",
+   "Keep your hips and heels on the pad and platform."
+  ],
+  "video_q": "hack squat machine"
+ },
+ {
+  "id": "smith-squat",
+  "uk": "Присідання в Сміті",
+  "en": "Smith machine squat",
+  "g": "legs",
+  "eq": "machine",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте під гриф, покладіть його на трапеції.",
+    "Поставте стопи трохи попереду від грифа.",
+    "Зніміть гриф і опустіться до паралелі.",
+    "Підніміться, відштовхуючись усією стопою."
+   ],
+   [
+    "Step under the bar and rest it on your traps.",
+    "Place your feet slightly in front of the bar.",
+    "Unhook the bar and squat to parallel.",
+    "Stand up, pushing through the whole foot."
+   ]
+  ],
+  "tip": [
+   "Перед підходом виставте страхувальні упори.",
+   "Set the safety stops before your set."
+  ],
+  "video_q": "smith machine squat"
+ },
+ {
+  "id": "pistol-squat",
+  "uk": "Присідання на одній нозі «пістолетик»",
+  "en": "Pistol squat",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps gluteal",
+  "s": "hamstring abs",
+  "steps": [
+   [
+    "Станьте на одну ногу, другу витягніть уперед.",
+    "Руки витягніть перед собою для балансу.",
+    "Повільно опустіться якомога нижче.",
+    "Підніміться, не торкаючись підлоги другою ногою."
+   ],
+   [
+    "Stand on one leg with the other leg straight out in front.",
+    "Reach your arms forward for balance.",
+    "Slowly lower as deep as you can.",
+    "Stand back up without touching the floor with the other foot."
+   ]
+  ],
+  "tip": [
+   "Почніть з присідань на лаву на одній нозі.",
+   "Start by doing single-leg squats down to a bench."
+  ],
+  "video_q": "pistol squat"
+ },
+ {
+  "id": "jump-squat",
+  "uk": "Присідання з вистрибуванням",
+  "en": "Jump squat",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps gluteal",
+  "s": "calves hamstring",
+  "steps": [
+   [
+    "Станьте, стопи на ширині плечей.",
+    "Опустіться в присід.",
+    "Різко вистрибніть угору.",
+    "Приземліться м’яко й одразу опустіться в наступний присід."
+   ],
+   [
+    "Stand with feet shoulder-width apart.",
+    "Drop into a squat.",
+    "Jump up explosively.",
+    "Land softly and go straight into the next squat."
+   ]
+  ],
+  "tip": [
+   "Приземляйтеся на передню частину стопи зі зігнутими колінами.",
+   "Land on the balls of your feet with bent knees."
+  ],
+  "video_q": "jump squat exercise"
+ },
+ {
+  "id": "bodyweight-squat",
+  "uk": "Присідання з власною вагою",
+  "en": "Bodyweight squat",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте, стопи на ширині плечей.",
+    "Відведіть таз назад і опустіться до паралелі.",
+    "Тримайте спину рівною, п’яти на підлозі.",
+    "Підніміться у вихідне положення."
+   ],
+   [
+    "Stand with feet shoulder-width apart.",
+    "Push your hips back and squat to parallel.",
+    "Keep your back straight and heels down.",
+    "Return to standing."
+   ]
+  ],
+  "tip": [
+   "Не дозволяйте колінам заходити всередину.",
+   "Don’t let your knees cave in."
+  ],
+  "video_q": "bodyweight squat"
+ },
+ {
+  "id": "pause-squat",
+  "uk": "Присідання з паузою",
+  "en": "Pause squat",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring lower-back abs",
+  "steps": [
+   [
+    "Покладіть гриф на трапеції, станьте на ширині плечей.",
+    "Опустіться в нижню точку присіду.",
+    "Затримайтеся на 2–3 секунди, не розслабляючись.",
+    "Підніміться, відштовхуючись усією стопою."
+   ],
+   [
+    "Put the bar on your traps, feet shoulder-width.",
+    "Lower to the bottom of the squat.",
+    "Hold for 2–3 seconds without relaxing.",
+    "Stand up, pushing through the whole foot."
+   ]
+  ],
+  "tip": [
+   "Беріть меншу вагу, ніж для звичайних присідань.",
+   "Use less weight than for regular squats."
+  ],
+  "video_q": "barbell pause squat"
+ },
+ {
+  "id": "split-squat",
+  "uk": "Спліт-присідання з гантелями",
+  "en": "Dumbbell split squat",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Візьміть гантелі, станьте в широкий крок.",
+    "Опустіться вертикально вниз, згинаючи обидві ноги.",
+    "Заднє коліно майже торкається підлоги.",
+    "Підніміться, не переставляючи ноги."
+   ],
+   [
+    "Hold dumbbells and take a long stride.",
+    "Lower straight down, bending both knees.",
+    "Your rear knee nearly touches the floor.",
+    "Push back up without moving your feet."
+   ]
+  ],
+  "tip": [
+   "Тримайте корпус вертикально, вага на передній нозі.",
+   "Keep your torso upright, weight on the front leg."
+  ],
+  "video_q": "dumbbell split squat"
+ },
+ {
+  "id": "db-squat",
+  "uk": "Присідання з гантелями",
+  "en": "Dumbbell squat",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Візьміть гантелі в опущені руки.",
+    "Станьте, стопи на ширині плечей.",
+    "Опустіться до паралелі, тримаючи спину рівною.",
+    "Підніміться, відштовхуючись п’ятами."
+   ],
+   [
+    "Hold dumbbells at your sides.",
+    "Stand with feet shoulder-width apart.",
+    "Squat to parallel, keeping your back straight.",
+    "Stand up, driving through your heels."
+   ]
+  ],
+  "tip": [
+   "Не нахиляйтеся вперед, дивіться прямо.",
+   "Don’t lean forward, look straight ahead."
+  ],
+  "video_q": "dumbbell squat"
+ },
+ {
+  "id": "sissy-squat",
+  "uk": "Сіссі-присідання",
+  "en": "Sissy squat",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps",
+  "s": "abs",
+  "steps": [
+   [
+    "Станьте прямо, тримайтеся рукою за опору.",
+    "Підніміться на носки й відхиліть корпус назад.",
+    "Опускайтеся, виводячи коліна вперед.",
+    "Поверніться вгору силою квадрицепсів."
+   ],
+   [
+    "Stand tall, holding a support with one hand.",
+    "Rise onto your toes and lean your torso back.",
+    "Lower down, letting your knees travel forward.",
+    "Return up using your quads."
+   ]
+  ],
+  "tip": [
+   "Тримайте стегна й корпус на одній лінії.",
+   "Keep your hips and torso in one line."
+  ],
+  "video_q": "sissy squat"
+ },
+ {
+  "id": "cossack-squat",
+  "uk": "Козацькі присідання",
+  "en": "Cossack squat",
+  "g": "legs",
+  "eq": "body",
+  "p": "adductors quadriceps",
+  "s": "gluteal hamstring",
+  "steps": [
+   [
+    "Станьте дуже широко, носки трохи назовні.",
+    "Переносьте вагу на одну ногу й опускайтеся на неї.",
+    "Другу ногу випряміть, носок підніміть угору.",
+    "Підніміться й повторіть в інший бік."
+   ],
+   [
+    "Take a very wide stance, toes slightly out.",
+    "Shift onto one leg and squat down on it.",
+    "Straighten the other leg, toes pointing up.",
+    "Stand up and repeat to the other side."
+   ]
+  ],
+  "tip": [
+   "Опускайтеся лише на ту глибину, де п’ята лишається на підлозі.",
+   "Go only as deep as you can with your heel down."
+  ],
+  "video_q": "cossack squat"
+ },
+ {
+  "id": "belt-squat",
+  "uk": "Присідання з поясом у тренажері",
+  "en": "Belt squat",
+  "g": "legs",
+  "eq": "machine",
+  "p": "quadriceps gluteal",
+  "s": "adductors",
+  "steps": [
+   [
+    "Закріпіть пояс на тазі й станьте на платформу.",
+    "Тримайтеся за поручні, корпус вертикальний.",
+    "Опустіться до паралелі або нижче.",
+    "Підніміться, відштовхуючись усією стопою."
+   ],
+   [
+    "Attach the belt around your hips and stand on the platform.",
+    "Hold the handles, torso upright.",
+    "Squat to parallel or deeper.",
+    "Stand up, pushing through the whole foot."
+   ]
+  ],
+  "tip": [
+   "Вправа знімає навантаження з хребта, тож підходить при втомленій спині.",
+   "It takes load off the spine, good when your back is tired."
+  ],
+  "video_q": "belt squat machine"
+ },
+ {
+  "id": "pendulum-squat",
+  "uk": "Маятникові присідання",
+  "en": "Pendulum squat",
+  "g": "legs",
+  "eq": "machine",
+  "p": "quadriceps",
+  "s": "gluteal",
+  "steps": [
+   [
+    "Станьте в тренажер, плечі під валики.",
+    "Поставте стопи посередині платформи.",
+    "Опустіться якомога глибше під контролем.",
+    "Підніміться, не випрямляючи коліна повністю."
+   ],
+   [
+    "Step into the machine with your shoulders under the pads.",
+    "Place your feet in the middle of the platform.",
+    "Lower as deep as you can under control.",
+    "Push up without locking your knees."
+   ]
+  ],
+  "tip": [
+   "Опускайтеся повільно, внизу без ривка.",
+   "Lower slowly, no bounce at the bottom."
+  ],
+  "video_q": "pendulum squat machine"
+ },
+ {
+  "id": "deadlift",
+  "uk": "Станова тяга",
+  "en": "Deadlift",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "hamstring gluteal lower-back",
+  "s": "quadriceps trapezius forearm upper-back",
+  "steps": [
+   [
+    "Станьте, гриф над серединою стопи.",
+    "Нахиліться, візьміть гриф, спину тримайте рівною.",
+    "Підніміть гриф уздовж ніг, випрямляючи коліна й таз.",
+    "Опустіть гриф тим самим шляхом."
+   ],
+   [
+    "Stand with the bar over mid-foot.",
+    "Hinge down and grip the bar, back flat.",
+    "Lift the bar along your legs, extending knees and hips.",
+    "Lower the bar the same way."
+   ]
+  ],
+  "tip": [
+   "Не округлюйте поперек, гриф тримайте близько до ніг.",
+   "Don’t round your lower back, keep the bar close to your legs."
+  ],
+  "video_q": "barbell deadlift"
+ },
+ {
+  "id": "sumo-deadlift",
+  "uk": "Станова тяга сумо",
+  "en": "Sumo deadlift",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "gluteal adductors quadriceps",
+  "s": "hamstring lower-back trapezius",
+  "steps": [
+   [
+    "Станьте широко, носки назовні, гриф над серединою стопи.",
+    "Візьміть гриф вузьким хватом між ногами.",
+    "Підніміться, розводячи коліна й випрямляючи таз.",
+    "Опустіть гриф під контролем."
+   ],
+   [
+    "Take a wide stance, toes out, bar over mid-foot.",
+    "Grip the bar narrow, between your legs.",
+    "Stand up, pushing knees out and extending hips.",
+    "Lower the bar under control."
+   ]
+  ],
+  "tip": [
+   "Тримайте груди піднятими, а коліна над носками.",
+   "Keep your chest up and knees over your toes."
+  ],
+  "video_q": "sumo deadlift"
+ },
+ {
+  "id": "trap-bar-deadlift",
+  "uk": "Тяга з трап-грифом",
+  "en": "Trap bar deadlift",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "quadriceps gluteal hamstring",
+  "s": "lower-back trapezius forearm",
+  "steps": [
+   [
+    "Станьте всередині трап-грифа.",
+    "Присядьте й візьміться за ручки.",
+    "Підніміться, випрямляючи коліна й таз одночасно.",
+    "Опустіть гриф під контролем."
+   ],
+   [
+    "Stand inside the trap bar.",
+    "Squat down and grab the handles.",
+    "Stand up, extending knees and hips together.",
+    "Lower the bar under control."
+   ]
+  ],
+  "tip": [
+   "Спина рівна, погляд уперед.",
+   "Keep your back flat, eyes forward."
+  ],
+  "video_q": "trap bar deadlift"
+ },
+ {
+  "id": "single-leg-rdl",
+  "uk": "Румунська тяга на одній нозі",
+  "en": "Single-leg Romanian deadlift",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "hamstring gluteal",
+  "s": "lower-back abs",
+  "steps": [
+   [
+    "Візьміть гантель, станьте на одну ногу.",
+    "Нахиліться вперед, другу ногу відводячи назад.",
+    "Опустіть гантель до середини гомілки.",
+    "Поверніться вгору, стискаючи сідницю."
+   ],
+   [
+    "Hold a dumbbell and stand on one leg.",
+    "Hinge forward while your free leg goes back.",
+    "Lower the dumbbell to mid-shin.",
+    "Return up, squeezing your glute."
+   ]
+  ],
+  "tip": [
+   "Таз тримайте рівно, не розвертайте його вбік.",
+   "Keep your hips square, don’t let them open up."
+  ],
+  "video_q": "single leg romanian deadlift dumbbell"
+ },
+ {
+  "id": "db-rdl",
+  "uk": "Румунська тяга з гантелями",
+  "en": "Dumbbell Romanian deadlift",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "hamstring gluteal",
+  "s": "lower-back forearm",
+  "steps": [
+   [
+    "Візьміть гантелі, станьте на ширині таза.",
+    "Відведіть таз назад, коліна злегка зігнуті.",
+    "Опустіть гантелі вздовж ніг до розтягнення стегна.",
+    "Поверніться вгору, подаючи таз уперед."
+   ],
+   [
+    "Hold dumbbells, feet hip-width apart.",
+    "Push your hips back, knees slightly bent.",
+    "Lower the dumbbells along your legs until you feel a stretch.",
+    "Return up, driving your hips forward."
+   ]
+  ],
+  "tip": [
+   "Рух іде від таза, спина лишається рівною.",
+   "Move from the hips and keep your back flat."
+  ],
+  "video_q": "dumbbell romanian deadlift"
+ },
+ {
+  "id": "stiff-leg-deadlift",
+  "uk": "Тяга на прямих ногах",
+  "en": "Stiff-leg deadlift",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "hamstring",
+  "s": "gluteal lower-back",
+  "steps": [
+   [
+    "Візьміть гриф, станьте на ширині таза.",
+    "Майже випряміть ноги.",
+    "Нахиліться вперед з рівною спиною, опускаючи гриф.",
+    "Поверніться у вихідне положення."
+   ],
+   [
+    "Hold the bar, feet hip-width apart.",
+    "Keep your legs nearly straight.",
+    "Hinge forward with a flat back, lowering the bar.",
+    "Return to standing."
+   ]
+  ],
+  "tip": [
+   "Опускайте гриф лише доти, доки спина лишається рівною.",
+   "Lower only as far as your back stays flat."
+  ],
+  "video_q": "stiff leg deadlift"
+ },
+ {
+  "id": "good-morning",
+  "uk": "Нахили зі штангою на плечах",
+  "en": "Good morning",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "hamstring lower-back",
+  "s": "gluteal",
+  "steps": [
+   [
+    "Покладіть гриф на трапеції.",
+    "Злегка зігніть коліна.",
+    "Нахиліться вперед, відводячи таз назад.",
+    "Поверніться вгору, напружуючи сідниці."
+   ],
+   [
+    "Place the bar on your traps.",
+    "Bend your knees slightly.",
+    "Hinge forward, pushing your hips back.",
+    "Return up, squeezing your glutes."
+   ]
+  ],
+  "tip": [
+   "Почніть з легкої ваги, спина весь час рівна.",
+   "Start light and keep your back flat throughout."
+  ],
+  "video_q": "barbell good morning"
+ },
+ {
+  "id": "kb-deadlift",
+  "uk": "Станова тяга з гирею",
+  "en": "Kettlebell deadlift",
+  "g": "legs",
+  "eq": "kettlebell",
+  "p": "hamstring gluteal",
+  "s": "quadriceps lower-back",
+  "steps": [
+   [
+    "Поставте гирю між стопами.",
+    "Відведіть таз назад і візьміть гирю обома руками.",
+    "Підніміться, випрямляючи коліна й таз.",
+    "Опустіть гирю тим самим рухом."
+   ],
+   [
+    "Place the kettlebell between your feet.",
+    "Push your hips back and grip it with both hands.",
+    "Stand up, extending knees and hips.",
+    "Lower it the same way."
+   ]
+  ],
+  "tip": [
+   "Тримайте гирю близько до тіла.",
+   "Keep the kettlebell close to your body."
+  ],
+  "video_q": "kettlebell deadlift"
+ },
+ {
+  "id": "kb-single-leg-deadlift",
+  "uk": "Тяга з гирею на одній нозі",
+  "en": "Kettlebell single-leg deadlift",
+  "g": "legs",
+  "eq": "kettlebell",
+  "p": "hamstring gluteal",
+  "s": "lower-back abs",
+  "steps": [
+   [
+    "Візьміть гирю в руку протилежну опорній нозі.",
+    "Нахиліться вперед, вільну ногу відводячи назад.",
+    "Опустіть гирю до гомілки.",
+    "Поверніться вгору, стискаючи сідницю."
+   ],
+   [
+    "Hold the kettlebell in the hand opposite your standing leg.",
+    "Hinge forward, free leg going back.",
+    "Lower the kettlebell to your shin.",
+    "Return up, squeezing your glute."
+   ]
+  ],
+  "tip": [
+   "Опорне коліно злегка зігнуте, таз рівний.",
+   "Keep the standing knee soft and hips square."
+  ],
+  "video_q": "kettlebell single leg deadlift"
+ },
+ {
+  "id": "walking-lunges",
+  "uk": "Випади в русі",
+  "en": "Walking lunges",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring adductors",
+  "steps": [
+   [
+    "Візьміть гантелі в опущені руки.",
+    "Зробіть крок уперед і опустіться у випад.",
+    "Відштовхніться й зробіть наступний крок іншою ногою.",
+    "Ідіть уперед, чергуючи ноги."
+   ],
+   [
+    "Hold dumbbells at your sides.",
+    "Step forward and lower into a lunge.",
+    "Push off and step forward with the other leg.",
+    "Keep walking, alternating legs."
+   ]
+  ],
+  "tip": [
+   "Крок досить широкий, щоб переднє коліно було над стопою.",
+   "Take a long enough step to keep the front knee over the foot."
+  ],
+  "video_q": "dumbbell walking lunges"
+ },
+ {
+  "id": "reverse-lunges",
+  "uk": "Зворотні випади",
+  "en": "Reverse lunges",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Візьміть гантелі, станьте прямо.",
+    "Зробіть крок назад і опустіться у випад.",
+    "Відштовхніться передньою ногою й поверніться.",
+    "Повторіть іншою ногою."
+   ],
+   [
+    "Hold dumbbells and stand tall.",
+    "Step back and lower into a lunge.",
+    "Push through your front leg to return.",
+    "Repeat on the other leg."
+   ]
+  ],
+  "tip": [
+   "Зворотні випади м’якші для колін, ніж випади вперед.",
+   "Reverse lunges are easier on the knees than forward lunges."
+  ],
+  "video_q": "dumbbell reverse lunge"
+ },
+ {
+  "id": "lateral-lunges",
+  "uk": "Бічні випади",
+  "en": "Lateral lunges",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "adductors quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Тримайте гантель біля грудей, станьте прямо.",
+    "Зробіть широкий крок убік.",
+    "Опустіться на цю ногу, другу тримайте прямою.",
+    "Відштовхніться й поверніться."
+   ],
+   [
+    "Hold a dumbbell at your chest and stand tall.",
+    "Take a wide step to the side.",
+    "Sit into that leg, keeping the other straight.",
+    "Push off and return."
+   ]
+  ],
+  "tip": [
+   "Відводьте таз назад, п’ята лишається на підлозі.",
+   "Push your hips back and keep your heel down."
+  ],
+  "video_q": "dumbbell lateral lunge"
+ },
+ {
+  "id": "curtsy-lunges",
+  "uk": "Перехресні випади",
+  "en": "Curtsy lunges",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "gluteal quadriceps",
+  "s": "adductors",
+  "steps": [
+   [
+    "Візьміть гантелі, станьте прямо.",
+    "Відведіть одну ногу назад і навхрест за опорну.",
+    "Опустіться, поки заднє коліно майже не торкнеться підлоги.",
+    "Поверніться й повторіть іншою ногою."
+   ],
+   [
+    "Hold dumbbells and stand tall.",
+    "Step one leg back and across behind the other.",
+    "Lower until your rear knee nearly touches the floor.",
+    "Return and repeat on the other side."
+   ]
+  ],
+  "tip": [
+   "Таз тримайте рівно, не розвертайте корпус.",
+   "Keep your hips square, don’t twist your torso."
+  ],
+  "video_q": "curtsy lunge",
+  "pl": [
+   "Сідниці, середній сідничний",
+   "Glutes, glute medius"
+  ]
+ },
+ {
+  "id": "barbell-lunges",
+  "uk": "Випади зі штангою",
+  "en": "Barbell lunges",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring adductors",
+  "steps": [
+   [
+    "Покладіть гриф на трапеції.",
+    "Зробіть крок уперед і опустіться у випад.",
+    "Відштовхніться передньою ногою й поверніться.",
+    "Повторіть іншою ногою."
+   ],
+   [
+    "Place the bar on your traps.",
+    "Step forward and lower into a lunge.",
+    "Push through your front leg to return.",
+    "Repeat on the other leg."
+   ]
+  ],
+  "tip": [
+   "Ставте стопи на ширині таза, а не на одній лінії, так легше тримати баланс.",
+   "Keep your feet hip-width apart, not in line, for balance."
+  ],
+  "video_q": "barbell lunge"
+ },
+ {
+  "id": "kb-reverse-lunges",
+  "uk": "Зворотні випади з гирею",
+  "en": "Kettlebell reverse lunges",
+  "g": "legs",
+  "eq": "kettlebell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring abs",
+  "steps": [
+   [
+    "Тримайте гирю біля грудей обома руками.",
+    "Зробіть крок назад і опустіться у випад.",
+    "Відштовхніться передньою ногою й поверніться.",
+    "Чергуйте ноги."
+   ],
+   [
+    "Hold the kettlebell at your chest with both hands.",
+    "Step back and lower into a lunge.",
+    "Push through your front leg to return.",
+    "Alternate legs."
+   ]
+  ],
+  "tip": [
+   "Лікті тримайте близько до корпусу.",
+   "Keep your elbows close to your body."
+  ],
+  "video_q": "kettlebell goblet reverse lunge"
+ },
+ {
+  "id": "jump-lunges",
+  "uk": "Випади з вистрибуванням",
+  "en": "Jump lunges",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps gluteal",
+  "s": "calves hamstring",
+  "steps": [
+   [
+    "Станьте у випад.",
+    "Вистрибніть угору.",
+    "У повітрі змініть ноги.",
+    "Приземліться м’яко в випад з іншої ноги."
+   ],
+   [
+    "Get into a lunge position.",
+    "Jump up.",
+    "Switch legs in the air.",
+    "Land softly in a lunge on the other leg."
+   ]
+  ],
+  "tip": [
+   "Приземляйтеся тихо, зі зігнутими колінами.",
+   "Land quietly with bent knees."
+  ],
+  "video_q": "jump lunges"
+ },
+ {
+  "id": "step-ups",
+  "uk": "Зашагування на лаву",
+  "en": "Step-ups",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Візьміть гантелі, станьте перед лавою.",
+    "Поставте одну стопу повністю на лаву.",
+    "Підніміться, відштовхуючись верхньою ногою.",
+    "Опустіться під контролем і повторіть."
+   ],
+   [
+    "Hold dumbbells and stand facing a bench.",
+    "Place one whole foot on the bench.",
+    "Step up, pushing through the top leg.",
+    "Lower under control and repeat."
+   ]
+  ],
+  "tip": [
+   "Не відштовхуйтеся нижньою ногою, працює верхня.",
+   "Don’t push off the bottom leg, let the top leg work."
+  ],
+  "video_q": "dumbbell step up"
+ },
+ {
+  "id": "lateral-step-ups",
+  "uk": "Бічні зашагування на лаву",
+  "en": "Lateral step-ups",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "quadriceps gluteal",
+  "s": "adductors",
+  "steps": [
+   [
+    "Станьте боком до лави з гантелями в руках.",
+    "Поставте ближчу стопу на лаву.",
+    "Підніміться, випрямляючи ногу.",
+    "Опустіться під контролем."
+   ],
+   [
+    "Stand sideways to a bench, holding dumbbells.",
+    "Place the near foot on the bench.",
+    "Step up by straightening that leg.",
+    "Lower under control."
+   ]
+  ],
+  "tip": [
+   "Коліно опорної ноги не заводьте всередину.",
+   "Don’t let the working knee cave in."
+  ],
+  "video_q": "lateral step up",
+  "pl": [
+   "Квадрицепс, середній сідничний",
+   "Quads, glute medius"
+  ]
+ },
+ {
+  "id": "box-jump",
+  "uk": "Стрибки на тумбу",
+  "en": "Box jump",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps gluteal",
+  "s": "calves hamstring",
+  "steps": [
+   [
+    "Станьте перед тумбою на відстані пів кроку.",
+    "Присядьте й махніть руками назад.",
+    "Вистрибніть на тумбу, приземліться на обидві ноги.",
+    "Зійдіть з тумби кроком."
+   ],
+   [
+    "Stand half a step from the box.",
+    "Dip down and swing your arms back.",
+    "Jump onto the box, landing on both feet.",
+    "Step down off the box."
+   ]
+  ],
+  "tip": [
+   "Сходьте вниз кроком, не стрибайте назад.",
+   "Step down, don’t jump back off."
+  ],
+  "video_q": "box jump"
+ },
+ {
+  "id": "skater-squat",
+  "uk": "Присідання «ковзаняра»",
+  "en": "Skater squat",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте на одну ногу, другу зігніть назад.",
+    "Руки витягніть уперед для балансу.",
+    "Опустіться, поки заднє коліно не наблизиться до підлоги.",
+    "Підніміться на опорній нозі."
+   ],
+   [
+    "Stand on one leg, the other bent behind you.",
+    "Reach your arms forward for balance.",
+    "Lower until your rear knee nears the floor.",
+    "Stand back up on the working leg."
+   ]
+  ],
+  "tip": [
+   "Покладіть м’яку подушку під коліно, щоб контролювати глибину.",
+   "Put a soft pad under your knee to control depth."
+  ],
+  "video_q": "skater squat"
+ },
+ {
+  "id": "leg-extension",
+  "uk": "Розгинання ніг у тренажері",
+  "en": "Leg extension",
+  "g": "legs",
+  "eq": "machine",
+  "p": "quadriceps",
+  "s": "",
+  "steps": [
+   [
+    "Сядьте, валик покладіть на нижню частину гомілок.",
+    "Вісь тренажера на рівні колін.",
+    "Розігніть ноги до прямих.",
+    "Повільно опустіть вагу."
+   ],
+   [
+    "Sit down with the pad on your lower shins.",
+    "Line up the machine axis with your knees.",
+    "Extend your legs until straight.",
+    "Lower the weight slowly."
+   ]
+  ],
+  "tip": [
+   "Не кидайте вагу вниз, опускайте під контролем.",
+   "Don’t drop the weight, lower it with control."
+  ],
+  "video_q": "leg extension machine"
+ },
+ {
+  "id": "lying-leg-curl",
+  "uk": "Згинання ніг лежачи",
+  "en": "Lying leg curl",
+  "g": "legs",
+  "eq": "machine",
+  "p": "hamstring",
+  "s": "calves",
+  "steps": [
+   [
+    "Ляжте на живіт, валик над п’ятами.",
+    "Вісь тренажера на рівні колін.",
+    "Зігніть ноги, підтягуючи валик до сідниць.",
+    "Повільно опустіть вагу."
+   ],
+   [
+    "Lie face down with the pad above your heels.",
+    "Line up the machine axis with your knees.",
+    "Curl your legs, bringing the pad toward your glutes.",
+    "Lower the weight slowly."
+   ]
+  ],
+  "tip": [
+   "Притискайте таз до лави, не піднімайте його.",
+   "Keep your hips pressed to the bench."
+  ],
+  "video_q": "lying leg curl machine"
+ },
+ {
+  "id": "seated-leg-curl",
+  "uk": "Згинання ніг сидячи",
+  "en": "Seated leg curl",
+  "g": "legs",
+  "eq": "machine",
+  "p": "hamstring",
+  "s": "calves",
+  "steps": [
+   [
+    "Сядьте, валик під п’ятами, верхній валик на стегнах.",
+    "Вісь тренажера на рівні колін.",
+    "Зігніть ноги, тягнучи валик униз і назад.",
+    "Повільно поверніться."
+   ],
+   [
+    "Sit with the pad under your heels and the top pad on your thighs.",
+    "Line up the machine axis with your knees.",
+    "Curl your legs down and back.",
+    "Return slowly."
+   ]
+  ],
+  "tip": [
+   "Тримайтеся за ручки, щоб не з’їжджати з сидіння.",
+   "Hold the handles so you don’t slide off the seat."
+  ],
+  "video_q": "seated leg curl machine"
+ },
+ {
+  "id": "standing-leg-curl",
+  "uk": "Згинання ноги стоячи",
+  "en": "Standing leg curl",
+  "g": "legs",
+  "eq": "machine",
+  "p": "hamstring",
+  "s": "calves",
+  "steps": [
+   [
+    "Станьте в тренажер, валик за п’ятою робочої ноги.",
+    "Обіпріться на упор.",
+    "Зігніть ногу, підтягуючи п’яту до сідниці.",
+    "Повільно опустіть і змініть ногу."
+   ],
+   [
+    "Stand in the machine with the pad behind your working heel.",
+    "Lean on the support.",
+    "Curl your leg, heel toward your glute.",
+    "Lower slowly, then switch legs."
+   ]
+  ],
+  "tip": [
+   "Не прогинайтеся в попереку.",
+   "Don’t arch your lower back."
+  ],
+  "video_q": "standing leg curl machine"
+ },
+ {
+  "id": "nordic-curl",
+  "uk": "Скандинавські згинання",
+  "en": "Nordic curl",
+  "g": "legs",
+  "eq": "body",
+  "p": "hamstring",
+  "s": "gluteal calves",
+  "steps": [
+   [
+    "Станьте на коліна, закріпіть п’яти під упором.",
+    "Корпус тримайте прямо від колін до голови.",
+    "Повільно опускайтеся вперед, опираючись задньою поверхнею стегна.",
+    "Підстрахуйтеся руками й поверніться."
+   ],
+   [
+    "Kneel and anchor your heels under a support.",
+    "Keep a straight line from knees to head.",
+    "Lower forward slowly, resisting with your hamstrings.",
+    "Catch yourself with your hands and return."
+   ]
+  ],
+  "tip": [
+   "Починайте лише з повільного опускання, допомагаючи руками вгору.",
+   "Start with slow lowering only, pushing back up with your hands."
+  ],
+  "video_q": "nordic hamstring curl"
+ },
+ {
+  "id": "hip-abduction-machine",
+  "uk": "Розведення ніг у тренажері",
+  "en": "Hip abduction machine",
+  "g": "legs",
+  "eq": "machine",
+  "p": "gluteal",
+  "s": "",
+  "steps": [
+   [
+    "Сядьте, валики з зовнішнього боку колін.",
+    "Спину притисніть до спинки.",
+    "Розведіть ноги в сторони.",
+    "Повільно зведіть їх назад."
+   ],
+   [
+    "Sit with the pads on the outside of your knees.",
+    "Press your back against the seat.",
+    "Push your legs apart.",
+    "Bring them back slowly."
+   ]
+  ],
+  "tip": [
+   "Не робіть ривків, рухайтеся рівно.",
+   "Avoid jerking, keep the movement smooth."
+  ],
+  "video_q": "hip abduction machine",
+  "pl": [
+   "Середній сідничний",
+   "Glute medius"
+  ]
+ },
+ {
+  "id": "hip-adduction-machine",
+  "uk": "Зведення ніг у тренажері",
+  "en": "Hip adduction machine",
+  "g": "legs",
+  "eq": "machine",
+  "p": "adductors",
+  "s": "",
+  "steps": [
+   [
+    "Сядьте, валики з внутрішнього боку колін.",
+    "Спину притисніть до спинки.",
+    "Зведіть ноги разом.",
+    "Повільно розведіть їх назад."
+   ],
+   [
+    "Sit with the pads on the inside of your knees.",
+    "Press your back against the seat.",
+    "Squeeze your legs together.",
+    "Let them open slowly."
+   ]
+  ],
+  "tip": [
+   "Не розводьте ноги ширше, ніж дозволяє розтяжка.",
+   "Don’t open wider than your flexibility allows."
+  ],
+  "video_q": "hip adduction machine"
+ },
+ {
+  "id": "glute-kickback-machine",
+  "uk": "Відведення ноги назад у тренажері",
+  "en": "Glute kickback machine",
+  "g": "legs",
+  "eq": "machine",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте в тренажер, груди на упорі.",
+    "Поставте стопу на платформу.",
+    "Відведіть ногу назад до повного випрямлення таза.",
+    "Повільно поверніть і змініть ногу."
+   ],
+   [
+    "Get into the machine with your chest on the pad.",
+    "Place your foot on the platform.",
+    "Push your leg back until your hip is fully extended.",
+    "Return slowly, then switch legs."
+   ]
+  ],
+  "tip": [
+   "Не прогинайтеся в попереку в кінці руху.",
+   "Don’t arch your lower back at the top."
+  ],
+  "video_q": "glute kickback machine"
+ },
+ {
+  "id": "single-leg-press",
+  "uk": "Жим ногою в тренажері",
+  "en": "Single-leg leg press",
+  "g": "legs",
+  "eq": "machine",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Сядьте в тренажер, одну стопу поставте посередині платформи.",
+    "Зніміть упори.",
+    "Опустіть платформу до кута 90° у коліні.",
+    "Вижміть, не випрямляючи коліно повністю."
+   ],
+   [
+    "Sit in the machine with one foot mid-platform.",
+    "Release the safeties.",
+    "Lower the platform to 90° at the knee.",
+    "Press up without locking your knee."
+   ]
+  ],
+  "tip": [
+   "Беріть приблизно половину ваги від звичайного жиму.",
+   "Use about half your usual leg press weight."
+  ],
+  "video_q": "single leg leg press"
+ },
+ {
+  "id": "reverse-hyperextension",
+  "uk": "Зворотна гіперекстензія",
+  "en": "Reverse hyperextension",
+  "g": "legs",
+  "eq": "machine",
+  "p": "gluteal hamstring",
+  "s": "lower-back",
+  "steps": [
+   [
+    "Ляжте животом на лаву, таз на краю.",
+    "Тримайтеся за ручки.",
+    "Підніміть прямі ноги до лінії корпусу.",
+    "Повільно опустіть."
+   ],
+   [
+    "Lie face down on the bench, hips at the edge.",
+    "Hold the handles.",
+    "Raise your straight legs to body level.",
+    "Lower slowly."
+   ]
+  ],
+  "tip": [
+   "Не закидайте ноги вище лінії корпусу.",
+   "Don’t swing your legs above body level."
+  ],
+  "video_q": "reverse hyperextension"
+ },
+ {
+  "id": "glute-hyperextension",
+  "uk": "Гіперекстензія на сідниці",
+  "en": "Glute-focused back extension",
+  "g": "legs",
+  "eq": "machine",
+  "p": "gluteal hamstring",
+  "s": "lower-back",
+  "steps": [
+   [
+    "Станьте в тренажер для гіперекстензії, валик під тазом.",
+    "Розверніть носки трохи назовні, спину злегка округліть.",
+    "Опустіться вниз, згинаючись у тазі.",
+    "Підніміться, стискаючи сідниці."
+   ],
+   [
+    "Set up on the back extension bench, pad below your hips.",
+    "Turn your toes slightly out and round your upper back a little.",
+    "Lower down by bending at the hips.",
+    "Rise up by squeezing your glutes."
+   ]
+  ],
+  "tip": [
+   "Підніміться до прямої лінії, не вище.",
+   "Rise to a straight line, not beyond."
+  ],
+  "video_q": "glute focused back extension"
+ },
+ {
+  "id": "sled-push",
+  "uk": "Штовхання саней",
+  "en": "Sled push",
+  "g": "legs",
+  "eq": "machine",
+  "p": "quadriceps gluteal",
+  "s": "calves hamstring",
+  "steps": [
+   [
+    "Візьміться за ручки саней, руки прямі або зігнуті.",
+    "Нахиліть корпус уперед.",
+    "Штовхайте сани короткими сильними кроками.",
+    "Пройдіть задану відстань."
+   ],
+   [
+    "Grip the sled handles, arms straight or bent.",
+    "Lean your body forward.",
+    "Drive the sled with short, powerful steps.",
+    "Cover the set distance."
+   ]
+  ],
+  "tip": [
+   "Відштовхуйтеся передньою частиною стопи, спина рівна.",
+   "Push off the balls of your feet, back flat."
+  ],
+  "video_q": "sled push"
+ },
+ {
+  "id": "hip-thrust",
+  "uk": "Сідничний міст зі штангою",
+  "en": "Barbell hip thrust",
+  "g": "legs",
+  "eq": "barbell",
+  "p": "gluteal",
+  "s": "hamstring quadriceps",
+  "steps": [
+   [
+    "Сядьте спиною до лави, гриф покладіть на таз.",
+    "Стопи на ширині плечей, коліна зігнуті.",
+    "Підніміть таз до прямої лінії від колін до плечей.",
+    "Повільно опустіть таз."
+   ],
+   [
+    "Sit with your back against a bench and the bar on your hips.",
+    "Feet shoulder-width apart, knees bent.",
+    "Drive your hips up to a line from knees to shoulders.",
+    "Lower your hips slowly."
+   ]
+  ],
+  "tip": [
+   "Використовуйте м’яку накладку на гриф.",
+   "Use a pad on the bar."
+  ],
+  "video_q": "barbell hip thrust"
+ },
+ {
+  "id": "smith-hip-thrust",
+  "uk": "Сідничний міст у Сміті",
+  "en": "Smith machine hip thrust",
+  "g": "legs",
+  "eq": "machine",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Поставте лаву поперек Сміта, гриф над тазом.",
+    "Обіпріться лопатками на лаву.",
+    "Зніміть гриф і підніміть таз.",
+    "Опустіть таз під контролем."
+   ],
+   [
+    "Place a bench across the Smith machine, bar over your hips.",
+    "Rest your shoulder blades on the bench.",
+    "Unhook the bar and drive your hips up.",
+    "Lower your hips under control."
+   ]
+  ],
+  "tip": [
+   "Підборіддя тримайте притиснутим, погляд уперед.",
+   "Keep your chin tucked, eyes forward."
+  ],
+  "video_q": "smith machine hip thrust"
+ },
+ {
+  "id": "db-hip-thrust",
+  "uk": "Сідничний міст з гантеллю",
+  "en": "Dumbbell hip thrust",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Обіпріться лопатками на лаву.",
+    "Покладіть гантель на таз і тримайте руками.",
+    "Підніміть таз до прямої лінії.",
+    "Повільно опустіть."
+   ],
+   [
+    "Rest your shoulder blades on a bench.",
+    "Place a dumbbell on your hips and hold it.",
+    "Drive your hips up to a straight line.",
+    "Lower slowly."
+   ]
+  ],
+  "tip": [
+   "У верхній точці затримайтеся на секунду.",
+   "Pause for a second at the top."
+  ],
+  "video_q": "dumbbell hip thrust"
+ },
+ {
+  "id": "glute-bridge",
+  "uk": "Сідничний міст",
+  "en": "Glute bridge",
+  "g": "legs",
+  "eq": "body",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Ляжте на спину, коліна зігнуті, стопи на підлозі.",
+    "Руки покладіть уздовж тіла.",
+    "Підніміть таз, стискаючи сідниці.",
+    "Повільно опустіть."
+   ],
+   [
+    "Lie on your back, knees bent, feet flat.",
+    "Rest your arms by your sides.",
+    "Lift your hips, squeezing your glutes.",
+    "Lower slowly."
+   ]
+  ],
+  "tip": [
+   "Відштовхуйтеся п’ятами, не прогинайте поперек.",
+   "Push through your heels, don’t arch your back."
+  ],
+  "video_q": "glute bridge"
+ },
+ {
+  "id": "single-leg-glute-bridge",
+  "uk": "Сідничний міст на одній нозі",
+  "en": "Single-leg glute bridge",
+  "g": "legs",
+  "eq": "body",
+  "p": "gluteal",
+  "s": "hamstring abs",
+  "steps": [
+   [
+    "Ляжте на спину, одну ногу зігніть, другу випряміть.",
+    "Тримайте пряму ногу на рівні стегна.",
+    "Підніміть таз, відштовхуючись опорною п’ятою.",
+    "Повільно опустіть і змініть ногу."
+   ],
+   [
+    "Lie on your back, one knee bent, the other leg straight.",
+    "Hold the straight leg in line with your thigh.",
+    "Lift your hips, pushing through the planted heel.",
+    "Lower slowly, then switch legs."
+   ]
+  ],
+  "tip": [
+   "Таз має підніматися рівно, без перекосу.",
+   "Keep your hips level as you lift."
+  ],
+  "video_q": "single leg glute bridge"
+ },
+ {
+  "id": "frog-pump",
+  "uk": "Сідничний міст «жабка»",
+  "en": "Frog pump",
+  "g": "legs",
+  "eq": "body",
+  "p": "gluteal",
+  "s": "adductors",
+  "steps": [
+   [
+    "Ляжте на спину, стопи з’єднайте, коліна розведіть.",
+    "Підтягніть стопи ближче до таза.",
+    "Підніміть таз, стискаючи сідниці.",
+    "Опустіть і повторіть у швидкому темпі."
+   ],
+   [
+    "Lie on your back, soles together, knees out.",
+    "Pull your feet close to your hips.",
+    "Lift your hips, squeezing your glutes.",
+    "Lower and repeat at a quick pace."
+   ]
+  ],
+  "tip": [
+   "Робіть багато повторень, без ваги або з легкою.",
+   "Do high reps with no or light weight."
+  ],
+  "video_q": "frog pump exercise"
+ },
+ {
+  "id": "cable-kickback",
+  "uk": "Відведення ноги назад у кросовері",
+  "en": "Cable kickback",
+  "g": "legs",
+  "eq": "cable",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Закріпіть манжету на щиколотці, станьте обличчям до блока.",
+    "Тримайтеся за раму, злегка нахиліться.",
+    "Відведіть ногу назад, стискаючи сідницю.",
+    "Повільно поверніть і змініть ногу."
+   ],
+   [
+    "Strap the cuff to your ankle and face the pulley.",
+    "Hold the frame and lean forward slightly.",
+    "Kick your leg back, squeezing your glute.",
+    "Return slowly, then switch legs."
+   ]
+  ],
+  "tip": [
+   "Не прогинайтеся в попереку, рухається лише нога.",
+   "Don’t arch your back, only the leg moves."
+  ],
+  "video_q": "cable glute kickback"
+ },
+ {
+  "id": "cable-pull-through",
+  "uk": "Тяга канату між ногами",
+  "en": "Cable pull-through",
+  "g": "legs",
+  "eq": "cable",
+  "p": "gluteal hamstring",
+  "s": "lower-back",
+  "steps": [
+   [
+    "Станьте спиною до нижнього блока, канат між ногами.",
+    "Відійдіть на два кроки, стопи ширше плечей.",
+    "Відведіть таз назад, пропускаючи канат між ногами.",
+    "Випряміться, подаючи таз уперед."
+   ],
+   [
+    "Stand with your back to a low pulley, rope between your legs.",
+    "Walk out two steps, feet wider than shoulders.",
+    "Push your hips back, letting the rope pass between your legs.",
+    "Stand up, driving your hips forward."
+   ]
+  ],
+  "tip": [
+   "Руки лише тримають канат, працює таз.",
+   "Your arms just hold the rope, the hips do the work."
+  ],
+  "video_q": "cable pull through"
+ },
+ {
+  "id": "cable-hip-abduction",
+  "uk": "Відведення ноги вбік у кросовері",
+  "en": "Cable hip abduction",
+  "g": "legs",
+  "eq": "cable",
+  "p": "gluteal",
+  "s": "",
+  "steps": [
+   [
+    "Закріпіть манжету на щиколотці дальньої від блока ноги.",
+    "Станьте боком до блока, тримайтеся за раму.",
+    "Відведіть ногу вбік.",
+    "Повільно поверніть."
+   ],
+   [
+    "Strap the cuff to the ankle farther from the pulley.",
+    "Stand side-on to the pulley and hold the frame.",
+    "Raise your leg out to the side.",
+    "Return slowly."
+   ]
+  ],
+  "tip": [
+   "Не нахиляйте корпус у протилежний бік.",
+   "Don’t lean your torso away."
+  ],
+  "video_q": "cable hip abduction",
+  "pl": [
+   "Середній сідничний",
+   "Glute medius"
+  ]
+ },
+ {
+  "id": "donkey-kicks",
+  "uk": "Махи ногою назад стоячи рачки",
+  "en": "Donkey kicks",
+  "g": "legs",
+  "eq": "body",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте рачки, руки під плечима.",
+    "Тримайте коліно зігнутим під кутом 90°.",
+    "Підніміть ногу, підошвою до стелі.",
+    "Опустіть і повторіть."
+   ],
+   [
+    "Get on all fours, hands under shoulders.",
+    "Keep your knee bent at 90°.",
+    "Lift your leg, sole toward the ceiling.",
+    "Lower and repeat."
+   ]
+  ],
+  "tip": [
+   "Не прогинайтеся в попереку, напружте прес.",
+   "Don’t arch your back, brace your abs."
+  ],
+  "video_q": "donkey kicks exercise"
+ },
+ {
+  "id": "fire-hydrant",
+  "uk": "Відведення ноги вбік стоячи рачки",
+  "en": "Fire hydrant",
+  "g": "legs",
+  "eq": "body",
+  "p": "gluteal",
+  "s": "obliques",
+  "steps": [
+   [
+    "Станьте рачки.",
+    "Тримайте коліно зігнутим.",
+    "Підніміть ногу вбік до рівня таза.",
+    "Повільно опустіть."
+   ],
+   [
+    "Get on all fours.",
+    "Keep your knee bent.",
+    "Lift your leg out to the side to hip level.",
+    "Lower slowly."
+   ]
+  ],
+  "tip": [
+   "Не перекочуйтеся на опорну руку, корпус нерухомий.",
+   "Don’t lean onto the supporting arm, keep your torso still."
+  ],
+  "video_q": "fire hydrant exercise",
+  "pl": [
+   "Середній сідничний",
+   "Glute medius"
+  ]
+ },
+ {
+  "id": "side-lying-leg-raise",
+  "uk": "Підйом ноги лежачи на боці",
+  "en": "Side-lying leg raise",
+  "g": "legs",
+  "eq": "body",
+  "p": "gluteal",
+  "s": "obliques",
+  "steps": [
+   [
+    "Ляжте на бік, ноги прямі.",
+    "Голову покладіть на руку.",
+    "Підніміть верхню ногу вгору.",
+    "Повільно опустіть."
+   ],
+   [
+    "Lie on your side, legs straight.",
+    "Rest your head on your arm.",
+    "Lift your top leg up.",
+    "Lower slowly."
+   ]
+  ],
+  "tip": [
+   "Носок тримайте спрямованим уперед, не вгору.",
+   "Point your toes forward, not up."
+  ],
+  "video_q": "side lying leg raise",
+  "pl": [
+   "Середній сідничний",
+   "Glute medius"
+  ]
+ },
+ {
+  "id": "copenhagen-plank",
+  "uk": "Копенгагенська планка",
+  "en": "Copenhagen plank",
+  "g": "legs",
+  "eq": "body",
+  "p": "adductors",
+  "s": "obliques abs",
+  "steps": [
+   [
+    "Ляжте на бік, верхню ногу покладіть на лаву.",
+    "Обіпріться на лікоть.",
+    "Підніміть таз до прямої лінії.",
+    "Тримайте положення заданий час."
+   ],
+   [
+    "Lie on your side with your top leg on a bench.",
+    "Prop up on your elbow.",
+    "Lift your hips into a straight line.",
+    "Hold for the set time."
+   ]
+  ],
+  "tip": [
+   "Для легшого варіанта покладіть на лаву коліно, а не стопу.",
+   "For an easier version, rest your knee on the bench instead of your foot."
+  ],
+  "video_q": "copenhagen plank",
+  "timed": true
+ },
+ {
+  "id": "wall-sit",
+  "uk": "Стільчик біля стіни",
+  "en": "Wall sit",
+  "g": "legs",
+  "eq": "body",
+  "p": "quadriceps",
+  "s": "gluteal",
+  "steps": [
+   [
+    "Притисніться спиною до стіни.",
+    "Опустіться, поки стегна не стануть паралельно підлозі.",
+    "Коліна над стопами.",
+    "Тримайте положення заданий час."
+   ],
+   [
+    "Press your back against a wall.",
+    "Slide down until your thighs are parallel to the floor.",
+    "Keep your knees over your feet.",
+    "Hold for the set time."
+   ]
+  ],
+  "tip": [
+   "Дихайте рівно, не затримуйте дихання.",
+   "Breathe steadily, don’t hold your breath."
+  ],
+  "video_q": "wall sit exercise",
+  "timed": true
+ },
+ {
+  "id": "seated-calf-raise",
+  "uk": "Підйом на носки сидячи",
+  "en": "Seated calf raise",
+  "g": "legs",
+  "eq": "machine",
+  "p": "calves",
+  "s": "",
+  "steps": [
+   [
+    "Сядьте, валик покладіть на стегна біля колін.",
+    "Носки на краю платформи.",
+    "Опустіть п’яти якомога нижче.",
+    "Підніміться на носки й затримайтеся на секунду."
+   ],
+   [
+    "Sit with the pad on your thighs near the knees.",
+    "Put the balls of your feet on the platform edge.",
+    "Lower your heels as far as you can.",
+    "Rise onto your toes and hold for a second."
+   ]
+  ],
+  "tip": [
+   "Працюйте в повній амплітуді, без пружинення.",
+   "Use the full range, no bouncing."
+  ],
+  "video_q": "seated calf raise machine"
+ },
+ {
+  "id": "donkey-calf-raise",
+  "uk": "Підйом на носки в нахилі",
+  "en": "Donkey calf raise",
+  "g": "legs",
+  "eq": "machine",
+  "p": "calves",
+  "s": "",
+  "steps": [
+   [
+    "Станьте в тренажер, нахиліться, валик на тазі.",
+    "Носки на краю платформи.",
+    "Опустіть п’яти вниз.",
+    "Підніміться на носки якомога вище."
+   ],
+   [
+    "Get into the machine, bent over with the pad on your hips.",
+    "Put the balls of your feet on the platform edge.",
+    "Lower your heels.",
+    "Rise onto your toes as high as you can."
+   ]
+  ],
+  "tip": [
+   "Ноги тримайте майже прямими.",
+   "Keep your legs nearly straight."
+  ],
+  "video_q": "donkey calf raise"
+ },
+ {
+  "id": "single-leg-calf-raise",
+  "uk": "Підйом на носок на одній нозі",
+  "en": "Single-leg calf raise",
+  "g": "legs",
+  "eq": "dumbbell",
+  "p": "calves",
+  "s": "",
+  "steps": [
+   [
+    "Візьміть гантель, станьте однією ногою на сходинку.",
+    "Другою рукою тримайтеся за опору.",
+    "Опустіть п’яту нижче сходинки.",
+    "Підніміться на носок і змініть ногу після підходу."
+   ],
+   [
+    "Hold a dumbbell and stand on a step on one foot.",
+    "Hold a support with the other hand.",
+    "Lower your heel below the step.",
+    "Rise onto your toes, switch legs after the set."
+   ]
+  ],
+  "tip": [
+   "Внизу зробіть коротку паузу, щоб прибрати інерцію.",
+   "Pause briefly at the bottom to kill momentum."
+  ],
+  "video_q": "single leg calf raise"
+ },
+ {
+  "id": "standing-calf-raise-machine",
+  "uk": "Підйом на носки стоячи в тренажері",
+  "en": "Standing calf raise machine",
+  "g": "legs",
+  "eq": "machine",
+  "p": "calves",
+  "s": "",
+  "steps": [
+   [
+    "Станьте під валики, носки на краю платформи.",
+    "Випряміть ноги, спина рівна.",
+    "Опустіть п’яти якомога нижче.",
+    "Підніміться на носки якомога вище."
+   ],
+   [
+    "Step under the pads, balls of your feet on the edge.",
+    "Straighten your legs, back straight.",
+    "Lower your heels as far as you can.",
+    "Rise onto your toes as high as you can."
+   ]
+  ],
+  "tip": [
+   "Не згинайте коліна, щоб допомогти собі.",
+   "Don’t bend your knees to help the lift."
+  ],
+  "video_q": "standing calf raise machine"
+ },
+ {
+  "id": "leg-press-calf-raise",
+  "uk": "Підйом на носки в жимі ногами",
+  "en": "Leg press calf raise",
+  "g": "legs",
+  "eq": "machine",
+  "p": "calves",
+  "s": "",
+  "steps": [
+   [
+    "Сядьте в тренажер, носки на нижньому краю платформи.",
+    "Випряміть ноги, не знімаючи упори.",
+    "Відведіть носки вниз, потім натисніть ними на платформу.",
+    "Повільно поверніться."
+   ],
+   [
+    "Sit in the machine, balls of your feet on the lower edge.",
+    "Straighten your legs, keep the safeties on.",
+    "Let your toes come back, then push the platform with them.",
+    "Return slowly."
+   ]
+  ],
+  "tip": [
+   "Стопи ставте впевнено, щоб вони не зісковзнули.",
+   "Place your feet firmly so they don’t slip."
+  ],
+  "video_q": "leg press calf raise"
+ },
+ {
+  "id": "smith-calf-raise",
+  "uk": "Підйом на носки в Сміті",
+  "en": "Smith machine calf raise",
+  "g": "legs",
+  "eq": "machine",
+  "p": "calves",
+  "s": "",
+  "steps": [
+   [
+    "Поставте степ під гриф, покладіть гриф на трапеції.",
+    "Носки на краю степа.",
+    "Опустіть п’яти нижче краю.",
+    "Підніміться на носки."
+   ],
+   [
+    "Place a step under the bar and rest the bar on your traps.",
+    "Balls of your feet on the step edge.",
+    "Lower your heels below the edge.",
+    "Rise onto your toes."
+   ]
+  ],
+  "tip": [
+   "Виставте страхувальні упори перед підходом.",
+   "Set the safety stops before your set."
+  ],
+  "video_q": "smith machine calf raise"
+ },
+ {
+  "id": "tibialis-raise",
+  "uk": "Підйом носків стоячи біля стіни",
+  "en": "Tibialis raise",
+  "g": "legs",
+  "eq": "body",
+  "p": "tibialis",
+  "s": "",
+  "steps": [
+   [
+    "Притисніться спиною до стіни, стопи на пів кроку від неї.",
+    "Ноги прямі.",
+    "Підніміть носки якомога вище.",
+    "Повільно опустіть."
+   ],
+   [
+    "Lean your back against a wall, feet half a step out.",
+    "Keep your legs straight.",
+    "Lift your toes as high as you can.",
+    "Lower slowly."
+   ]
+  ],
+  "tip": [
+   "Щоб ускладнити, відставте стопи далі від стіни.",
+   "To make it harder, move your feet farther from the wall."
+  ],
+  "video_q": "tibialis raise"
+ },
+ {
+  "id": "kb-sumo-squat",
+  "uk": "Присідання сумо з гирею",
+  "en": "Kettlebell sumo squat",
+  "g": "legs",
+  "eq": "kettlebell",
+  "p": "quadriceps adductors gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте широко, носки назовні.",
+    "Тримайте гирю за ручку в опущених руках.",
+    "Опустіться, розводячи коліна.",
+    "Підніміться, стискаючи сідниці."
+   ],
+   [
+    "Take a wide stance, toes out.",
+    "Hold the kettlebell by the handle, arms down.",
+    "Squat down, pushing your knees out.",
+    "Stand up, squeezing your glutes."
+   ]
+  ],
+  "tip": [
+   "Спина рівна, груди підняті.",
+   "Keep your back flat and chest up."
+  ],
+  "video_q": "kettlebell sumo squat"
+ },
+ {
+  "id": "band-glute-bridge",
+  "uk": "Сідничний міст з резинкою",
+  "en": "Banded glute bridge",
+  "g": "legs",
+  "eq": "bands",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Надіньте резинку вище колін, ляжте на спину.",
+    "Стопи на підлозі на ширині таза.",
+    "Підніміть таз, розводячи коліна в резинку.",
+    "Повільно опустіть."
+   ],
+   [
+    "Put a band above your knees and lie on your back.",
+    "Feet flat, hip-width apart.",
+    "Lift your hips, pushing your knees into the band.",
+    "Lower slowly."
+   ]
+  ],
+  "tip": [
+   "Не дозволяйте резинці зводити коліна.",
+   "Don’t let the band pull your knees in."
+  ],
+  "video_q": "banded glute bridge",
+  "pl": [
+   "Сідниці, середній сідничний",
+   "Glutes, glute medius"
+  ]
+ },
+ {
+  "id": "band-lateral-walk",
+  "uk": "Бічна ходьба з резинкою",
+  "en": "Band lateral walk",
+  "g": "legs",
+  "eq": "bands",
+  "p": "gluteal",
+  "s": "quadriceps",
+  "steps": [
+   [
+    "Надіньте резинку вище колін або на щиколотки.",
+    "Злегка присядьте.",
+    "Крокуйте вбік, тримаючи натяг резинки.",
+    "Зробіть задану кількість кроків в обидва боки."
+   ],
+   [
+    "Put a band above your knees or around your ankles.",
+    "Get into a quarter squat.",
+    "Step sideways, keeping tension on the band.",
+    "Take the set number of steps each way."
+   ]
+  ],
+  "tip": [
+   "Не перевалюйтеся з боку на бік, корпус рівний.",
+   "Don’t sway side to side, keep your torso still."
+  ],
+  "video_q": "band lateral walk",
+  "pl": [
+   "Середній сідничний",
+   "Glute medius"
+  ]
+ },
+ {
+  "id": "band-clamshell",
+  "uk": "Розведення колін лежачи на боці з резинкою",
+  "en": "Banded clamshell",
+  "g": "legs",
+  "eq": "bands",
+  "p": "gluteal",
+  "s": "",
+  "steps": [
+   [
+    "Надіньте резинку вище колін, ляжте на бік.",
+    "Зігніть коліна, стопи разом.",
+    "Розведіть коліна, не розводячи стопи.",
+    "Повільно зведіть."
+   ],
+   [
+    "Put a band above your knees and lie on your side.",
+    "Bend your knees, feet together.",
+    "Open your knees without separating your feet.",
+    "Close slowly."
+   ]
+  ],
+  "tip": [
+   "Таз не відкочуйте назад.",
+   "Don’t roll your hips back."
+  ],
+  "video_q": "banded clamshell",
+  "pl": [
+   "Середній сідничний",
+   "Glute medius"
+  ]
+ },
+ {
+  "id": "band-squat",
+  "uk": "Присідання з резинкою",
+  "en": "Band squat",
+  "g": "legs",
+  "eq": "bands",
+  "p": "quadriceps gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте на резинку, стопи на ширині плечей.",
+    "Петлі резинки заведіть на плечі.",
+    "Опустіться до паралелі.",
+    "Підніміться, долаючи натяг."
+   ],
+   [
+    "Stand on the band, feet shoulder-width apart.",
+    "Loop the band over your shoulders.",
+    "Squat to parallel.",
+    "Stand up against the band."
+   ]
+  ],
+  "tip": [
+   "Перевірте, що резинка не зісковзне з-під стоп.",
+   "Make sure the band can’t slip from under your feet."
+  ],
+  "video_q": "resistance band squat"
+ },
+ {
+  "id": "band-kickback",
+  "uk": "Відведення ноги назад з резинкою",
+  "en": "Band kickback",
+  "g": "legs",
+  "eq": "bands",
+  "p": "gluteal",
+  "s": "hamstring",
+  "steps": [
+   [
+    "Станьте рачки, резинку накиньте на стопу.",
+    "Кінці резинки притисніть руками.",
+    "Відведіть ногу назад до прямої.",
+    "Повільно поверніть і змініть ногу."
+   ],
+   [
+    "Get on all fours with the band looped over one foot.",
+    "Pin the band ends under your hands.",
+    "Kick your leg back until straight.",
+    "Return slowly, then switch legs."
+   ]
+  ],
+  "tip": [
+   "Не прогинайтеся в попереку.",
+   "Don’t arch your lower back."
+  ],
+  "video_q": "resistance band kickback"
+ },
+ {
+  "id": "band-leg-curl",
+  "uk": "Згинання ніг з резинкою лежачи",
+  "en": "Band leg curl",
+  "g": "legs",
+  "eq": "bands",
+  "p": "hamstring",
+  "s": "calves",
+  "steps": [
+   [
+    "Закріпіть резинку низько, накиньте на щиколотки.",
+    "Ляжте на живіт обличчям від кріплення.",
+    "Зігніть ноги, підтягуючи п’яти до сідниць.",
+    "Повільно випряміть."
+   ],
+   [
+    "Anchor the band low and loop it around your ankles.",
+    "Lie face down facing away from the anchor.",
+    "Curl your heels toward your glutes.",
+    "Straighten slowly."
+   ]
+  ],
+  "tip": [
+   "Притискайте таз до підлоги.",
+   "Keep your hips pressed to the floor."
+  ],
+  "video_q": "resistance band lying leg curl"
+ },
+ {
+  "id": "band-good-morning",
+  "uk": "Нахили з резинкою",
+  "en": "Band good morning",
+  "g": "legs",
+  "eq": "bands",
+  "p": "hamstring gluteal",
+  "s": "lower-back",
+  "steps": [
+   [
+    "Станьте на резинку, петлю заведіть за шию на плечі.",
+    "Злегка зігніть коліна.",
+    "Нахиліться вперед, відводячи таз назад.",
+    "Випряміться, стискаючи сідниці."
+   ],
+   [
+    "Stand on the band and loop it behind your neck onto your shoulders.",
+    "Bend your knees slightly.",
+    "Hinge forward, pushing your hips back.",
+    "Stand up, squeezing your glutes."
+   ]
+  ],
+  "tip": [
+   "Спина рівна протягом усього руху.",
+   "Keep your back flat throughout."
+  ],
+  "video_q": "resistance band good morning"
+ }
+]

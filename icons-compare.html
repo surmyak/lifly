@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Іконки профілю</title>
+<style>
+body { margin: 0; background: linear-gradient(180deg,#28282B,#1F1F22 40%,#18181A 72%,#121213); color: #fff; font: 15px -apple-system, system-ui, sans-serif; min-height: 100vh; }
+.wrap { max-width: 390px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { font: 600 22px -apple-system; margin: 0 0 4px; }
+p.s { color: #8E8E93; margin: 0 0 20px; font-size: 13px; }
+.pack { margin-bottom: 22px; }
+.pack h2 { margin: 0 0 2px; font: 600 16px -apple-system; }
+.pack small { color: #8E8E93; font-size: 12px; }
+.list { margin-top: 10px; border-radius: 28px; background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.035)); border: 1px solid rgba(255,255,255,.09); }
+.row { display: flex; align-items: center; gap: 12px; height: 56px; padding: 0 12px; border-top: 1px solid rgba(255,255,255,.07); }
+.row:first-child { border-top: 0; }
+.ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.06); }
+.ic img { width: 18px; height: 18px; }
+.row span { flex: 1; }
+.row.out { color: #E07A72; }
+.bad { outline: 1px solid red; }
+</style></head><body><div class="wrap">
+<h1>Іконки профілю</h1>
+<p class="s">Ті самі рядки, різні безкоштовні паки. Колір і плитка як у прототипі.</p>
+<div id="out"></div>
+</div>
+<script>
+const labels = ['Зріст','Вага тіла','Вік','Стать','Мова','Одиниці ваги','Експорт бекапу','Імпорт бекапу','Змінити пароль','Вийти'];
+const packs = [
+  ['Зараз у прототипі (Lucide-подібні, контур)', 'lucide', ['ruler','scale','calendar','user-round','globe','arrow-left-right','upload','download','lock','log-out'], 'ISC'],
+  ['Phosphor Duotone', 'ph', ['ruler-duotone','scales-duotone','calendar-blank-duotone','user-duotone','globe-simple-duotone','arrows-left-right-duotone','upload-simple-duotone','download-simple-duotone','lock-simple-duotone','sign-out-duotone'], 'MIT'],
+  ['Phosphor Fill', 'ph', ['ruler-fill','scales-fill','calendar-blank-fill','user-fill','globe-simple-fill','arrows-left-right-fill','upload-simple-fill','download-simple-fill','lock-simple-fill','sign-out-fill'], 'MIT'],
+  ['Solar Bold Duotone', 'solar', ['ruler-bold-duotone','scale-bold-duotone','calendar-bold-duotone','user-bold-duotone','global-bold-duotone','transfer-horizontal-bold-duotone','upload-minimalistic-bold-duotone','download-minimalistic-bold-duotone','lock-keyhole-minimalistic-bold-duotone','logout-2-bold-duotone'], 'CC BY 4.0'],
+  ['Solar Linear', 'solar', ['ruler-linear','scale-linear','calendar-linear','user-linear','global-linear','transfer-horizontal-linear','upload-minimalistic-linear','download-minimalistic-linear','lock-keyhole-minimalistic-linear','logout-2-linear'], 'CC BY 4.0'],
+  ['Hugeicons Stroke Rounded', 'hugeicons', ['ruler','body-weight','calendar-03','user','globe-02','arrow-data-transfer-horizontal','upload-04','download-04','square-lock-02','logout-03'], 'MIT (free set)'],
+  ['Iconoir', 'iconoir', ['ruler','scale-frame-reduce','calendar','user','language','data-transfer-both','upload','download','lock','log-out'], 'MIT'],
+  ['MingCute', 'mingcute', ['ruler-line','balance-line','calendar-line','user-3-line','world-2-line','transfer-horizontal-line','upload-2-line','download-2-line','lock-line','exit-line'], 'Apache 2.0'],
+];
+const out = document.getElementById('out');
+for (const [name, set, icons, lic] of packs) {
+  const d = document.createElement('section'); d.className = 'pack';
+  d.innerHTML = `<h2>${name}</h2><small>${lic}</small><div class="list">${icons.map((ic, i) => {
+    const col = i === 9 ? '%23E07A72' : '%23d1d1d6';
+    return `<div class="row${i === 9 ? ' out' : ''}"><div class="ic"><img src="https://api.iconify.design/${set}:${ic}.svg?color=${col}" alt="" onerror="this.parentNode.classList.add('bad')"></div><span>${labels[i]}</span></div>`;
+  }).join('')}</div>`;
+  out.appendChild(d);
+}
+</script>
+</body></html>

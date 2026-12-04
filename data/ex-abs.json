@@ -1,0 +1,169 @@
+[
+{"id":"side-plank","uk":"Бічна планка","en":"Side plank","g":"abs","eq":"body","p":"obliques","s":"abs gluteal","timed":true,
+"steps":[["Ляжте на бік, обіпріться на передпліччя під плечем.","Поставте стопи одна на одну.","Підніміть таз, щоб тіло стало рівною лінією.","Утримуйте положення, потім змініть бік."],["Lie on your side, forearm under your shoulder.","Stack your feet.","Lift your hips so your body forms a straight line.","Hold, then switch sides."]],
+"tip":["Не давайте тазу провисати вниз.","Don’t let your hips sag."],"video_q":"side plank exercise"},
+
+{"id":"side-plank-hip-dip","uk":"Бічна планка з опусканням таза","en":"Side plank hip dip","g":"abs","eq":"body","p":"obliques","s":"abs",
+"steps":[["Станьте в бічну планку на передпліччі.","Опустіть таз майже до підлоги.","Підніміть таз вище за лінію тіла.","Виконайте повтори і змініть бік."],["Get into a side plank on your forearm.","Lower your hips almost to the floor.","Lift your hips above body line.","Do the reps, then switch sides."]],
+"tip":["Рухайтеся повільно, без ривків.","Move slowly, without jerking."],"video_q":"side plank hip dips"},
+
+{"id":"copenhagen-plank","uk":"Копенгагенська планка","en":"Copenhagen plank","g":"abs","eq":"body","p":"adductors obliques","s":"abs","timed":true,
+"steps":[["Ляжте на бік біля лави, обіпріться на передпліччя.","Покладіть верхню ногу на лаву.","Підніміть таз, нижню ногу тримайте вільно.","Утримуйте положення, потім змініть бік."],["Lie on your side next to a bench, on your forearm.","Rest your top leg on the bench.","Lift your hips, let the bottom leg hang free.","Hold, then switch sides."]],
+"tip":["Почніть з опорою на коліно, якщо важко.","Start with the knee on the bench if it’s too hard."],"video_q":"copenhagen plank"},
+
+{"id":"plank-shoulder-tap","uk":"Планка з торканням плечей","en":"Plank shoulder taps","g":"abs","eq":"body","p":"abs","s":"obliques deltoids",
+"steps":[["Станьте в планку на прямих руках.","Розставте стопи трохи ширше.","Торкніться рукою протилежного плеча.","Поверніть руку і змініть бік."],["Get into a high plank.","Set your feet a bit wider.","Touch the opposite shoulder with one hand.","Return the hand and switch sides."]],
+"tip":["Тримайте таз нерухомим, не розгойдуйтеся.","Keep your hips still, don’t sway."],"video_q":"plank shoulder taps"},
+
+{"id":"plank-up-down","uk":"Планка вгору-вниз","en":"Plank up-down","g":"abs","eq":"body","p":"abs","s":"triceps deltoids",
+"steps":[["Станьте в планку на передпліччях.","По черзі випряміть руки й підніміться на долоні.","Так само опустіться назад на передпліччя.","Чергуйте ведучу руку."],["Start in a forearm plank.","Press up onto your hands one arm at a time.","Lower back to your forearms the same way.","Alternate the leading arm."]],
+"tip":["Не піднімайте таз високо під час переходу.","Don’t pike your hips during the switch."],"video_q":"plank up down exercise"},
+
+{"id":"bear-hold","uk":"Утримання «ведмідь»","en":"Bear hold","g":"abs","eq":"body","p":"abs","s":"quadriceps deltoids","timed":true,
+"steps":[["Станьте на четвереньки, долоні під плечима.","Підніміть коліна на кілька сантиметрів від підлоги.","Тримайте спину рівною.","Утримуйте положення."],["Get on all fours, hands under shoulders.","Lift your knees a few centimetres off the floor.","Keep your back flat.","Hold the position."]],
+"tip":["Дихайте рівно, не затримуйте подих.","Breathe steadily, don’t hold your breath."],"video_q":"bear plank hold"},
+
+{"id":"dead-bug","uk":"Мертвий жук","en":"Dead bug","g":"abs","eq":"body","p":"abs","s":"","pl":["Глибокі м’язи кору","Deep core"],
+"steps":[["Ляжте на спину, руки вгору, коліна над тазом.","Притисніть поперек до підлоги.","Опустіть протилежні руку й ногу до підлоги.","Поверніться і змініть бік."],["Lie on your back, arms up, knees over hips.","Press your lower back into the floor.","Lower the opposite arm and leg toward the floor.","Return and switch sides."]],
+"tip":["Поперек не має відриватися від підлоги.","Keep your lower back on the floor."],"video_q":"dead bug exercise"},
+
+{"id":"bird-dog","uk":"Птах-собака","en":"Bird dog","g":"abs","eq":"body","p":"lower-back abs","s":"gluteal","pl":["Глибокі м’язи кору","Deep core"],
+"steps":[["Станьте на четвереньки, спина рівна.","Витягніть протилежні руку й ногу в лінію з тілом.","Затримайтеся на секунду.","Поверніться і змініть бік."],["Get on all fours with a flat back.","Extend the opposite arm and leg in line with your body.","Pause for a second.","Return and switch sides."]],
+"tip":["Не прогинайтеся в попереку, таз рівно.","Don’t arch your lower back, keep hips level."],"video_q":"bird dog exercise"},
+
+{"id":"hollow-hold","uk":"Утримання «човник»","en":"Hollow hold","g":"abs","eq":"body","p":"abs","s":"quadriceps","timed":true,
+"steps":[["Ляжте на спину, притисніть поперек до підлоги.","Підніміть плечі й прямі ноги від підлоги.","Витягніть руки за голову.","Утримуйте положення."],["Lie on your back, press your lower back down.","Lift your shoulders and straight legs off the floor.","Reach your arms overhead.","Hold the position."]],
+"tip":["Якщо поперек відривається, підніміть ноги вище.","If your lower back lifts, raise your legs higher."],"video_q":"hollow body hold"},
+
+{"id":"hollow-rock","uk":"Гойдання в «човнику»","en":"Hollow body rock","g":"abs","eq":"body","p":"abs","s":"quadriceps",
+"steps":[["Прийміть положення «човник».","Гойдайтеся вперед і назад, не змінюючи форми тіла.","Рухайтеся невеликою амплітудою."],["Get into a hollow hold.","Rock forward and back without changing your shape.","Keep the range small."]],
+"tip":["Тримайте тіло жорстким, як одне ціле.","Keep your body rigid, moving as one piece."],"video_q":"hollow body rock"},
+
+{"id":"ab-wheel-rollout","uk":"Розкочування з роликом","en":"Ab wheel rollout","g":"abs","eq":"body","p":"abs","s":"lower-back deltoids",
+"steps":[["Станьте на коліна, тримайте ролик під плечима.","Повільно викотіть ролик уперед.","Зупиніться, поки спина рівна.","Підтягніть ролик назад силою преса."],["Kneel and hold the wheel under your shoulders.","Slowly roll the wheel forward.","Stop while your back is still flat.","Pull the wheel back using your abs."]],
+"tip":["Не прогинайтеся в попереку, збільшуйте амплітуду поступово.","Don’t let your lower back arch; increase range gradually."],"video_q":"ab wheel rollout"},
+
+{"id":"barbell-rollout","uk":"Розкочування зі штангою","en":"Barbell rollout","g":"abs","eq":"barbell","p":"abs","s":"lower-back deltoids",
+"steps":[["Станьте на коліна, візьміть штангу з круглими дисками.","Повільно викотіть штангу вперед.","Зупиніться, поки спина рівна.","Поверніться в початкове положення."],["Kneel and grip a barbell with round plates.","Slowly roll the bar forward.","Stop while your back is still flat.","Roll back to the start."]],
+"tip":["Беріть легкі диски, щоб штанга котилася низько.","Use light plates so the bar rolls low."],"video_q":"barbell ab rollout"},
+
+{"id":"cable-crunch","uk":"Скручування на блоці","en":"Cable crunch","g":"abs","eq":"cable","p":"abs","s":"obliques",
+"steps":[["Станьте на коліна перед верхнім блоком, візьміть канат.","Тримайте канат біля голови.","Скрутіться вниз, наближаючи лікті до колін.","Повільно поверніться вгору."],["Kneel in front of a high pulley and grab the rope.","Hold the rope by your head.","Crunch down, bringing elbows toward knees.","Slowly return up."]],
+"tip":["Згинайтеся в хребті, а не в стегнах.","Curl through your spine, not your hips."],"video_q":"cable crunch"},
+
+{"id":"machine-crunch","uk":"Скручування в тренажері","en":"Machine crunch","g":"abs","eq":"machine","p":"abs","s":"",
+"steps":[["Сядьте в тренажер, налаштуйте сидіння.","Візьміться за ручки або обіпріться на подушки.","Скрутіться вперед силою преса.","Повільно поверніться назад."],["Sit in the machine and adjust the seat.","Grab the handles or rest on the pads.","Crunch forward using your abs.","Slowly return."]],
+"tip":["Не тягніть руками, працюйте пресом.","Don’t pull with your arms, use your abs."],"video_q":"ab crunch machine"},
+
+{"id":"russian-twist","uk":"Російський твіст","en":"Russian twist","g":"abs","eq":"body","p":"obliques","s":"abs",
+"steps":[["Сядьте, зігніть коліна, відхиліться назад.","Тримайте руки разом перед грудьми.","Повертайте корпус то вправо, то вліво.","За бажання візьміть диск або гантель."],["Sit, bend your knees and lean back.","Hold your hands together in front of your chest.","Rotate your torso right and left.","Hold a plate or dumbbell if you like."]],
+"tip":["Повертайте весь корпус, а не тільки руки.","Turn your whole torso, not just your arms."],"video_q":"russian twist exercise"},
+
+{"id":"bicycle-crunch","uk":"Велосипед","en":"Bicycle crunch","g":"abs","eq":"body","p":"abs obliques","s":"",
+"steps":[["Ляжте на спину, руки за головою.","Підніміть плечі й зігнуті ноги.","Тягніть лікоть до протилежного коліна, другу ногу випряміть.","Змінюйте сторони."],["Lie on your back, hands behind your head.","Lift your shoulders and bent legs.","Bring an elbow to the opposite knee, extend the other leg.","Alternate sides."]],
+"tip":["Не тягніть голову руками.","Don’t pull on your head."],"video_q":"bicycle crunch"},
+
+{"id":"heel-touch","uk":"Торкання п’ят","en":"Heel touches","g":"abs","eq":"body","p":"obliques","s":"abs",
+"steps":[["Ляжте на спину, зігніть коліна, стопи на підлозі.","Підніміть плечі від підлоги.","Тягніться рукою до п’яти, нахиляючись убік.","Чергуйте сторони."],["Lie on your back, knees bent, feet flat.","Lift your shoulders off the floor.","Reach a hand toward your heel, bending sideways.","Alternate sides."]],
+"tip":["Тримайте плечі піднятими весь підхід.","Keep your shoulders up for the whole set."],"video_q":"alternating heel touches"},
+
+{"id":"reverse-crunch","uk":"Зворотне скручування","en":"Reverse crunch","g":"abs","eq":"body","p":"abs","s":"",
+"steps":[["Ляжте на спину, руки вздовж тіла.","Підніміть зігнуті ноги, стегна вертикально.","Підкрутіть таз, відриваючи його від підлоги.","Повільно опустіть таз."],["Lie on your back, arms by your sides.","Lift your bent legs, thighs vertical.","Curl your hips off the floor.","Slowly lower your hips."]],
+"tip":["Рухайтеся пресом, без розгойдування ногами.","Use your abs, don’t swing your legs."],"video_q":"reverse crunch"},
+
+{"id":"sit-up","uk":"Підйом тулуба","en":"Sit-up","g":"abs","eq":"body","p":"abs","s":"",
+"steps":[["Ляжте на спину, зігніть коліна, закріпіть стопи.","Схрестіть руки на грудях.","Підніміть тулуб до колін.","Повільно опустіться назад."],["Lie on your back, knees bent, feet anchored.","Cross your arms on your chest.","Sit up toward your knees.","Slowly lower back down."]],
+"tip":["Опускайтеся під контролем, не падайте на спину.","Lower with control, don’t drop back."],"video_q":"sit up exercise"},
+
+{"id":"decline-sit-up","uk":"Підйом тулуба на похилій лаві","en":"Decline sit-up","g":"abs","eq":"machine","p":"abs","s":"",
+"steps":[["Ляжте на похилу лаву, закріпіть ноги під валиками.","Схрестіть руки на грудях.","Підніміть тулуб до колін.","Повільно опустіться, не торкаючись лави."],["Lie on a decline bench, feet under the pads.","Cross your arms on your chest.","Sit up toward your knees.","Lower slowly without touching the bench."]],
+"tip":["Почніть з меншого кута нахилу.","Start with a smaller decline."],"video_q":"decline sit up"},
+
+{"id":"jackknife","uk":"Складка","en":"Jackknife sit-up","g":"abs","eq":"body","p":"abs","s":"quadriceps",
+"steps":[["Ляжте на спину, руки за головою, ноги прямі.","Одночасно підніміть руки й ноги.","Торкніться руками гомілок у верхній точці.","Повільно опустіться."],["Lie on your back, arms overhead, legs straight.","Lift your arms and legs at the same time.","Touch your shins at the top.","Slowly lower down."]],
+"tip":["Опускайтеся повільно, поперек притиснутий.","Lower slowly with your lower back down."],"video_q":"jackknife sit up"},
+
+{"id":"v-up","uk":"V-підйом","en":"V-up","g":"abs","eq":"body","p":"abs","s":"quadriceps",
+"steps":[["Ляжте на спину, руки за головою, ноги прямі.","Різко підніміть тулуб і ноги, утворюючи літеру V.","Тягніться руками до стоп.","Під контролем опустіться."],["Lie on your back, arms overhead, legs straight.","Lift your torso and legs into a V shape.","Reach your hands toward your feet.","Lower with control."]],
+"tip":["Якщо важко, згинайте коліна.","Bend your knees if it’s too hard."],"video_q":"v up exercise"},
+
+{"id":"lying-leg-raise","uk":"Підйом ніг лежачи","en":"Lying leg raise","g":"abs","eq":"body","p":"abs","s":"",
+"steps":[["Ляжте на спину, руки вздовж тіла або під тазом.","Підніміть прямі ноги до вертикалі.","Повільно опустіть ноги, не торкаючись підлоги.","Повторіть."],["Lie on your back, hands by your sides or under your hips.","Raise straight legs to vertical.","Slowly lower without touching the floor.","Repeat."]],
+"tip":["Притискайте поперек до підлоги.","Keep your lower back pressed down."],"video_q":"lying leg raise"},
+
+{"id":"flutter-kicks","uk":"Ножиці","en":"Flutter kicks","g":"abs","eq":"body","p":"abs","s":"quadriceps",
+"steps":[["Ляжте на спину, руки під тазом.","Підніміть прямі ноги трохи над підлогою.","Почергово махайте ногами вгору-вниз.","Тримайте темп рівним."],["Lie on your back, hands under your hips.","Lift straight legs slightly off the floor.","Kick your legs up and down alternately.","Keep a steady pace."]],
+"tip":["Поперек не має відриватися від підлоги.","Keep your lower back on the floor."],"video_q":"flutter kicks exercise"},
+
+{"id":"mountain-climber","uk":"Скелелаз","en":"Mountain climber","g":"abs","eq":"body","p":"abs","s":"quadriceps deltoids",
+"steps":[["Станьте в планку на прямих руках.","Підтягніть коліно до грудей.","Поверніть ногу і змініть сторону.","Чергуйте ноги в швидкому темпі."],["Get into a high plank.","Drive one knee toward your chest.","Return it and switch legs.","Alternate at a quick pace."]],
+"tip":["Тримайте таз низько, плечі над долонями.","Keep hips low and shoulders over your hands."],"video_q":"mountain climbers exercise"},
+
+{"id":"hanging-knee-raise","uk":"Підйом колін у висі","en":"Hanging knee raise","g":"abs","eq":"bar","p":"abs","s":"forearm",
+"steps":[["Повисніть на турніку прямим хватом.","Підніміть коліна до грудей.","Підкрутіть таз у верхній точці.","Повільно опустіть ноги."],["Hang from a bar with an overhand grip.","Raise your knees toward your chest.","Curl your pelvis up at the top.","Lower your legs slowly."]],
+"tip":["Не розгойдуйтеся, гасіть інерцію.","Don’t swing, control the momentum."],"video_q":"hanging knee raise"},
+
+{"id":"hanging-oblique-knee-raise","uk":"Косий підйом колін у висі","en":"Hanging oblique knee raise","g":"abs","eq":"bar","p":"obliques","s":"abs forearm",
+"steps":[["Повисніть на турніку.","Підніміть коліна вгору і вбік.","Повільно опустіть ноги.","Чергуйте сторони."],["Hang from a bar.","Raise your knees up and to one side.","Lower your legs slowly.","Alternate sides."]],
+"tip":["Рухайтеся повільно, без розгойдування.","Move slowly, without swinging."],"video_q":"hanging oblique knee raise"},
+
+{"id":"captains-chair-knee-raise","uk":"Підйом колін на брусах","en":"Captain’s chair knee raise","g":"abs","eq":"machine","p":"abs","s":"obliques",
+"steps":[["Обіпріться передпліччями на тренажер, спина до подушки.","Підніміть коліна до грудей.","Підкрутіть таз у верхній точці.","Повільно опустіть ноги."],["Rest your forearms on the station, back against the pad.","Raise your knees toward your chest.","Curl your pelvis up at the top.","Lower your legs slowly."]],
+"tip":["Не відривайте спину від подушки.","Keep your back against the pad."],"video_q":"captains chair knee raise"},
+
+{"id":"toes-to-bar","uk":"Носки до турніка","en":"Toes to bar","g":"abs","eq":"bar","p":"abs","s":"forearm upper-back",
+"steps":[["Повисніть на турніку, хват на ширині плечей.","Напружте прес і злегка відведіть ноги назад.","Підніміть ноги й торкніться турніка носками.","Під контролем опустіть ноги."],["Hang from the bar, hands shoulder-width.","Brace your abs and bring your legs slightly back.","Lift your legs and touch the bar with your toes.","Lower your legs with control."]],
+"tip":["Тисніть руками на турнік, щоб не розгойдуватися.","Press down on the bar to limit swinging."],"video_q":"toes to bar"},
+
+{"id":"l-sit","uk":"Кут","en":"L-sit","g":"abs","eq":"body","p":"abs","s":"quadriceps triceps","timed":true,
+"steps":[["Сядьте між паралетами або брусами, руки поруч зі стегнами.","Випряміть руки й підніміть тіло.","Підніміть прямі ноги паралельно підлозі.","Утримуйте положення."],["Sit between parallettes or dip bars, hands by your hips.","Straighten your arms and lift your body.","Raise straight legs parallel to the floor.","Hold the position."]],
+"tip":["Почніть із зігнутими колінами, якщо важко.","Start with bent knees if it’s too hard."],"video_q":"l sit hold"},
+
+{"id":"dragon-flag","uk":"Прапор дракона","en":"Dragon flag","g":"abs","eq":"body","p":"abs","s":"lower-back",
+"steps":[["Ляжте на лаву, тримайтеся руками за її край за головою.","Підніміть тіло на лопатки рівною лінією.","Повільно опустіть тіло, не згинаючись у стегнах.","Зупиніться над лавою і підніміться знову."],["Lie on a bench, gripping its edge behind your head.","Lift your body onto your shoulder blades in a straight line.","Slowly lower without bending at the hips.","Stop above the bench and lift again."]],
+"tip":["Складна вправа, починайте з негативної фази.","Advanced move; start with slow negatives."],"video_q":"dragon flag exercise"},
+
+{"id":"pallof-press","uk":"Жим Паллофа","en":"Pallof press","g":"abs","eq":"cable","p":"obliques abs","s":"","pl":["Глибокі м’язи кору","Deep core"],
+"steps":[["Станьте боком до блока, ручка на рівні грудей.","Тримайте ручку біля грудей обома руками.","Випряміть руки вперед, не повертаючи корпус.","Поверніть руки до грудей. Змініть бік."],["Stand side-on to the pulley, handle at chest height.","Hold the handle at your chest with both hands.","Press straight out without letting your torso turn.","Bring it back. Switch sides."]],
+"tip":["Корпус не має повертатися слідом за тросом.","Don’t let the cable rotate your torso."],"video_q":"pallof press cable"},
+
+{"id":"band-pallof-press","uk":"Жим Паллофа з еспандером","en":"Band Pallof press","g":"abs","eq":"bands","p":"obliques abs","s":"","pl":["Глибокі м’язи кору","Deep core"],
+"steps":[["Закріпіть еспандер на рівні грудей, станьте боком.","Тримайте еспандер біля грудей обома руками.","Випряміть руки вперед, не повертаючи корпус.","Поверніть руки до грудей. Змініть бік."],["Anchor a band at chest height and stand side-on.","Hold the band at your chest with both hands.","Press straight out without letting your torso turn.","Bring it back. Switch sides."]],
+"tip":["Відійдіть далі, щоб збільшити опір.","Step farther away for more resistance."],"video_q":"band pallof press"},
+
+{"id":"cable-woodchopper","uk":"Дроворуб на блоці","en":"Cable woodchopper","g":"abs","eq":"cable","p":"obliques","s":"abs deltoids",
+"steps":[["Станьте боком до верхнього блока, візьміть ручку обома руками.","Тягніть ручку по діагоналі вниз до протилежного стегна.","Повертайте корпус, руки майже прямі.","Повільно поверніться. Змініть бік."],["Stand side-on to a high pulley, handle in both hands.","Pull diagonally down toward the opposite hip.","Rotate your torso, arms nearly straight.","Return slowly. Switch sides."]],
+"tip":["Повертайтеся корпусом і стегнами, не тягніть руками.","Rotate through torso and hips, don’t pull with your arms."],"video_q":"cable woodchopper"},
+
+{"id":"band-woodchopper","uk":"Дроворуб з еспандером","en":"Band woodchopper","g":"abs","eq":"bands","p":"obliques","s":"abs deltoids",
+"steps":[["Закріпіть еспандер угорі, станьте боком.","Тягніть еспандер по діагоналі вниз до протилежного стегна.","Повертайте корпус, руки майже прямі.","Повільно поверніться. Змініть бік."],["Anchor a band high and stand side-on.","Pull it diagonally down toward the opposite hip.","Rotate your torso, arms nearly straight.","Return slowly. Switch sides."]],
+"tip":["Контролюйте зворотний рух, не дозволяйте еспандеру смикати.","Control the return, don’t let the band snap back."],"video_q":"resistance band woodchopper"},
+
+{"id":"landmine-rotation","uk":"Повороти зі штангою в кутку","en":"Landmine rotation","g":"abs","eq":"barbell","p":"obliques","s":"abs deltoids",
+"steps":[["Закріпіть один кінець штанги, візьміть інший обома руками.","Тримайте штангу над головою на прямих руках.","Опустіть кінець штанги дугою до одного стегна.","Проведіть дугою до іншого стегна."],["Anchor one end of a barbell, hold the other with both hands.","Hold the bar overhead with straight arms.","Lower the end in an arc toward one hip.","Arc it over to the other hip."]],
+"tip":["Повертайте стопи разом з корпусом.","Pivot your feet with your torso."],"video_q":"landmine rotation"},
+
+{"id":"dumbbell-side-bend","uk":"Нахили в бік з гантеллю","en":"Dumbbell side bend","g":"abs","eq":"dumbbell","p":"obliques","s":"",
+"steps":[["Станьте рівно, гантель в одній руці.","Нахиліться в бік гантелі.","Поверніться у вертикальне положення силою косих м’язів.","Виконайте повтори і змініть руку."],["Stand tall, dumbbell in one hand.","Bend sideways toward the dumbbell.","Return upright using your obliques.","Do the reps, then switch hands."]],
+"tip":["Нахиляйтеся строго в бік, без нахилу вперед.","Bend straight to the side, not forward."],"video_q":"dumbbell side bend"},
+
+{"id":"kettlebell-windmill","uk":"Млин з гирею","en":"Kettlebell windmill","g":"abs","eq":"kettlebell","p":"obliques","s":"deltoids hamstring",
+"steps":[["Підніміть гирю над головою на прямій руці.","Розверніть стопи трохи в бік від гирі.","Відведіть таз і нахиліться, тягнучись вільною рукою до стопи.","Поверніться вгору, дивлячись на гирю."],["Press a kettlebell overhead with a straight arm.","Turn your feet slightly away from the kettlebell.","Push your hips out and lean down, reaching to your foot.","Return up, eyes on the kettlebell."]],
+"tip":["Рука з гирею завжди пряма і вертикальна.","Keep the kettlebell arm straight and vertical."],"video_q":"kettlebell windmill"},
+
+{"id":"turkish-get-up","uk":"Турецький підйом","en":"Turkish get-up","g":"abs","eq":"kettlebell","p":"abs deltoids","s":"gluteal quadriceps",
+"steps":[["Ляжте на спину, гиря на прямій руці над плечем.","Підведіться на лікоть, потім на долоню.","Підніміть таз, заведіть ногу назад і станьте на коліно.","Встаньте, потім поверніться тим самим шляхом."],["Lie on your back, kettlebell pressed above your shoulder.","Rise onto your elbow, then your hand.","Lift your hips, sweep the leg back and kneel.","Stand up, then reverse the steps."]],
+"tip":["Вивчіть рух спершу без ваги.","Learn the movement without weight first."],"video_q":"turkish get up kettlebell"},
+
+{"id":"stir-the-pot","uk":"Помішування на м’ячі","en":"Stir the pot","g":"abs","eq":"body","p":"abs","s":"obliques deltoids",
+"steps":[["Станьте в планку, передпліччя на фітболі.","Розставте стопи на ширині плечей.","Малюйте передпліччями невеликі кола.","Змінюйте напрямок."],["Get into a plank with forearms on a stability ball.","Set your feet shoulder-width apart.","Draw small circles with your forearms.","Switch direction."]],
+"tip":["Тримайте тіло рівним, рухаються тільки руки.","Keep your body still, only the arms move."],"video_q":"stir the pot exercise"},
+
+{"id":"farmers-carry","uk":"Прогулянка фермера","en":"Farmer’s carry","g":"abs","eq":"dumbbell","p":"abs forearm","s":"trapezius","timed":true,"pl":["Кор і хват","Core and grip"],
+"steps":[["Візьміть важкі гантелі в обидві руки.","Станьте рівно, плечі опущені.","Йдіть короткими кроками заданий час або відстань.","Поставте гантелі, присівши."],["Pick up heavy dumbbells in both hands.","Stand tall, shoulders down.","Walk with short steps for time or distance.","Squat to set the dumbbells down."]],
+"tip":["Не нахиляйтеся і не горбтеся під вагою.","Don’t lean or hunch under the load."],"video_q":"farmers carry"},
+
+{"id":"suitcase-carry","uk":"Перенесення валізи","en":"Suitcase carry","g":"abs","eq":"kettlebell","p":"obliques","s":"abs forearm","timed":true,
+"steps":[["Візьміть гирю в одну руку.","Станьте рівно, плечі на одному рівні.","Йдіть заданий час або відстань.","Змініть руку."],["Pick up a kettlebell in one hand.","Stand tall with level shoulders.","Walk for time or distance.","Switch hands."]],
+"tip":["Не нахиляйтеся в бік гирі.","Don’t lean toward the weight."],"video_q":"suitcase carry"}
+]
