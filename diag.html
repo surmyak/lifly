@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lifly — перевірка</title>
+<!-- one-off check for the owner's phone: why food photos and the 3D plates / timer do not show there -->
+<style>
+body { margin: 0; padding: 24px 18px; background: #1f1f22; color: #f5f5f7; font: 15px/1.45 -apple-system, system-ui, sans-serif; }
+h1 { font-size: 22px; margin: 0 0 16px; }
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255,255,255,.08); }
+.row b { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.ok { color: #d6dc78; } .bad { color: #ff453a; }
+img { width: 64px; height: 64px; object-fit: cover; border-radius: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<h1>Перевірка Lifly</h1>
+<div id="out"></div>
+<img id="pic" alt="">
+<script>
+const rows = [];
+const out = document.getElementById('out');
+const put = (k, v, good) => { rows.push([k, v, good]); out.innerHTML = rows.map(([k, v, g]) => `<div class="row"><span>${k}</span><b class="${g === true ? 'ok' : g === false ? 'bad' : ''}">${v}</b></div>`).join(''); };
+put('Адреса', location.href);
+put('Режим', matchMedia('(display-mode: standalone)').matches ? 'встановлений застосунок' : 'браузер');
+put('Браузер', navigator.userAgent.replace(/^Mozilla\/5\.0 /, ''));
+put('Екран', `${innerWidth}×${innerHeight} · ×${devicePixelRatio}`);
+const c = document.createElement('canvas');
+const gl = c.getContext('webgl2') || c.getContext('webgl');
+put('3D (WebGL)', gl ? 'є' : 'немає', !!gl);
+if (gl) { const d = gl.getExtension('WEBGL_debug_renderer_info'); put('Відеочип', d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)); }
+const cn = navigator.connection; if (cn) put('Мережа', `${cn.effectiveType || '?'}${cn.saveData ? ' · економія трафіку' : ''}`, !cn.saveData);
+put('Онлайн', navigator.onLine ? 'так' : 'ні', navigator.onLine);
+const pic = document.getElementById('pic'), t0 = performance.now();
+pic.onload = () => put('Фото продукту', `завантажилось, ${Math.round(performance.now() - t0)} мс`, true);
+pic.onerror = () => put('Фото продукту', 'не завантажилось', false);
+pic.src = 'img/food/banana.jpg?' + Date.now();
+const t1 = performance.now();
+import('./vendor/three.module.min.js').then(() => put('Бібліотека 3D', `завантажилась, ${Math.round(performance.now() - t1)} мс`, true))
+  .catch(e => put('Бібліотека 3D', 'помилка: ' + e.message, false));
+</script>
+</body>
+</html>

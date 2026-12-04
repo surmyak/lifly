@@ -496,7 +496,7 @@ button.chip:active { background: rgba(255,255,255,.12); }
 .tab svg { width: 22px; height: 22px; }
 .tab.on { background: #f2f2f3; color: #0a0a0a; }
 /* phone: clear of the rounded screen corners, and above the system home bar when run from the home screen */
-@media (max-width: 500px) { .tabbar { bottom: max(34px, calc(env(safe-area-inset-bottom) + 12px)); } }
+@media (max-width: 500px) { .tabbar { bottom: max(18px, calc(env(safe-area-inset-bottom) - 4px)); } }
 
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
