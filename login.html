@@ -573,9 +573,9 @@ button.chip:active { background: rgba(255,255,255,.12); }
 #s-welcome .have b { color: var(--fg); font-weight: 600; }
 .lang-pill { position: absolute; top: 58px; right: 16px; z-index: 3; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.06)); box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 4px 16px rgba(0,0,0,.25); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); color: var(--fg); cursor: pointer; }
 .lang-pill > svg { width: 14px; height: 14px; color: rgba(255,255,255,.8); }
-@media (max-width: 500px) { .lang-pill { top: 12px; } #s-welcome .welcome { padding-bottom: max(56px, calc(env(safe-area-inset-bottom) + 28px)); } }
+@media (max-width: 500px) { .lang-pill { top: 12px; } #s-welcome .welcome { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 4px)); } }
 /* phone: onboarding buttons sit 28px higher than on the mockup (the owner found them too low), and above the system home bar when the app runs from the home screen */
-@media (max-width: 500px) { .ob { padding-bottom: max(68px, calc(env(safe-area-inset-bottom) + 34px)); } }
+@media (max-width: 500px) { .ob { padding-bottom: max(44px, calc(env(safe-area-inset-bottom) + 10px)); } }
 
 /* ---------- Day v2: colour photo on top, title over its lower edge, chips, muscles, exercise list ---------- */
 .day-hero { position: absolute; inset: 0 0 auto; height: 340px; z-index: 0; pointer-events: none; overflow: hidden;
