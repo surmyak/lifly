@@ -1820,7 +1820,7 @@ input, textarea { caret-color: var(--accent); }
 
     <!-- Exercise card -->
     <section class="exc" id="exc" role="dialog" aria-modal="true" aria-labelledby="exc-name">
-      <div class="top-nav"><button type="button" class="back" id="exc-back" aria-label="Назад"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17L12.237 15.2527C10.8311 13.8592 10.1281 13.1625 10.0199 12.3133C9.99337 12.1053 9.99337 11.8947 10.0199 11.6867C10.1281 10.8375 10.8311 10.1408 12.237 8.74731L14 7"/></svg></button></div>
+      <div class="top-nav"><button type="button" class="back" id="exc-back" aria-label="Назад"><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 17L12.237 15.2527C10.8311 13.8592 10.1281 13.1625 10.0199 12.3133C9.99337 12.1053 9.99337 11.8947 10.0199 11.6867C10.1281 10.8375 10.8311 10.1408 12.237 8.74731L14 7"/></svg></button><button type="button" class="back del" id="exc-del" hidden><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7L6.55 18.15C6.73 20.27 7.55 21.25 9.55 21.25H14.45C16.45 21.25 17.27 20.27 17.45 18.15L18.5 7M20 7H4M10 17V11M14 17V11M16 7V6C16 3.79086 14.2091 2 12 2C9.79086 2 8 3.79086 8 6V7"/></svg></button></div>
       <div class="exc-page" id="exc-page"></div>
       <div class="exc-foot" id="exc-foot"><button type="button" class="btn primary" id="exc-add"></button></div>
     </section>
@@ -3146,7 +3146,6 @@ function planSec(l, pe) {
 function cardRest(l, i, e, primary, secondary) {
   let h = `<section class="exc-mus glass">${figSVG(l)}<p class="exc-legend"><span><i style="background:var(--accent)"></i>${primary}</span>${secondary ? `<span><i style="background:#a1a1a6"></i>${secondary}</span>` : ''}</p></section>
     <section class="blk"><div class="blk-head"><h2>${X().tech}</h2></div><ol class="steps glass">${l.steps[i].map(s => `<li><span>${s}</span></li>`).join('')}</ol><p class="tip"><svg class="tip-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18H15M10 21.5H14"/><path d="M12 2.5C8.41 2.5 5.5 5.3 5.5 8.75C5.5 10.9 6.63 12.79 8.33 13.92C9.06 14.4 9.5 15.2 9.5 16.07V16H14.5V16.07C14.5 15.2 14.94 14.4 15.67 13.92C17.37 12.79 18.5 10.9 18.5 8.75C18.5 5.3 15.59 2.5 12 2.5Z"/></svg><span><b>${X().tipW}</b> ${l.tip[i]}</span></p></section>`;
-  if (e) h += `<button type="button" class="text-btn exc-remove" id="exc-remove"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7L6.55 18.15C6.73 20.27 7.55 21.25 9.55 21.25H14.45C16.45 21.25 17.27 20.27 17.45 18.15L18.5 7M20 7H4M10 17V11M14 17V11M16 7V6C16 3.79086 14.2091 2 12 2C9.79086 2 8 3.79086 8 6V7"/></svg>${X().removeBtn}</button>`;
   return h;
 }
 function afterCardPaint(l, e) {
@@ -3181,7 +3180,9 @@ function afterCardPaint(l, e) {
     b.classList.add('primary'); b.classList.remove('secondary');
   }
   bindPlan(l);
-  if ($('exc-remove')) $('exc-remove').onclick = () => {
+  // an exercise already in the day: the bin sits in the top bar, next to Back (it used to wait at the very end of the card)
+  const del = $('exc-del'); del.hidden = !e; del.setAttribute('aria-label', X().removeBtn);
+  del.onclick = () => {
     const d = curDay(), k = card.idx, [gone] = d.ex.splice(k, 1);
     closeCard(); paintDay(); paintProg();
     dayToast(X().removed(lang === 'uk' ? gone[0] : gone[1]), () => d.ex.splice(k, 0, gone));
