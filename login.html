@@ -486,7 +486,7 @@ button.chip:active { background: rgba(255,255,255,.12); }
 .tab svg { width: 22px; height: 22px; }
 .tab.on { background: #f2f2f3; color: #0a0a0a; }
 /* phone: clear of the rounded screen corners, and above the system home bar when run from the home screen */
-@media (max-width: 500px) { .tabbar { bottom: max(20px, calc(env(safe-area-inset-bottom) - 2px)); } }
+@media (max-width: 500px) { .tabbar { bottom: max(34px, calc(env(safe-area-inset-bottom) + 12px)); } }
 
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
@@ -2183,6 +2183,41 @@ function openPick(kind) {
   pickSheet.classList.add('open'); scrim.classList.add('open');
 }
 document.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => openPick(b.dataset.pick));
+// height and weight: a drag anywhere on the sheet turns a wheel, not only on the numbers (owner's request). Height has
+// one wheel, so the whole sheet drives it; weight has two, so the left half drives whole kg, the right half the decimal.
+// The date keeps its three wheels as they are. Native scrolling on a wheel itself stays untouched.
+(() => {
+  let drag = null;
+  const pickWheel = x => {
+    if (picking !== 'height' && picking !== 'weight') return null;
+    const ws = [...wheels.querySelectorAll('.wheel')]; if (ws.length === 1) return ws[0];
+    const r = pickSheet.getBoundingClientRect(); return ws[x < r.left + r.width / 2 ? 0 : 1];
+  };
+  pickSheet.addEventListener('pointerdown', e => {
+    if (e.target.closest('.wheel, button, input')) return;
+    const w = pickWheel(e.clientX); if (!w) return;
+    drag = { w, id: e.pointerId, y: e.clientY, top: w.scrollTop, last: e.clientY, t: performance.now(), v: 0 };
+    w.style.scrollSnapType = 'none'; pickSheet.setPointerCapture(e.pointerId);
+  });
+  pickSheet.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return; e.preventDefault();
+    const now = performance.now(), dt = Math.max(1, now - drag.t);
+    drag.v = 0.8 * ((drag.last - e.clientY) / dt) + 0.2 * drag.v; drag.last = e.clientY; drag.t = now;
+    drag.w.scrollTop = drag.top + (drag.y - e.clientY);
+  });
+  const end = e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { w, v } = drag; drag = null;
+    const max = (w.items.length - 1) * H, target = Math.max(0, Math.min(max, Math.round((w.scrollTop + v * 180) / H) * H));
+    w.scrollTo({ top: target, behavior: 'smooth' });
+    setTimeout(() => { w.style.scrollSnapType = ''; }, 450);
+  };
+  pickSheet.addEventListener('pointerup', end); pickSheet.addEventListener('pointercancel', end);
+  pickSheet.style.touchAction = 'none';
+  wheels.querySelectorAll('.wheel').forEach(w => (w.style.touchAction = 'pan-y'));
+  // mouse wheel / trackpad on the desktop preview, same split
+  pickSheet.addEventListener('wheel', e => { if (e.target.closest('.wheel')) return; const w = pickWheel(e.clientX); if (!w) return; e.preventDefault(); w.scrollBy(0, e.deltaY); }, { passive: false });
+})();
 $('pick-done').onclick = () => {
   const ws = [...wheels.querySelectorAll('.wheel')], val = k => ws[k].items[+ws[k].dataset.i || 0];
   if (picking === 'height') body.height = val(0);
