@@ -1224,7 +1224,7 @@ input, textarea { caret-color: var(--accent); }
 /* Profile: collapsing header. Photo, avatar, name and e-mail always stay; as the page scrolls the photo
    gets shorter, the avatar shrinks a little and the name rises; stats and lists slide under it through a soft blur */
 #s-user .user-page { overflow-y: auto; padding-top: 0; padding-bottom: 130px; gap: 24px; }
-.user-hdr { --hmax: 290px; --hmin: 158px; position: sticky; top: calc(var(--hmin) - var(--hmax)); z-index: 4; flex: none; height: var(--hmax); margin: 0 -16px; }
+.user-hdr { --hmax: 290px; --hmin: 158px; position: sticky; top: calc(var(--hmin) - var(--hmax)); z-index: 4; flex: none; height: calc(var(--hmax) + var(--sat, 0px)); margin: 0 -16px; }
 @media (max-width: 500px) { .user-hdr { --hmax: 250px; --hmin: 124px; } }
 .user-hdr-bg { position: absolute; inset: 0; overflow: hidden; background: #1f1f22; }
 .user-hdr-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; filter: brightness(.9); }
@@ -1304,7 +1304,7 @@ input, textarea { caret-color: var(--accent); }
 
 /* Profile: lower photo, and a long eased fade from the photo into the background (no line under the name) */
 .user-hdr { --hmax: 232px; --hmin: 146px; }
-@media (max-width: 500px) { .user-hdr { --hmax: calc(200px + var(--sat)); --hmin: calc(112px + var(--sat)); } }
+@media (max-width: 500px) { .user-hdr { --hmax: 200px; --hmin: 112px; } }
 .user-hdr-bg { -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 130px), rgba(0,0,0,.82) calc(100% - 92px), rgba(0,0,0,.5) calc(100% - 56px), rgba(0,0,0,.2) calc(100% - 24px), transparent 100%);
   mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 130px), rgba(0,0,0,.82) calc(100% - 92px), rgba(0,0,0,.5) calc(100% - 56px), rgba(0,0,0,.2) calc(100% - 24px), transparent 100%); }
 .user-hdr-bg::after { background: linear-gradient(180deg, rgba(10,10,12,.5) 0, rgba(10,10,12,.08) 30%, rgba(24,24,27,.45) 65%, rgba(34,34,37,.6) 100%); }
