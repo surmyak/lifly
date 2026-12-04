@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <!-- without this tag iPhone Safari lays the page out 980px wide and shows the desktop mockup frame, tiny -->
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lifly">
@@ -60,7 +61,9 @@ html, body { overscroll-behavior: none; }
 .home-head { position: relative !important; top: auto !important; }
 .home-head::before { display: none !important; }
 /* Safari on iPhone paints a button without its own colour in system blue: every button takes the text colour around it */
-:where(button) { color: inherit; }
+:where(button, a, input, textarea, select) { color: inherit; }
+:where(a) { text-decoration: none; }
+* { -webkit-tap-highlight-color: transparent; }
 .back { color: var(--fg); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 
