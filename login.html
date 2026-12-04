@@ -1992,6 +1992,38 @@ input, textarea { caret-color: var(--accent); }
   const set = () => document.documentElement.style.setProperty('--app-h', Math.max(screen.height, window.innerHeight) + 'px');
   set(); window.addEventListener('resize', set); window.addEventListener('orientationchange', set);
 })();
+// Phone check (temporary, for a friend's iPhone where Home does not scroll): five quick taps on the Home greeting,
+// or ?diag in the address, show a small panel with what the phone reports; tap the panel to hide it.
+(function phoneCheck() {
+  let taps = [], box = null, lastTouch = '';
+  const fmt = el => el ? (el.id ? '#' + el.id : '') + (typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).slice(0, 2).join('.') : '') || el.tagName : '—';
+  document.addEventListener('touchstart', e => { const t = e.touches[0]; if (t) lastTouch = fmt(document.elementFromPoint(t.clientX, t.clientY)) + ` @${Math.round(t.clientX)},${Math.round(t.clientY)}`; }, { passive: true, capture: true });
+  function paint() {
+    if (!box) return;
+    const h = document.querySelector('#s-home .home'), st = document.querySelector('.stage'), cs = h && getComputedStyle(h);
+    const m = navigator.userAgent.match(/OS (\d+)_(\d+)/);
+    box.textContent = [
+      `iOS ${m ? m[1] + '.' + m[2] : '?'} · ${navigator.standalone ? 'з іконки' : 'браузер'} · dvh ${CSS.supports('height', '100dvh') ? 'так' : 'ні'}`,
+      `екран ${screen.width}×${screen.height} · вікно ${innerWidth}×${innerHeight} · vv ${Math.round(visualViewport?.height || 0)} · масштаб ${(visualViewport?.scale || 1).toFixed(2)}`,
+      `--app-h ${getComputedStyle(document.documentElement).getPropertyValue('--app-h') || '—'} · stage ${st ? Math.round(st.getBoundingClientRect().height) : '?'} · body ${Math.round(document.body.getBoundingClientRect().height)}`,
+      `home: видно ${h?.clientHeight} · всього ${h?.scrollHeight} · прокручено ${Math.round(h?.scrollTop || 0)} · overflow ${cs?.overflowY}`,
+      `екран зараз: ${curScreen} · під пальцем: ${lastTouch || '—'}`,
+      `центр: ${fmt(document.elementFromPoint(innerWidth / 2, innerHeight / 2))}`,
+    ].join('\n');
+  }
+  function open() {
+    if (box) return;
+    box = document.createElement('pre');
+    box.style.cssText = 'position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top));z-index:99999;margin:0;padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.86);color:#d6dc78;font:11px/1.45 ui-monospace,Menlo,monospace;white-space:pre-wrap;pointer-events:auto';
+    box.onclick = () => { box.remove(); box = null; };
+    document.body.append(box); paint(); setInterval(paint, 500);
+  }
+  if (/[?&]diag/.test(location.search)) setTimeout(open, 1500);
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.home-greet')) return;
+    const now = Date.now(); taps = taps.filter(t => now - t < 2500); taps.push(now); if (taps.length >= 5) { taps = []; open(); }
+  }, true);
+})();
 // iPhone Safari ignores maximum-scale for a pinch: stop the pinch itself, so the app never ends up zoomed in
 // (photo cropping reads its own two-finger gesture through pointer events and still works)
 ['gesturestart', 'gesturechange'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
