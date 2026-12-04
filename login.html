@@ -945,8 +945,16 @@ input[type="search"] { -webkit-appearance: none; appearance: none; }
 .home-head::before { background: linear-gradient(180deg, rgba(40,40,43,.94) 0%, rgba(37,37,40,.86) 66%, rgba(34,34,37,0) 100%); -webkit-backdrop-filter: blur(24px) saturate(140%); backdrop-filter: blur(24px) saturate(140%); }
 
 /* warning / confirm sheets: centred title and text */
-#confirm-sheet .stack, #sheet .stack { text-align: center; }
-#confirm-sheet h3, #confirm-sheet p, #sheet h3, #sheet p { margin-left: auto; margin-right: auto; text-wrap: balance; }
+#confirm-sheet .stack, #sheet .stack, #acc-sheet .stack { text-align: center; }
+#confirm-sheet h3, #confirm-sheet p, #sheet h3, #sheet p, #acc-sheet h3, #acc-sheet p { margin-left: auto; margin-right: auto; text-wrap: balance; }
+/* status sheets (e-mail sent, account created): round badge with a line icon, address in white, a faint hint under the text */
+.sheet-badge { justify-self: center; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; color: var(--fg); background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.035)); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); margin: 4px 0 2px; }
+.sheet-badge svg { width: 28px; height: 28px; }
+.sheet-badge.ok svg { color: var(--accent); }
+.sheet b.mail { color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
+.sheet p.note { font-size: 13px; color: var(--faint); margin-top: -6px; }
+.sheet .sheet-link { justify-self: center; padding: 10px 16px; margin: -6px 0 -8px; color: var(--muted); font-size: 15px; }
+.sheet .sheet-link:disabled { color: var(--faint); cursor: default; }
 /* never leave one word alone on the last line */
 body { text-wrap: pretty; }
 h1, h2, h3, .page-title, .today-day, .auth-title, .exc-head h2 { text-wrap: balance; }
@@ -1834,9 +1842,23 @@ input, textarea { caret-color: var(--accent); }
         <button type="button" class="btn primary" id="send" data-t="send">Надіслати лист</button>
       </div>
       <div class="stack" id="reset-done" hidden>
+        <span class="sheet-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12C2.5 8.5 2.5 6.76 3.6 5.68C4.68 4.6 6.42 4.6 9.9 4.6H14.1C17.58 4.6 19.32 4.6 20.4 5.68C21.5 6.76 21.5 8.5 21.5 12C21.5 15.5 21.5 17.24 20.4 18.32C19.32 19.4 17.58 19.4 14.1 19.4H9.9C6.42 19.4 4.68 19.4 3.6 18.32C2.5 17.24 2.5 15.5 2.5 12Z"/><path d="M6.5 8.5L9.6 10.85C10.98 11.9 11.67 12.42 12 12.42C12.33 12.42 13.02 11.9 14.4 10.85L17.5 8.5"/></svg></span>
         <h3 data-t="sentTitle">Лист надіслано</h3>
         <p id="sent-text"></p>
-        <button type="button" class="btn secondary" id="done" data-t="ok">Зрозуміло</button>
+        <p class="note" data-t="spamNote">Листа немає? Гляньте в «Спамі».</p>
+        <button type="button" class="btn primary" id="done" data-t="ok">Зрозуміло</button>
+        <button type="button" class="text-btn sheet-link" id="resend">Надіслати ще раз</button>
+      </div>
+    </div>
+
+    <!-- right after sign-up: the account exists, a confirmation e-mail is on its way; onboarding waits underneath -->
+    <div class="sheet" id="acc-sheet" role="dialog" aria-modal="true" aria-labelledby="acc-title">
+      <div class="grip"></div>
+      <div class="stack">
+        <span class="sheet-badge ok" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L14.6093 13.4688C12.4732 16.0322 11.4051 17.3139 10 17.3139C8.59488 17.3139 7.52681 16.0322 5.39067 13.4688L4 11.8"/></svg></span>
+        <h3 id="acc-title" data-t="accTitle">Акаунт створено</h3>
+        <p id="acc-text"></p>
+        <button type="button" class="btn primary" id="acc-next" data-t="accNext">Далі</button>
       </div>
     </div>
 
@@ -1965,7 +1987,7 @@ const T = {
     inA:'З поверненням', inB:'Ваші дні, вправи й записи на місці', upA:'Новий акаунт', upB:'Хвилина — і можна починати', btnIn:'Увійти', btnUp:'Створити акаунт', pass:'Пароль', passPh:'Щонайменше 6 символів',
     resetTitle:'Скинути пароль', resetText:'Надішлемо лист із посиланням. Задайте новий пароль і поверніться сюди.',
     send:'Надіслати лист', sentTitle:'Лист надіслано', ok:'Зрозуміло',
-    sent: e => `Перевірте пошту ${e || ''}. Посилання відкриється в Safari: задайте там новий пароль і поверніться в застосунок.`,
+    sent: e => `Надіслали посилання на <b class="mail">${e}</b>. Відкрийте лист і задайте новий пароль.`, spamNote:'Листа немає? Гляньте в «Спамі».', resend:'Надіслати ще раз', resendIn: s => `Надіслати ще раз · 0:${String(s).padStart(2, '0')}`, resent:'Лист надіслано ще раз', accTitle:'Акаунт створено', accText: e => `Надіслали лист на <b class="mail">${e}</b>. Підтвердіть пошту, коли буде зручно: так ви зможете відновити пароль.`, accNext:'Далі',
     badPass:'Невірний email або пароль', nextIn:'Вхід виконано. Далі — Головна', show:'Показати пароль', hide:'Сховати пароль',
     skip:'Пропустити', cont:'Продовжити', bodyTitle:'Ваші параметри', bodyCap:'Вага стане першим заміром у графіку', height:'Зріст', weight:'Вага', birth:'Дата народження', finish:'Готово', pick:'Обрати', cm:'см', kg:'кг', lb:'lb', months:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'], doneAll:'Готово! Далі — Головна', skippedHome:'Пропущено. Далі — Головна', homeT:'Головна', emptyTitle:'Ще немає програм', emptyText:"Створіть першу — і тут з'явиться ваш день.", createProg:'Створити програму', plates:'Калькулятор дисків', platesSub:'Які диски почепити на гриф', timer:'Таймер відпочинку', timerSub:'Пауза між підходами', food:'Калорійність', foodSub:'Довідник продуктів', finish2:'Позначити як виконане', undo:'Скасувати', tHome:'Головна', tProg:'Програма', tStats:'Прогрес', tUser:'Профіль', today:'Сьогодні', exN: n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'вправа' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'вправи' : 'вправ'), doneLbl:'Виконано', todayWorkout:'Сьогодні', viewEx:'Переглянути вправи', exShort:'Вправи', nextWorkout:'Наступне тренування', doneWord:'виконано', dtTitle:'Виконано', nextLbl:'Далі', monthsN:['січень','лютий','березень','квітень','травень','червень','липень','серпень','вересень','жовтень','листопад','грудень'], calCount: n => `Тренувань за місяць: ${n}`, calOpen:'Весь місяць', thisWeek:'Цей тиждень', last3:'Останні 3 місяці', history:'Історія тренувань', activity:'Мої тренування', chooseActiveT:'Оберіть активну програму', chooseActiveText:'Програм кілька. Вирішіть, за якою тренуєтесь зараз.', toPrograms:'До програм', progsSubNone: n => `${n} ${n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'програми' : 'програм'} · активну не обрано`, progsT:'Програми', newProgBtn:'+ Нова програма', makeActive:'Зробити активною', progsSub: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'програма' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'програми' : 'програм'} · активна одна`, daysN: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'день' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'дні' : 'днів'}`, nowActive: n => `Тепер активна «${n}»`, progTabT:'Програма', progNoneText:'Складіть свою: назва, дні, вправи.', progT:'Програма', save:'Зберегти', renameProg:'Перейменувати', renameDay:'Перейменувати', editPlace:'Змінити місце й інвентар', delProg:'Видалити програму', delDay:'Видалити день', delete:'Видалити', delProgQ: n => `Видалити програму «${n}»?`, delProgText:'Дні й вправи зникнуть назавжди. Дати тренувань у календарі лишаться.', delDayQ: n => `Видалити «${n}»?`, delDayText:'Вправи цього дня зникнуть назавжди.', progDeleted:'Програму видалено', dayDeleted:'День видалено', reorderHint:'Утримуйте, щоб пересунути', minShort:'хв', daysT:'Дні', daysOrder:'по черзі', daysEmptyT:'Додайте перший день', daysEmptyText:'Дні йдуть по черзі. Після останнього знову перший.', addDay:'+ День', exT:'Вправи', exEmptyT:'Ще немає вправ', exEmptyText:'Оберіть одну чи кілька. План 3 × 10 зміните потім.', addEx:'+ Вправа', newProg:'Нова програма', pnName:'Назва', pnPh:'Наприклад, Верх / низ', pnPlace:'Де тренуєтесь', gym:'Зал', homePlace:'Вдома', pnEq:'Що є вдома', eqNone:'Нічого не обрано: лише вправи з власною вагою', eqSome:'Бібліотека покаже вправи з цим інвентарем', pnNext:'Далі', active:'Активна', draft:'Чернетка', draftText: n => `Чернетка «${n}» чекає на вправи.`, contDraft:'Продовжити', noEx:'Ще немає вправ', libSoon:'Бібліотека вправ — наступний екран', menuSoon:'Меню — наступний прототип', progEmptyText:"Додайте дні й вправи, і тут з'явиться ваш день.", openProg:'Відкрити програму', eq:['Гантелі','Гиря','Турнік','Резинки','Лава','Килимок'], toolsT:'Інструменти', programT:'Програма', actShort: n => `${n} за пів року`, actSub: n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'тренування' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'тренування' : 'тренувань'} за пів року`, less:'Менше', more:'Більше', workoutsN: n => (n % 10 === 1 && n % 100 !== 11 ? 'тренування' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'тренування' : 'тренувань'), thisWeekShort:'цього тижня', thisMonthShort:'цього місяця', calClose:'Згорнути', dayWord:'День', dayOfN: (i, n) => `День ${i} з ${n}`, days:['Пн','Вт','Ср','Чт','Пт','Сб','Нд'], wdays:['неділя','понеділок','вівторок','середа','четвер','пʼятниця','субота'], last:'Минулого разу', toolSoon:'Калькулятор і таймер зʼявляться у v2', tabSoon:'Ця вкладка — наступний прототип', demoProg:'Створення програми — наступний прототип. Підставив приклад «Зал 3 дні»', finished:'Відмічено. Наступного разу — наступний день', exSub:'тапніть, щоб побачити техніку', setsN: n => n + ' ' + (n % 10 === 1 && n % 100 !== 11 ? 'підхід' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20) ? 'підходи' : 'підходів'), howTo:'Техніка виконання', exSoon:'Екран вправи — наступний прототип' , nameTitle:'Як вас звати?', photoTitle:'Додати фото', photoChange:'Змінити фото', photoNote:"Фото й ім'я бачите лише ви",
     nameLbl:"Ім'я", cancel:'Скасувати', done:'Готово', photoSheet:'Фото профілю', psAdjust:'Налаштувати', psUpload:'Завантажити інше', psRemove:'Видалити фото', cropTitle:'Перемістіть і масштабуйте', otherPhoto:'Обрати інше фото', namePh:'Як до вас звертатись', next:'Далі', nextGender:'Далі — стать (крок 2 з 3)', skipped:'Пропущено. Далі — стать',
@@ -1975,7 +1997,7 @@ const T = {
     inA:'Welcome back', inB:'Your days, exercises and logs are waiting', upA:'New account', upB:'One minute and you are in', btnIn:'Sign in', btnUp:'Create account', pass:'Password', passPh:'At least 6 characters',
     resetTitle:'Reset password', resetText:'We will email you a link. Set a new password and come back here.',
     send:'Send email', sentTitle:'Email sent', ok:'Got it',
-    sent: e => `Check ${e || 'your email'}. The link opens in Safari: set a new password there and come back to the app.`,
+    sent: e => `We sent a link to <b class="mail">${e}</b>. Open the email and set a new password.`, spamNote:'No email? Check your spam folder.', resend:'Send again', resendIn: s => `Send again · 0:${String(s).padStart(2, '0')}`, resent:'Email sent again', accTitle:'Account created', accText: e => `We sent an email to <b class="mail">${e}</b>. Confirm your address when it suits you: it lets you reset your password.`, accNext:'Continue',
     badPass:'Wrong email or password', nextIn:'Signed in. Next: Home', show:'Show password', hide:'Hide password',
     skip:'Skip', cont:'Continue', bodyTitle:'Your measurements', bodyCap:'Your weight becomes the first entry in the chart', height:'Height', weight:'Weight', birth:'Date of birth', finish:'Done', pick:'Choose', cm:'cm', kg:'kg', lb:'lb', months:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], doneAll:'Done! Next: Home', skippedHome:'Skipped. Next: Home', homeT:'Home', emptyTitle:'No programs yet', emptyText:'Create one and your day shows up here.', createProg:'Create program', plates:'Plate calculator', platesSub:'Which plates go on the bar', timer:'Rest timer', timerSub:'Break between sets', food:'Calories', foodSub:'Food reference', finish2:'Mark as done', undo:'Undo', tHome:'Home', tProg:'Program', tStats:'Progress', tUser:'Profile', today:'Today', exN: n => n + (n === 1 ? ' exercise' : ' exercises'), doneLbl:'Done', todayWorkout:'Today', viewEx:'View exercises', exShort:'Exercises', nextWorkout:'Next workout', doneWord:'done', dtTitle:'Done', nextLbl:'Next', monthsN:['January','February','March','April','May','June','July','August','September','October','November','December'], calCount: n => `Workouts this month: ${n}`, calOpen:'Whole month', thisWeek:'This week', last3:'Last 3 months', history:'Workout history', activity:'My workouts', chooseActiveT:'Choose the active program', chooseActiveText:'You have several. Pick the one you train with now.', toPrograms:'Go to programs', progsSubNone: n => `${n} programs · none active`, progsT:'Programs', newProgBtn:'+ New program', makeActive:'Make active', progsSub: n => `${n} ${n === 1 ? 'program' : 'programs'} · one is active`, daysN: n => `${n} ${n === 1 ? 'day' : 'days'}`, nowActive: n => `“${n}” is now active`, progTabT:'Program', progNoneText:'Make your own: name, days, exercises.', progT:'Program', save:'Save', renameProg:'Rename', renameDay:'Rename', editPlace:'Change place and equipment', delProg:'Delete program', delDay:'Delete day', delete:'Delete', delProgQ: n => `Delete “${n}”?`, delProgText:'Its days and exercises will be gone for good. Workout dates stay in the calendar.', delDayQ: n => `Delete “${n}”?`, delDayText:'The exercises of this day will be gone for good.', progDeleted:'Program deleted', dayDeleted:'Day deleted', reorderHint:'Hold to move', minShort:'min', daysT:'Days', daysOrder:'in turn', daysEmptyT:'Add the first day', daysEmptyText:'Days go in turn. After the last one, the first comes again.', addDay:'+ Day', exT:'Exercises', exEmptyT:'No exercises yet', exEmptyText:'Pick one or several. You can change the 3 × 10 plan later.', addEx:'+ Exercise', newProg:'New program', pnName:'Name', pnPh:'For example, Upper / lower', pnPlace:'Where you train', gym:'Gym', homePlace:'Home', pnEq:'What you have at home', eqNone:'Nothing picked: bodyweight exercises only', eqSome:'The library will show exercises for this equipment', pnNext:'Next', active:'Active', draft:'Draft', draftText: n => `Draft “${n}” is waiting for exercises.`, contDraft:'Continue', noEx:'No exercises yet', libSoon:'Exercise library is the next screen', menuSoon:'Menu is the next prototype', progEmptyText:'Add days and exercises, and your day shows up here.', openProg:'Open program', eq:['Dumbbells','Kettlebell','Pull-up bar','Bands','Bench','Mat'], toolsT:'Tools', programT:'Program', actShort: n => `${n} in 6 months`, actSub: n => `${n} workouts in the last 6 months`, less:'Less', more:'More', workoutsN: n => (n === 1 ? 'workout' : 'workouts'), thisWeekShort:'this week', thisMonthShort:'this month', calClose:'Collapse', dayWord:'Day', dayOfN: (i, n) => `Day ${i} of ${n}`, days:['Mo','Tu','We','Th','Fr','Sa','Su'], wdays:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], last:'Last time', toolSoon:'Calculator and timer come in v2', tabSoon:'This tab is the next prototype', demoProg:'Creating a program is the next prototype. Added a sample "Gym 3 days"', finished:'Marked. Next time, the next day', exSub:'tap to see the technique', setsN: n => n + (n === 1 ? ' set' : ' sets'), howTo:'Technique', exSoon:'Exercise screen is the next prototype' , nameTitle:'What is your name?', photoTitle:'Add a photo', photoChange:'Change photo', photoNote:'Only you see your photo and name',
     nameLbl:'Name', cancel:'Cancel', done:'Done', photoSheet:'Profile photo', psAdjust:'Adjust', psUpload:'Upload another', psRemove:'Remove photo', cropTitle:'Move and scale', otherPhoto:'Choose another photo', namePh:'What should we call you', next:'Next', nextGender:'Next: gender (step 2 of 3)', skipped:'Skipped. Next: gender',
@@ -2058,15 +2080,31 @@ $('form').addEventListener('submit', async e => {
   busy = false; render();
   if (err) { authError(err); return; }
   pass.value = '';
-  if (mode === 'up' || !nameIn.value.trim()) { show('name'); return; }
+  if (mode === 'up') { show('name'); setTimeout(() => openAccSheet(email.value.trim()), 380); return; }
+  if (!nameIn.value.trim()) { show('name'); return; }
   paintHome(); show('home');
 });
+const escHTML = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+function openAccSheet(addr) { $('acc-text').innerHTML = L().accText(escHTML(addr)); $('acc-sheet').classList.add('open'); scrim.classList.add('open'); }
 
 const sheet = $('sheet'), scrim = $('scrim'), rEmail = $('reset-email');
 $('forgot').onclick = () => { rEmail.value = email.value; $('reset-form').hidden = false; $('reset-done').hidden = true; sheet.classList.add('open'); scrim.classList.add('open'); };
-const closeSheet = () => { [sheet, langSheet, $('photo-sheet'), $('phsrc-sheet'), $('pick-sheet'), $('ex-sheet'), $('prog-sheet'), $('rec-sheet'), $('opt-sheet'), $('ph-sheet'), $('menu-sheet'), $('confirm-sheet')].forEach(x => x.classList.remove('open')); scrim.classList.remove('open'); };
-scrim.onclick = closeSheet; $('done').onclick = closeSheet;
-$('send').onclick = async () => { if (window.cloud) { const err = await window.cloud.reset(rEmail.value.trim()); if (err) { toast(err); return; } } $('sent-text').textContent = L().sent(rEmail.value.trim()); $('reset-form').hidden = true; $('reset-done').hidden = false; };
+const closeSheet = () => { [sheet, langSheet, $('photo-sheet'), $('phsrc-sheet'), $('pick-sheet'), $('ex-sheet'), $('prog-sheet'), $('rec-sheet'), $('opt-sheet'), $('ph-sheet'), $('menu-sheet'), $('confirm-sheet'), $('acc-sheet')].forEach(x => x.classList.remove('open')); scrim.classList.remove('open'); };
+scrim.onclick = closeSheet; $('done').onclick = closeSheet; $('acc-next').onclick = closeSheet;
+// reset e-mail: «sent» state with the address, and a resend that waits 30 s between tries
+let resendTimer = null;
+function resendWait(s) {
+  const b = $('resend'); clearInterval(resendTimer);
+  const tick = () => { b.disabled = s > 0; b.textContent = s > 0 ? L().resendIn(s) : L().resend; if (s-- <= 0) clearInterval(resendTimer); };
+  tick(); resendTimer = setInterval(tick, 1000);
+}
+async function sendReset() { if (window.cloud) { const err = await window.cloud.reset(rEmail.value.trim()); if (err) { toast(err); return false; } } return true; }
+$('send').onclick = async () => {
+  if (!(await sendReset())) return;
+  $('sent-text').innerHTML = L().sent(escHTML(rEmail.value.trim())); $('reset-form').hidden = true; $('reset-done').hidden = false; resendWait(30);
+};
+// the restarted countdown is the feedback (a toast would sit under the sheet)
+$('resend').onclick = async () => { if (await sendReset()) resendWait(30); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 // photo & name
@@ -3583,4 +3621,4 @@ window.addEventListener('resize', () => { const el = $('day-mus'); if (el.datase
 <!-- calorie reference: its own two screens (list and food card) -->
 <script type="module" src="food-screen.js?v=h5"></script>
 <!-- accounts and data: Firebase (sign-in by e-mail, one Firestore record per account) -->
-<script type="module" src="cloud.js?v=1"></script>
+<script type="module" src="cloud.js?v=2"></script>

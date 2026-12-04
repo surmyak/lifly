@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#28282B">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="img/app-icon-192.png">
+<title>Lifly</title>
+<!-- Lifly page for the links in Firebase e-mails (new password, confirmed address) in place of Firebase's plain white page.
+     Firebase console → Authentication → Templates → each template → «Customize action URL» → https://surmyak.online/lifly/auth.html -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&display=swap">
+<style>
+:root { --fg: #f5f5f7; --muted: #8e8e93; --faint: #545458; --danger: #ff453a; --accent: #d6dc78; --accent-2: #c4cb63; --on-accent: #16170f;
+  --sys: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --display: "Geologica", "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; }
+body { min-height: 100dvh; color: var(--fg); font: 400 17px/1.4 var(--sys); background: #121213;
+  background: radial-gradient(130% 70% at 50% 0%, #28282b 0%, #1f1f22 42%, #18181a 72%, #121213 100%) fixed; }
+main { min-height: 100dvh; max-width: 440px; margin: 0 auto; display: flex; flex-direction: column;
+  padding: max(28px, env(safe-area-inset-top)) 24px max(32px, calc(env(safe-area-inset-bottom) + 12px)); }
+.logo { width: 88px; height: auto; display: block; margin: 12px 0 0; }
+.view { flex: 1; display: none; flex-direction: column; }
+.view.on { display: flex; animation: in .45s cubic-bezier(.32,.72,0,1); }
+@keyframes in { from { opacity: 0; transform: translateY(10px); } }
+.mid { margin: auto 0; padding: 40px 0; display: grid; gap: 14px; }
+.center { text-align: center; justify-items: center; }
+h1 { font: 600 30px/1.1 var(--display); letter-spacing: -0.035em; margin: 0; text-wrap: balance; hyphens: none; }
+p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.45; text-wrap: pretty; }
+.center p { text-wrap: balance; max-width: 30ch; }
+b.mail { color: var(--fg); font-weight: 600; overflow-wrap: anywhere; }
+.badge { width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 6px;
+  background: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.035)); border: 1px solid rgba(255,255,255,.09); box-shadow: inset 0 1px 0 rgba(255,255,255,.07); }
+.badge svg { width: 32px; height: 32px; }
+.badge.ok { color: var(--accent); }
+.lbl { font-size: 13px; color: var(--muted); margin: 18px 0 -6px 4px; }
+.field { display: flex; align-items: center; height: 52px; padding: 0 4px 0 16px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.field:focus-within { border-color: rgba(255,255,255,.45); }
+.field.bad { border-color: var(--danger); }
+.field input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--fg); font: 400 17px var(--sys); caret-color: var(--accent); }
+.field input::placeholder { color: var(--faint); }
+.eye { border: 0; background: transparent; color: var(--muted); width: 44px; height: 44px; border-radius: 10px; display: grid; place-items: center; cursor: pointer; }
+.eye svg { width: 22px; height: 22px; }
+.eye.on { color: var(--fg); }
+.hint { font-size: 13px; color: var(--muted); margin: -4px 0 0 4px; min-height: 18px; }
+.hint.bad { color: var(--danger); }
+.btn { height: 54px; width: 100%; border: 0; border-radius: 16px; font: 600 17px var(--sys); cursor: pointer; display: grid; place-items: center; text-decoration: none; transition: transform .1s, opacity .15s; }
+.btn:active { transform: scale(.985); }
+.btn.primary { color: var(--on-accent); background: linear-gradient(180deg, var(--accent), var(--accent-2)); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 8px 24px rgba(0,0,0,.4); }
+.btn:disabled { opacity: .45; cursor: default; }
+.foot { display: grid; gap: 8px; }
+.spin { width: 28px; height: 28px; border-radius: 50%; border: 2px solid rgba(255,255,255,.15); border-top-color: var(--fg); animation: spin .8s linear infinite; margin: 0 auto 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="img/logo-lifly.svg" alt="Lifly">
+
+  <!-- checking the link -->
+  <section class="view on" id="v-wait"><div class="mid center"><div class="spin" aria-hidden="true"></div><p data-t="wait">Перевіряємо посилання…</p></div></section>
+
+  <!-- new password -->
+  <section class="view" id="v-reset">
+    <form class="mid" id="f-reset" novalidate>
+      <h1 data-t="newT">Новий пароль</h1>
+      <p id="for-mail"></p>
+      <div class="lbl" data-t="passL">Пароль</div>
+      <div class="field" id="f-pass">
+        <input id="pass" type="password" autocomplete="new-password" minlength="6" placeholder="Щонайменше 6 символів" data-ph="passPh" aria-label="Пароль">
+        <button type="button" class="eye" id="eye" aria-label="Показати пароль"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20C8.21328 20 4.91814 16.2391 3.22067 13.8746C2.6315 13.0539 2.33691 12.6436 2.33691 12C2.33691 11.3564 2.6315 10.9461 3.22067 10.1254C4.91814 7.7609 8.21328 4 12 4C15.7867 4 19.0819 7.7609 20.7793 10.1254C21.3685 10.9461 21.6631 11.3564 21.6631 12C21.6631 12.6436 21.3685 13.0539 20.7793 13.8746C19.0819 16.2391 15.7867 20 12 20ZM9.00001 12C9.00001 13.6569 10.3432 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3432 9 9.00001 10.3431 9.00001 12Z"/></svg></button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </form>
+    <div class="foot"><button class="btn primary" id="save" form="f-reset" type="submit" data-t="save" disabled>Зберегти пароль</button></div>
+  </section>
+
+  <!-- done / confirmed / link no longer works: one layout, texts change -->
+  <section class="view" id="v-end">
+    <div class="mid center">
+      <span class="badge" id="end-badge" aria-hidden="true"></span>
+      <h1 id="end-t"></h1>
+      <p id="end-p"></p>
+    </div>
+    <div class="foot"><a class="btn primary" id="open" href="login.html" data-t="open">Відкрити Lifly</a></div>
+  </section>
+</main>
+
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
+import { getAuth, verifyPasswordResetCode, confirmPasswordReset, applyActionCode, checkActionCode } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
+
+const q = new URLSearchParams(location.search);
+const mode = q.get('mode'), code = q.get('oobCode') || '';
+const lang = (q.get('lang') || navigator.language || 'uk').toLowerCase().startsWith('en') ? 'en' : 'uk';
+document.documentElement.lang = lang;
+const TX = {
+  uk: { wait: 'Перевіряємо посилання…', newT: 'Новий пароль', forMail: e => `Для акаунта <b class="mail">${e}</b>`, passL: 'Пароль', passPh: 'Щонайменше 6 символів',
+    show: 'Показати пароль', hide: 'Сховати пароль', save: 'Зберегти пароль', saving: 'Зберігаємо…', short: 'Пароль — щонайменше 6 символів',
+    doneT: 'Пароль змінено', doneP: 'Увійдіть у Lifly з новим паролем.', okT: 'Пошту підтверджено', okP: 'Дякуємо. Тепер ви зможете відновити пароль, якщо забудете.',
+    badT: 'Посилання не працює', badP: 'Воно застаріло або вже використане. Надішліть лист ще раз із застосунку.', net: 'Немає інтернету. Спробуйте ще раз', open: 'Відкрити Lifly', title: 'Lifly' },
+  en: { wait: 'Checking the link…', newT: 'New password', forMail: e => `For <b class="mail">${e}</b>`, passL: 'Password', passPh: 'At least 6 characters',
+    show: 'Show password', hide: 'Hide password', save: 'Save password', saving: 'Saving…', short: 'Password: at least 6 characters',
+    doneT: 'Password changed', doneP: 'Sign in to Lifly with your new password.', okT: 'E-mail confirmed', okP: 'Thank you. Now you can reset your password if you ever forget it.',
+    badT: 'This link does not work', badP: 'It has expired or was already used. Send the email again from the app.', net: 'No internet connection. Try again', open: 'Open Lifly', title: 'Lifly' },
+};
+const T = TX[lang];
+document.querySelectorAll('[data-t]').forEach(el => el.textContent = T[el.dataset.t]);
+document.querySelectorAll('[data-ph]').forEach(el => el.placeholder = T[el.dataset.ph]);
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ICON = {
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7L14.6093 13.4688C12.4732 16.0322 11.4051 17.3139 10 17.3139C8.59488 17.3139 7.52681 16.0322 5.39067 13.4688L4 11.8"/></svg>',
+  bad: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12C2.5 8.5 2.5 6.76 3.6 5.68C4.68 4.6 6.42 4.6 9.9 4.6H14.1C17.58 4.6 19.32 4.6 20.4 5.68C21.5 6.76 21.5 8.5 21.5 12C21.5 15.5 21.5 17.24 20.4 18.32C19.32 19.4 17.58 19.4 14.1 19.4H9.9C6.42 19.4 4.68 19.4 3.6 18.32C2.5 17.24 2.5 15.5 2.5 12Z"/><path d="M6.5 8.5L9.6 10.85C10.98 11.9 11.67 12.42 12 12.42C12.33 12.42 13.02 11.9 14.4 10.85L17.5 8.5"/></svg>',
+};
+// «Open Lifly» goes to the sign-in form after a new password, to the app otherwise
+const cont = (() => { try { const u = new URL(q.get('continueUrl') || 'login.html', location.href); return u.hostname === location.hostname ? u.href : 'login.html'; } catch { return 'login.html'; } })();
+function view(id) { document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === id)); }
+function end(kind, t, p, href = cont) {
+  $('end-badge').className = 'badge' + (kind === 'ok' ? ' ok' : ''); $('end-badge').innerHTML = ICON[kind];
+  $('end-t').textContent = t; $('end-p').textContent = p; $('open').href = href; view('v-end');
+}
+
+const auth = getAuth(initializeApp({ apiKey: 'AIzaSyBTvP0BzXtC0RAdYCUIdTwtdK8MtnNxsO0', authDomain: 'lifly-8e9fe.firebaseapp.com', projectId: 'lifly-8e9fe', appId: '1:607366120923:web:bdeeb83fc1d1b83de453fe' }));
+auth.languageCode = lang;
+
+// demo states for the design review: ?demo=reset | done | ok | bad
+const demo = q.get('demo');
+if (demo) {
+  if (demo === 'reset') { $('for-mail').innerHTML = T.forMail('name@mail.com'); view('v-reset'); }
+  else if (demo === 'done') end('ok', T.doneT, T.doneP);
+  else if (demo === 'ok') end('ok', T.okT, T.okP);
+  else end('bad', T.badT, T.badP);
+} else if (mode === 'resetPassword') {
+  verifyPasswordResetCode(auth, code).then(mail => { $('for-mail').innerHTML = T.forMail(esc(mail)); view('v-reset'); setTimeout(() => $('pass').focus(), 300); })
+    .catch(() => end('bad', T.badT, T.badP));
+} else if (mode === 'verifyEmail') {
+  applyActionCode(auth, code).then(() => end('ok', T.okT, T.okP)).catch(() => end('bad', T.badT, T.badP));
+} else if (mode === 'recoverEmail') {
+  checkActionCode(auth, code).then(() => applyActionCode(auth, code)).then(() => end('ok', T.okT, T.okP)).catch(() => end('bad', T.badT, T.badP));
+} else end('bad', T.badT, T.badP, 'login.html');
+
+const pass = $('pass'), save = $('save'), hint = $('hint');
+pass.addEventListener('input', () => { save.disabled = pass.value.length < 6; hint.textContent = ''; hint.classList.remove('bad'); $('f-pass').classList.remove('bad'); });
+$('eye').onclick = () => { const s = pass.type === 'password'; pass.type = s ? 'text' : 'password'; $('eye').classList.toggle('on', s); $('eye').setAttribute('aria-label', s ? T.hide : T.show); pass.focus(); };
+$('eye').setAttribute('aria-label', T.show);
+$('f-reset').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (pass.value.length < 6) { hint.textContent = T.short; hint.classList.add('bad'); $('f-pass').classList.add('bad'); return; }
+  if (demo) { end('ok', T.doneT, T.doneP); return; }
+  save.disabled = true; save.textContent = T.saving;
+  try { await confirmPasswordReset(auth, code, pass.value); end('ok', T.doneT, T.doneP, 'login.html#auth'); }
+  catch (err) {
+    save.disabled = false; save.textContent = T.save;
+    if ((err.code || '').includes('weak-password')) { hint.textContent = T.short; hint.classList.add('bad'); $('f-pass').classList.add('bad'); }
+    else if ((err.code || '').includes('network')) { hint.textContent = T.net; hint.classList.add('bad'); }
+    else end('bad', T.badT, T.badP);
+  }
+});
+</script>
+</body>
+</html>

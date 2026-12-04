@@ -4,7 +4,7 @@
 // and sends changes when the connection is back. Progress photos never go here: they stay on the device.
 // The web config below is public by design; the data is protected by the Firestore rules (firestore.rules).
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, deleteUser }
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, signOut, deleteUser }
   from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js';
 import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, getDoc, getDocFromCache, setDoc, deleteDoc, serverTimestamp }
   from 'https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js';
@@ -18,6 +18,8 @@ const app = initializeApp({
   appId: '1:607366120923:web:bdeeb83fc1d1b83de453fe',
 });
 const auth = getAuth(app);
+// after a new password or a confirmed address, the Lifly page (auth.html) offers to go back to the app
+const LINK = { url: 'https://surmyak.online/lifly/login.html' };
 const db = initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }) });
 
 const MSG = {
@@ -79,8 +81,11 @@ window.cloud = {
   async auth(mode, email, pass) {
     handling = true;
     try {
-      if (mode === 'up') await createUserWithEmailAndPassword(auth, email, pass);
-      else await signInWithEmailAndPassword(auth, email, pass);
+      if (mode === 'up') {
+        const c = await createUserWithEmailAndPassword(auth, email, pass);
+        // confirmation e-mail: nothing waits on it, it only makes the address safe for password resets
+        auth.languageCode = lang; sendEmailVerification(c.user, LINK).catch(e => console.warn('[cloud] verify', e));
+      } else await signInWithEmailAndPassword(auth, email, pass);
       await load();
       if (mode === 'up') save();
       return null;
@@ -88,7 +93,7 @@ window.cloud = {
     finally { handling = false; }
   },
   async reset(email) {
-    try { auth.languageCode = lang; await sendPasswordResetEmail(auth, email); return null; }
+    try { auth.languageCode = lang; await sendPasswordResetEmail(auth, email, LINK); return null; }
     catch (e) { return (e.code || '').includes('user-not-found') ? null : why(e); } // never tell whether an address has an account
   },
   async signOut() { await save(); ready = false; localStorage.removeItem('lifly-signed'); await signOut(auth); },
