@@ -58,6 +58,14 @@ html, body { touch-action: manipulation; }
 /* pages scroll up and down only: a photo or header wider than the screen let a finger drag the whole page sideways on iPhone
    (chip rows keep their own sideways scroll) */
 .home, .page, .day-ex-blk, .lib-list, .exc-page, .ex-list, .rec-body { overflow-x: hidden; }
+/* the last card always clears the floating tab bar: room at the bottom = tab bar + the iPhone home-indicator strip,
+   and Home's blocks never squeeze to fit (they did on a short Home, so it "fit" with the last card under the tab bar and could not scroll) */
+.home > * { flex-shrink: 0; }
+@media (max-width: 500px) {
+  #s-home .home { padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)); }
+  .app #s-progs .progs-page, .app #s-stats .stats-page, .app #s-prog.as-tab .page { padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px)); }
+  .app #s-user .user-page { padding-bottom: calc(126px + env(safe-area-inset-bottom, 0px)); }
+}
 /* no overscroll-behavior on html/body: in iPhone Safari it stopped Home (a scroll area inside the page) from scrolling */
 /* Home greeting scrolls away with the page (owner, 2026-12-04); the soft top band fades in instead, as on the photo screens */
 .home-head { position: relative !important; top: auto !important; }
