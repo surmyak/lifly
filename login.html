@@ -3044,8 +3044,8 @@ function planSec(l, pe) {
     const p = parsePlan(pe[2]), timed = /\ss$/.test(pe[2]);
     const wOn = hasWeight(l, pe), w = weightOf(pe);
     return `<section class="blk" id="exc-plan"><div class="blk-head"><h2>${X().planT}</h2></div><div class="plan glass">
-        <div class="step-row"><span>${X().setsL}</span><div class="stepper"><button type="button" data-st="sets" data-d="-1" aria-label="−"${p.sets <= 1 ? ' disabled' : ''}>${MINUS}</button><output>${p.sets}</output><button type="button" data-st="sets" data-d="1" aria-label="+"${p.sets >= 10 ? ' disabled' : ''}>${PLUS}</button></div></div>
-        <div class="step-row"><span>${timed ? X().secsL : X().repsL}</span><div class="stepper"><button type="button" data-st="reps" data-d="-1" aria-label="−"${p.reps <= (timed ? 5 : 1) ? ' disabled' : ''}>${MINUS}</button><output>${p.reps}</output><button type="button" data-st="reps" data-d="1" aria-label="+">${PLUS}</button></div></div>
+        <div class="step-row"><span>${X().setsL}</span><div class="stepper"><button type="button" data-st="sets" data-d="-1" aria-label="−"${p.sets <= LIM.sets[0] ? ' disabled' : ''}>${MINUS}</button>${intIn('plan-sets', p.sets, X().setsL)}<button type="button" data-st="sets" data-d="1" aria-label="+"${p.sets >= LIM.sets[1] ? ' disabled' : ''}>${PLUS}</button></div></div>
+        <div class="step-row"><span>${timed ? X().secsL : X().repsL}</span><div class="stepper"><button type="button" data-st="reps" data-d="-1" aria-label="−"${p.reps <= repLim(timed)[0] ? ' disabled' : ''}>${MINUS}</button>${intIn('plan-reps', p.reps, timed ? X().secsL : X().repsL)}<button type="button" data-st="reps" data-d="1" aria-label="+"${p.reps >= repLim(timed)[1] ? ' disabled' : ''}>${PLUS}</button></div></div>
         ${wOn ? `<div class="step-row"><span>${isExtra(l) ? X().weightExtraL : X().weightL}</span><div class="stepper"><button type="button" data-st="w" data-d="-1" aria-label="−"${w <= 0 ? ' disabled' : ''}>${MINUS}</button><input id="plan-w" inputmode="decimal" value="${w > 0 ? fmtNum(w) : ''}" placeholder="—" aria-label="${X().weightL}"><button type="button" data-st="w" data-d="1" aria-label="+">${PLUS}</button></div></div>` : ''}
       </div></section>`;
 }
@@ -3114,11 +3114,18 @@ function bindPlan(l) {
   $('exc-page').querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
     const ex = planEntry(), timed = /\ss$/.test(ex[2]), p = parsePlan(ex[2]), d = +b.dataset.d;
     if (b.dataset.st === 'w') { const st = wStep(libById(card.id)), w = weightOf(ex); setWeight(ex, Math.max(0, Math.round((d > 0 ? Math.floor(w / st + 1e-9) * st + st : Math.ceil(w / st - 1e-9) * st - st) * 10) / 10)); repaintPlan(); return; }
-    if (b.dataset.st === 'sets') p.sets = Math.min(10, Math.max(1, p.sets + d));
-    else p.reps = timed ? Math.min(300, Math.max(5, p.reps + d * 5)) : Math.min(50, Math.max(1, p.reps + d));
+    if (b.dataset.st === 'sets') p.sets = clampInt(p.sets + d, LIM.sets);
+    else p.reps = clampInt(p.reps + d * (timed ? 5 : 1), repLim(timed));
     ex[2] = `${p.sets} × ${p.reps}${timed ? ' s' : ''}`;
     repaintPlan();
   });
+  // sets and reps can be typed too, like the weight
+  [['plan-sets', 'sets'], ['plan-reps', 'reps']].forEach(([id, k]) => bindIntIn($(id), () => {
+    const ex = planEntry(); return ex && parsePlan(ex[2])[k];
+  }, v => {
+    const ex = planEntry(); if (!ex) return; const timed = /\ss$/.test(ex[2]), p = parsePlan(ex[2]);
+    p[k] = clampInt(v, k === 'sets' ? LIM.sets : repLim(timed)); ex[2] = `${p.sets} × ${p.reps}${timed ? ' s' : ''}`; repaintPlan();
+  }));
   const pw = $('plan-w');
   if (pw) {
     pw.onfocus = () => pw.select();
@@ -3126,8 +3133,21 @@ function bindPlan(l) {
     pw.onchange = () => { const v = parseFloat(pw.value.replace(',', '.')); if (pw.value.trim() === '') setWeight(planEntry(), 0); else if (isFinite(v) && v >= 0) setWeight(planEntry(), Math.min(500, Math.round(v * 10) / 10)); repaintPlan(); };
   }
 }
+// whole numbers typed into a stepper (sets, reps, seconds): number keyboard, Enter or tapping away applies, empty or
+// nonsense puts the old value back, out-of-range snaps to the nearest allowed value
+const LIM = { sets: [1, 20], reps: [1, 100], secs: [5, 600] };
+const repLim = timed => timed ? LIM.secs : LIM.reps;
+const clampInt = (v, [lo, hi]) => Math.min(hi, Math.max(lo, Math.round(v)));
+const intIn = (id, v, label) => `<input id="${id}" class="int-in" inputmode="numeric" pattern="[0-9]*" autocomplete="off" value="${v}" aria-label="${label}">`;
+function bindIntIn(inp, get, set) {
+  if (!inp) return;
+  inp.onfocus = () => inp.select();
+  inp.onkeydown = ev => { if (ev.key === 'Enter') inp.blur(); };
+  inp.oninput = () => { const s = inp.value.replace(/\D/g, '').slice(0, 3); if (s !== inp.value) inp.value = s; };
+  inp.onchange = () => { const v = parseInt(inp.value, 10); if (isFinite(v) && v > 0) set(v); else inp.value = get() ?? ''; };
+}
 const cardIds =() => [...new Set([...lib.sel, card.id])].filter(id => !inDay(id));
-$('exc-add').onclick = () => { const pw = $('plan-w'); if (pw && document.activeElement === pw) pw.onchange(); addToDay(cardIds(), card.draft); };
+$('exc-add').onclick = () => { const a = document.activeElement; if (a && /^plan-/.test(a.id) && a.onchange) a.onchange(); addToDay(cardIds(), card.draft); };
 // weight is part of the plan: e[3] = '45 kg' (empty = not set). Every exercise can carry weight except bands
 // (a plate on a dip belt, a vest for push-ups, a plate on the back in a plank); for bodyweight and bar it is extra weight.
 const fmtNum = v => String(+v.toFixed(1)).replace('.', lang === 'uk' ? ',' : '.');
@@ -3339,11 +3359,11 @@ function paintRec() {
     return;
   }
   const timed = !!l.timed, wOn = !NO_WEIGHT.includes(l.eq);
-  const row = (k, label, val, minus) => `<div class="step-row"><span>${label}</span><div class="stepper"><button type="button" data-rs="${k}" data-d="-1" aria-label="−"${minus ? '' : ' disabled'}>${MINUS}</button>${k === 'w' ? `<input id="rec-w" inputmode="decimal" value="${recEd.w > 0 ? fmtNum(recEd.w) : ''}" placeholder="—" aria-label="${label}">` : `<output>${val}</output>`}<button type="button" data-rs="${k}" data-d="1" aria-label="+">${PLUS}</button></div></div>`;
+  const row = (k, label, val, minus) => `<div class="step-row"><span>${label}</span><div class="stepper"><button type="button" data-rs="${k}" data-d="-1" aria-label="−"${minus ? '' : ' disabled'}>${MINUS}</button>${k === 'w' ? `<input id="rec-w" inputmode="decimal" value="${recEd.w > 0 ? fmtNum(recEd.w) : ''}" placeholder="—" aria-label="${label}">` : intIn('rec-reps', val, label)}<button type="button" data-rs="${k}" data-d="1" aria-label="+">${PLUS}</button></div></div>`;
   B.innerHTML = `<div class="rec-picked"><b>${l[lang]}</b>${recEd.editing ? '' : `<button type="button" class="text-btn" id="rec-change">${SPL().recChange}</button>`}</div>
     <div class="plan glass">
       ${wOn ? row('w', isExtra(l) ? X().weightExtraL : X().weightL, recEd.w, recEd.w > 0) : ''}
-      ${row('reps', timed ? X().secsL : X().repsL, recEd.reps, recEd.reps > (timed ? 5 : 1))}
+      ${row('reps', timed ? X().secsL : X().repsL, recEd.reps, recEd.reps > repLim(timed)[0])}
       <button type="button" class="rec-date" id="rec-date" aria-expanded="${recEd.cal}"><span>${SPL().recDate}</span><b>${fmtLong(recEd.at)}</b>${CHEV.d.replace('<svg', '<svg class="chev"')}</button>
       ${recEd.cal ? calHTML() : ''}
     </div>
@@ -3353,14 +3373,17 @@ function paintRec() {
   B.querySelectorAll('[data-rs]').forEach(b => b.onclick = () => {
     const d = +b.dataset.d;
     if (b.dataset.rs === 'w') { const st = wStep(l), w = recEd.w; recEd.w = Math.max(0, Math.round((d > 0 ? Math.floor(w / st + 1e-9) * st + st : Math.ceil(w / st - 1e-9) * st - st) * 10) / 10); }
-    else recEd.reps = timed ? Math.max(5, recEd.reps + d * 5) : Math.max(1, recEd.reps + d);
+    else recEd.reps = clampInt(recEd.reps + d * (timed ? 5 : 1), repLim(timed));
     paintRec();
   });
+  bindIntIn($('rec-reps'), () => recEd.reps, v => { recEd.reps = clampInt(v, repLim(timed)); paintRec(); });
+  // any number still being typed counts when the date opens or the record is saved
+  const flush = () => { ['rec-w', 'rec-reps'].forEach(id => { const i = $(id); if (i && document.activeElement === i) i.onchange(); }); };
   const wi = $('rec-w'); if (wi) { wi.onfocus = () => wi.select(); wi.onchange = () => { const v = parseFloat(wi.value.replace(',', '.')); recEd.w = wi.value.trim() === '' ? 0 : isFinite(v) && v >= 0 ? Math.min(500, Math.round(v * 10) / 10) : recEd.w; paintRec(); }; }
-  $('rec-date').onclick = () => { if ($('rec-w')) $('rec-w').onchange(); recEd.cal = !recEd.cal; const d = new Date(recEd.at); recEd.cy = d.getFullYear(); recEd.cm = d.getMonth(); recEd.years = false; paintRec(); };
+  $('rec-date').onclick = () => { flush(); recEd.cal = !recEd.cal; const d = new Date(recEd.at); recEd.cy = d.getFullYear(); recEd.cm = d.getMonth(); recEd.years = false; paintRec(); };
   wireCal();
   $('rec-save').onclick = () => {
-    if ($('rec-w')) $('rec-w').onchange();
+    flush();
     RECORDS[recEd.id] = { w: wOn ? recEd.w : 0, reps: recEd.reps, timed, at: recEd.at, manual: true };
     closeSheet(); paintStats(); toast(SPL().recSaved);
   };
@@ -3644,8 +3667,8 @@ function fitOneLine(el, names) {
 window.addEventListener('resize', () => { const el = $('day-mus'); if (el.dataset.names) fitOneLine(el, JSON.parse(el.dataset.names)); });
 </script>
 <!-- plate calculator: its own screen, styles and hooks -->
-<script type="module" src="plates-screen.js?v=h30"></script>
-<script type="module" src="timer-screen.js?v=h10">
+<script type="module" src="plates-screen.js?v=h31"></script>
+<script type="module" src="timer-screen.js?v=h10b">
 </script>
 <!-- calorie reference: its own two screens (list and food card) -->
 <script type="module" src="food-screen.js?v=h6"></script>

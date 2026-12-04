@@ -58,7 +58,7 @@ const HTML = `
     <section class="blk pl-blk">
       <div class="blk-head"><h2 id="pl-bar-t"></h2></div>
       <div class="seg wide glass stats-seg pl-seg" role="radiogroup" id="pl-bars" style="--n:4"></div>
-      <div class="plan glass pl-own" id="pl-own" hidden><div class="step-row"><span id="pl-own-l"></span><div class="stepper"><button type="button" id="pl-own-m" aria-label="−">${I.minus}</button><output id="pl-own-v"></output><button type="button" id="pl-own-p" aria-label="+">${I.plus}</button></div></div></div>
+      <div class="plan glass pl-own" id="pl-own" hidden><div class="step-row"><span id="pl-own-l"></span><div class="stepper"><button type="button" id="pl-own-m" aria-label="−">${I.minus}</button><input id="pl-own-v" inputmode="decimal" autocomplete="off"><button type="button" id="pl-own-p" aria-label="+">${I.plus}</button></div></div></div>
     </section>
     <button type="button" class="glass pl-gym" id="pl-gym"><span id="pl-gym-l"></span><output id="pl-gym-v"></output>${I.chev}</button>
   </div>`;
@@ -109,7 +109,7 @@ function paint(animate = true) {
   el('pl-minus').disabled = pl.w <= bar;
   el('pl-bars').innerHTML = [20, 15, 10].map(b => `<button type="button" role="radio" data-bar="${b}" aria-checked="${!pl.own && pl.bar === b}">${fmtP(b)} ${t.kg}</button>`).join('')
     + `<button type="button" role="radio" data-bar="own" aria-checked="${pl.own}">${t.own}</button>`;
-  el('pl-own').hidden = !pl.own; el('pl-own-v').textContent = fmtP(pl.ownW); el('pl-own-m').disabled = pl.ownW <= 0;
+  el('pl-own').hidden = !pl.own; if (document.activeElement !== el("pl-own-v")) el("pl-own-v").value = fmtP(pl.ownW); el('pl-own-m').disabled = pl.ownW <= 0;
   const { side, got, exact } = pl.set.size && pl.w >= bar ? solve() : { side: [], got: bar, exact: true };
   const fits = !pl.m || pl.m.fits(side);
   let msg, warn = true;
@@ -153,6 +153,10 @@ scrim.addEventListener('click', () => plSheet.classList.remove('open'));
 el('pl-sheet-list').onclick = e => { const b = e.target.closest('[data-pl]'); if (!b) return; const p = +b.dataset.pl; pl.set.has(p) ? pl.set.delete(p) : pl.set.add(p); paint(); };
 el('pl-own-m').onclick = () => { pl.ownW = Math.max(0, Math.round((pl.ownW - 2.5) * 10) / 10); paint(); };
 el('pl-own-p').onclick = () => { pl.ownW = Math.min(40, Math.round((pl.ownW + 2.5) * 10) / 10); paint(); };
+// own bar weight can be typed too: 0 to 40 kg, comma or dot
+el("pl-own-v").onfocus = () => el("pl-own-v").select();
+el("pl-own-v").onkeydown = e => { if (e.key === "Enter") el("pl-own-v").blur(); };
+el("pl-own-v").onchange = () => { const v = parseFloat(el("pl-own-v").value.replace(",", ".")); if (isFinite(v) && v >= 0) pl.ownW = Math.min(40, Math.round(v * 10) / 10); el("pl-own-v").value = fmtP(pl.ownW); paint(); };
 // Home → «Калькулятор дисків»
 document.querySelectorAll('.tool[data-tool="plates"]').forEach(b => b.onclick = openPlates);
 // repaint on language switch

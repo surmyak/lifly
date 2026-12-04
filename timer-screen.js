@@ -22,6 +22,7 @@ const CSS = `
 .tm-own { padding: 2px 16px; border-radius: 20px; }
 .tm-own[hidden] { display: none; }
 .tm-own output { min-width: 64px; }
+.tm-own input { width: 64px; }
 .tm-go { display: flex; gap: 12px; }
 .tm-go .btn { flex: 1; }
 .tm-reset { flex: none; width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255,255,255,.1); background: #1f1f21; color: var(--fg); display: grid; place-items: center; padding: 0; cursor: pointer; }
@@ -43,7 +44,7 @@ const HTML = `
     <div class="tm-read" role="timer" aria-live="off"><span class="tm-time" id="tm-time"></span><span class="tm-note" id="tm-note" role="status"></span></div>
     <section class="blk tm-blk">
       <div class="seg wide glass stats-seg tm-seg" role="radiogroup" id="tm-pre"></div>
-      <div class="plan glass tm-own" id="tm-own" hidden><div class="step-row"><span id="tm-own-l"></span><div class="stepper"><button type="button" id="tm-own-m" aria-label="−">${I.minus}</button><output id="tm-own-v"></output><button type="button" id="tm-own-p" aria-label="+">${I.plus}</button></div></div></div>
+      <div class="plan glass tm-own" id="tm-own" hidden><div class="step-row"><span id="tm-own-l"></span><div class="stepper"><button type="button" id="tm-own-m" aria-label="−">${I.minus}</button><input id="tm-own-v" inputmode="decimal" autocomplete="off"><button type="button" id="tm-own-p" aria-label="+">${I.plus}</button></div></div></div>
     </section>
     <div class="tm-go"><button type="button" class="tm-reset" id="tm-reset" hidden>${I.reset}</button><button type="button" class="btn primary" id="tm-main"></button></div>
   </div>`;
@@ -69,7 +70,7 @@ function paint(animate = false) {
   el('tm-own-l').textContent = t.ownL; el('tm-reset').setAttribute('aria-label', t.reset);
   el('tm-pre').innerHTML = PRESETS.map(s => `<button type="button" role="radio" data-s="${s}" aria-checked="${!tm.own && tm.dur === s}">${fmtT(s)}</button>`).join('')
     + `<button type="button" role="radio" data-s="own" aria-checked="${tm.own}">${t.own}</button>`;
-  el('tm-own').hidden = !tm.own; el('tm-own-v').textContent = fmtT(tm.ownDur);
+  el('tm-own').hidden = !tm.own; if (document.activeElement !== el("tm-own-v")) el("tm-own-v").value = fmtT(tm.ownDur);
   el('tm-own-m').disabled = tm.ownDur <= 15; el('tm-own-p').disabled = tm.ownDur >= 600;
   el('tm-main').textContent = { idle: t.start, run: t.pause, pause: t.resume, done: t.again }[tm.st];
   el('tm-reset').hidden = tm.st === 'idle';
@@ -121,6 +122,15 @@ el('tm-reset').onclick = () => toIdle();
 el('tm-pre').onclick = e => { const b = e.target.closest('[data-s]'); if (!b) return; if (b.dataset.s === 'own') tm.own = true; else { tm.own = false; tm.dur = +b.dataset.s; } toIdle(); };
 el('tm-own-m').onclick = () => { tm.ownDur = Math.max(15, tm.ownDur - 15); toIdle(); };
 el('tm-own-p').onclick = () => { tm.ownDur = Math.min(600, tm.ownDur + 15); toIdle(); };
+// own time can be typed too: «1:30», «1,30» or «1.30» is minutes and seconds; a bare number up to 10 is minutes, above that seconds
+el("tm-own-v").onfocus = () => el("tm-own-v").select();
+el("tm-own-v").onkeydown = e => { if (e.key === "Enter") el("tm-own-v").blur(); };
+el("tm-own-v").onchange = () => {
+  const s = el("tm-own-v").value.trim(), m = s.match(/^(\d{1,2})\s*[:.,]\s*(\d{1,2})$/), n = /^\d{1,3}$/.test(s) ? +s : NaN;
+  const v = m ? +m[1] * 60 + (m[2].length === 1 ? +m[2] * 10 : +m[2]) : n <= 10 ? n * 60 : n;
+  if (isFinite(v) && v > 0) tm.ownDur = Math.min(600, Math.max(15, Math.round(v / 5) * 5));
+  el("tm-own-v").value = fmtT(tm.ownDur); toIdle();
+};
 // Home → «Таймер відпочинку»
 document.querySelectorAll('.tool[data-tool="timer"]').forEach(b => b.onclick = openTimer);
 // repaint on language switch
