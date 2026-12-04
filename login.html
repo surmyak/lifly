@@ -59,6 +59,9 @@ html, body { overscroll-behavior: none; }
 /* Home greeting scrolls away with the page (owner, 2026-12-04); the soft top band fades in instead, as on the photo screens */
 .home-head { position: relative !important; top: auto !important; }
 .home-head::before { display: none !important; }
+/* Safari on iPhone paints a button without its own colour in system blue: every button takes the text colour around it */
+:where(button) { color: inherit; }
+.back { color: var(--fg); }
 button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
 
 .screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #030204; overflow: hidden; overflow: clip; transition: transform .38s cubic-bezier(.2,.8,.2,1), opacity .3s; }
