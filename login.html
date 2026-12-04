@@ -234,6 +234,9 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--fg); outlin
 
 .empty-state { gap: 8px; padding: 24px 20px 20px; }
 .empty-state .btn { margin-top: 12px; }
+/* Chrome on Android painted a lemon band across the lower part of a blurred card holding the lemon button (owner's
+   screenshot, empty day). These cards sit on the plain background, so the blur adds nothing: off for them */
+.empty-state, .today { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 .tools { display: grid; gap: 10px; }
 .tool { display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 14px; border-radius: 18px; cursor: pointer; text-align: left; }
 .tool > svg:first-child { width: 44px; height: 44px; padding: 10px; box-sizing: border-box; border-radius: 13px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1); color: var(--fg); flex: none; }
@@ -2950,19 +2953,29 @@ function paintCard() {
     ? `<div class="exc-media has-video" id="exc-media"><canvas class="bg" id="exc-bg" width="64" height="36" aria-hidden="true"></canvas><video id="exc-video" src="${l.video.src}" ${l.video.poster ? `poster="${l.video.poster}" ` : ''}style="object-position:${l.video.pos}" muted loop playsinline preload="auto"></video><div class="blur" aria-hidden="true"></div><button type="button" class="play" id="exc-play" aria-label="${X().play}">${PLAY}</button></div>`
     : `<a class="exc-media yt${l.yt ? ' has-yt' : ''}" href="${l.yt ? `https://www.youtube.com/watch?v=${l.yt}` : `https://www.youtube.com/results?search_query=${encodeURIComponent(l.en + ' exercise #shorts')}`}" target="_blank" rel="noopener" aria-label="${X().ytWatch}: ${l.en}"><img src="${l.yt ? `https://i.ytimg.com/vi/${l.yt}/hqdefault.jpg` : 'img/g1.jpg'}" alt=""><span class="play" aria-hidden="true">${PLAY}</span></a>`) + `
     <div class="exc-head"><h2 id="exc-name">${l[lang]}</h2><div class="meta"><span class="badge-pill">${DUMBBELL}<span>${EQN[l.eq][i]}</span></span><span class="badge-pill"><span>${gName(l.g)}</span></span></div></div>`;
-  if (pe) {
+  if (pe) h += planSec(l, pe);
+  h += cardRest(l, i, e, primary, secondary);
+  $('exc-page').innerHTML = h;
+  afterCardPaint(l, e);
+}
+// the plan block on its own: the steppers repaint only this, not the whole card (repainting the card reloaded the
+// video and the photo on every tap, so the screen flickered)
+function planSec(l, pe) {
     const p = parsePlan(pe[2]), timed = /\ss$/.test(pe[2]);
     const wOn = hasWeight(l, pe), w = weightOf(pe);
-    h += `<section class="blk"><div class="blk-head"><h2>${X().planT}</h2></div><div class="plan glass">
+    return `<section class="blk" id="exc-plan"><div class="blk-head"><h2>${X().planT}</h2></div><div class="plan glass">
         <div class="step-row"><span>${X().setsL}</span><div class="stepper"><button type="button" data-st="sets" data-d="-1" aria-label="−"${p.sets <= 1 ? ' disabled' : ''}>${MINUS}</button><output>${p.sets}</output><button type="button" data-st="sets" data-d="1" aria-label="+"${p.sets >= 10 ? ' disabled' : ''}>${PLUS}</button></div></div>
         <div class="step-row"><span>${timed ? X().secsL : X().repsL}</span><div class="stepper"><button type="button" data-st="reps" data-d="-1" aria-label="−"${p.reps <= (timed ? 5 : 1) ? ' disabled' : ''}>${MINUS}</button><output>${p.reps}</output><button type="button" data-st="reps" data-d="1" aria-label="+">${PLUS}</button></div></div>
         ${wOn ? `<div class="step-row"><span>${isExtra(l) ? X().weightExtraL : X().weightL}</span><div class="stepper"><button type="button" data-st="w" data-d="-1" aria-label="−"${w <= 0 ? ' disabled' : ''}>${MINUS}</button><input id="plan-w" inputmode="decimal" value="${w > 0 ? fmtNum(w) : ''}" placeholder="—" aria-label="${X().weightL}"><button type="button" data-st="w" data-d="1" aria-label="+">${PLUS}</button></div></div>` : ''}
       </div></section>`;
-  }
-  h += `<section class="exc-mus glass">${figSVG(l)}<p class="exc-legend"><span><i style="background:var(--accent)"></i>${primary}</span>${secondary ? `<span><i style="background:#a1a1a6"></i>${secondary}</span>` : ''}</p></section>
+}
+function cardRest(l, i, e, primary, secondary) {
+  let h = `<section class="exc-mus glass">${figSVG(l)}<p class="exc-legend"><span><i style="background:var(--accent)"></i>${primary}</span>${secondary ? `<span><i style="background:#a1a1a6"></i>${secondary}</span>` : ''}</p></section>
     <section class="blk"><div class="blk-head"><h2>${X().tech}</h2></div><ol class="steps glass">${l.steps[i].map(s => `<li><span>${s}</span></li>`).join('')}</ol><p class="tip"><svg class="tip-ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18H15M10 21.5H14"/><path d="M12 2.5C8.41 2.5 5.5 5.3 5.5 8.75C5.5 10.9 6.63 12.79 8.33 13.92C9.06 14.4 9.5 15.2 9.5 16.07V16H14.5V16.07C14.5 15.2 14.94 14.4 15.67 13.92C17.37 12.79 18.5 10.9 18.5 8.75C18.5 5.3 15.59 2.5 12 2.5Z"/></svg><span><b>${X().tipW}</b> ${l.tip[i]}</span></p></section>`;
   if (e) h += `<button type="button" class="text-btn exc-remove" id="exc-remove"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7L6.55 18.15C6.73 20.27 7.55 21.25 9.55 21.25H14.45C16.45 21.25 17.27 20.27 17.45 18.15L18.5 7M20 7H4M10 17V11M14 17V11M16 7V6C16 3.79086 14.2091 2 12 2C9.79086 2 8 3.79086 8 6V7"/></svg>${X().removeBtn}</button>`;
-  $('exc-page').innerHTML = h;
+  return h;
+}
+function afterCardPaint(l, e) {
   // picked YouTube clip: play it right in the card (privacy-enhanced embed); the link stays as a fallback
   const ytl = document.querySelector('a.exc-media.has-yt');
   if (ytl) ytl.onclick = ev => {
@@ -2993,28 +3006,36 @@ function paintCard() {
     b.textContent = !ids.length ? X().inDay : only ? X().addTo(curDay().name) : X().add(ids.length);
     b.classList.add('primary'); b.classList.remove('secondary');
   }
-  const planEntry = () => card.from === 'day' ? curDay().ex[card.idx] : card.draft;
-  $('exc-page').querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
-    const ex = planEntry(), timed = /\ss$/.test(ex[2]), p = parsePlan(ex[2]), d = +b.dataset.d;
-    if (b.dataset.st === 'w') { const st = wStep(libById(card.id)), w = weightOf(ex); setWeight(ex, Math.max(0, Math.round((d > 0 ? Math.floor(w / st + 1e-9) * st + st : Math.ceil(w / st - 1e-9) * st - st) * 10) / 10)); paintCard(); paintDay(); return; }
-    if (b.dataset.st === 'sets') p.sets = Math.min(10, Math.max(1, p.sets + d));
-    else p.reps = timed ? Math.min(300, Math.max(5, p.reps + d * 5)) : Math.min(50, Math.max(1, p.reps + d));
-    ex[2] = `${p.sets} × ${p.reps}${timed ? ' s' : ''}`;
-    paintCard(); paintDay();
-  });
-  const pw = $('plan-w');
-  if (pw) {
-    pw.onfocus = () => pw.select();
-    pw.onkeydown = ev => { if (ev.key === 'Enter') pw.blur(); };
-    pw.onchange = () => { const v = parseFloat(pw.value.replace(',', '.')); if (pw.value.trim() === '') setWeight(planEntry(), 0); else if (isFinite(v) && v >= 0) setWeight(planEntry(), Math.min(500, Math.round(v * 10) / 10)); paintCard(); paintDay(); };
-  }
+  bindPlan(l);
   if ($('exc-remove')) $('exc-remove').onclick = () => {
     const d = curDay(), k = card.idx, [gone] = d.ex.splice(k, 1);
     closeCard(); paintDay(); paintProg();
     dayToast(X().removed(lang === 'uk' ? gone[0] : gone[1]), () => d.ex.splice(k, 0, gone));
   };
 }
-const cardIds = () => [...new Set([...lib.sel, card.id])].filter(id => !inDay(id));
+const planEntry = () => card.from === 'day' ? curDay().ex[card.idx] : card.draft;
+// repaint only the plan block in place (the video, photo, figure and steps stay as they are)
+function repaintPlan() {
+  const l = libById(card.id), sec = $('exc-plan'), pe = planEntry(); if (!l || !sec || !pe) return paintCard();
+  sec.outerHTML = planSec(l, pe); bindPlan(l); paintDay();
+}
+function bindPlan(l) {
+  $('exc-page').querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
+    const ex = planEntry(), timed = /\ss$/.test(ex[2]), p = parsePlan(ex[2]), d = +b.dataset.d;
+    if (b.dataset.st === 'w') { const st = wStep(libById(card.id)), w = weightOf(ex); setWeight(ex, Math.max(0, Math.round((d > 0 ? Math.floor(w / st + 1e-9) * st + st : Math.ceil(w / st - 1e-9) * st - st) * 10) / 10)); repaintPlan(); return; }
+    if (b.dataset.st === 'sets') p.sets = Math.min(10, Math.max(1, p.sets + d));
+    else p.reps = timed ? Math.min(300, Math.max(5, p.reps + d * 5)) : Math.min(50, Math.max(1, p.reps + d));
+    ex[2] = `${p.sets} × ${p.reps}${timed ? ' s' : ''}`;
+    repaintPlan();
+  });
+  const pw = $('plan-w');
+  if (pw) {
+    pw.onfocus = () => pw.select();
+    pw.onkeydown = ev => { if (ev.key === 'Enter') pw.blur(); };
+    pw.onchange = () => { const v = parseFloat(pw.value.replace(',', '.')); if (pw.value.trim() === '') setWeight(planEntry(), 0); else if (isFinite(v) && v >= 0) setWeight(planEntry(), Math.min(500, Math.round(v * 10) / 10)); repaintPlan(); };
+  }
+}
+const cardIds =() => [...new Set([...lib.sel, card.id])].filter(id => !inDay(id));
 $('exc-add').onclick = () => { const pw = $('plan-w'); if (pw && document.activeElement === pw) pw.onchange(); addToDay(cardIds(), card.draft); };
 // weight is part of the plan: e[3] = '45 kg' (empty = not set). Every exercise can carry weight except bands
 // (a plate on a dip belt, a vest for push-ups, a plate on the back in a plank); for bodyweight and bar it is extra weight.
