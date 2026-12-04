@@ -2065,6 +2065,7 @@ const ORDER = ['welcome', 'auth', 'name', 'gender', 'body', 'home', 'stats', 'us
 function show(id) {
   const prevScreen = curScreen;
   curScreen = id;
+  setTimeout(() => window.backSync?.(), 40); // keep system back in step (see systemBack)
   // Android paints its status and navigation bars with theme-color: match the screen so no grey frame shows around it
   // (Progress and Programs open with the frosted header panel, which is lighter than the page top)
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', id === 'welcome' ? '#1C1C1E' : id === 'stats' || id === 'progs' ? '#343436' : '#28282B');
@@ -3665,6 +3666,48 @@ function fitOneLine(el, names) {
   el.textContent = `${names[0]} · +${names.length - 1}`;
 }
 window.addEventListener('resize', () => { const el = $('day-mus'); if (el.dataset.names) fitOneLine(el, JSON.parse(el.dataset.names)); });
+
+// System back (swipe back on iPhone, the back button or gesture on Android, the browser's ← button) steps back
+// inside the app, like the on-screen back button: closes the top sheet or layer, then goes to the previous screen;
+// on a tab it returns to Home. Only on Home (or the welcome screen) with nothing open does back leave the app.
+// How: while there is somewhere to go back to, one extra history entry is kept; system back takes it and the app
+// does its own step back instead of leaving.
+(function systemBack() {
+  const seen = el => el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
+  const tap = el => () => el.click();
+  function backStep() {
+    if ($('scrim').classList.contains('open')) return tap($('scrim'));
+    if ($('crop').classList.contains('open')) return tap($('crop-cancel'));
+    if ($('pv').classList.contains('open')) { const b = $('pv').querySelector('.back'); if (b) return tap(b); }
+    if ($('exc').classList.contains('open')) { const b = $('exc').querySelector('.back'); if (seen(b)) return tap(b); }
+    if ($('lib').classList.contains('open')) { const b = $('lib').querySelector('.back'); if (seen(b)) return tap(b); }
+    const scr = $('s-' + curScreen);
+    // the screen's own back button, not one inside a closed layer that lives in the screen (photo viewer, sheets)
+    const b = scr && [...scr.querySelectorAll('.back')].find(x => seen(x) && !x.closest('.pv, .lib, .exc, .sheet, .crop'));
+    if (b) return tap(b);
+    const asTab = curScreen === 'prog' && $('s-prog').classList.contains('as-tab');
+    if (['stats', 'user', 'progs'].includes(curScreen) || asTab) { const h = document.querySelector('.tab[data-tab="home"]'); if (h) return tap(h); }
+    return null;
+  }
+  let guarded = history.state?.lifly === 'guard', skip = false;
+  function sync() {
+    const need = !!backStep();
+    if (need && !guarded) { history.pushState({ lifly: 'guard' }, ''); guarded = true; }
+    else if (!need && guarded) { guarded = false; skip = true; history.back(); } // back at the root: drop the spare entry
+  }
+  window.addEventListener('popstate', () => {
+    if (skip) { skip = false; return; }
+    guarded = false;
+    const step = backStep(); if (step) step();
+    setTimeout(sync, 60);
+  });
+  // anything that opens or closes a layer starts with a tap; some sheets open after a short delay
+  const later = () => { setTimeout(sync, 40); setTimeout(sync, 450); };
+  document.addEventListener('click', later, true);
+  document.addEventListener('keyup', e => { if (e.key === 'Enter') later(); }, true);
+  window.backSync = sync;
+  setTimeout(sync, 1500);
+})();
 </script>
 <!-- plate calculator: its own screen, styles and hooks -->
 <script type="module" src="plates-screen.js?v=h31"></script>
