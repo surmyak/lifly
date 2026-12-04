@@ -10,6 +10,8 @@
 <meta name="theme-color" content="#1C1C1E">
 <title>Lifly — вхід</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<script>/* signed in before: keep the welcome screen from flashing while the account loads (cloud.js lifts this) */ if (localStorage.getItem('lifly-signed') === '1') { document.documentElement.classList.add('booting'); setTimeout(() => document.documentElement.classList.remove('booting'), 6000); }</script>
+<style>html.booting .stage { visibility: hidden; }</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&display=swap">
 <style>
 /* Sign-in prototype, "dark welcome" direction from real apps (Polestar, Spotify, Raycast, Cursor):
@@ -2045,24 +2047,26 @@ email.addEventListener('input', clearError);
 pass.addEventListener('input', clearError);
 $('eye').onclick = () => { const s = pass.type === 'password'; pass.type = s ? 'text' : 'password'; $('eye').setAttribute('aria-label', s ? L().hide : L().show); };
 
-// Prototype: email and password are not required
-$('form').addEventListener('submit', e => {
+// sign-in and sign-up go to Firebase (cloud.js); without it (opened as a file) the prototype just walks on
+function authError(msg) { hint.textContent = msg; hint.classList.add('bad'); $('f-pass').classList.add('bad'); }
+$('form').addEventListener('submit', async e => {
   e.preventDefault();
   if (busy) return;
   busy = true; render();
-  setTimeout(() => {
-    busy = false; render();
-    if (mode === 'in' && pass.value === 'wrong123') { hint.textContent = L().badPass; hint.classList.add('bad'); $('f-pass').classList.add('bad'); return; }
-    if (mode === 'up') { show('name'); return; }
-    home.hasProgram = true; paintHome(); show('home');
-  }, 700);
+  if (!window.cloud) { await new Promise(r => setTimeout(r, 700)); busy = false; render(); if (mode === 'up') show('name'); else { home.hasProgram = true; paintHome(); show('home'); } return; }
+  const err = await window.cloud.auth(mode, email.value.trim(), pass.value);
+  busy = false; render();
+  if (err) { authError(err); return; }
+  pass.value = '';
+  if (mode === 'up' || !nameIn.value.trim()) { show('name'); return; }
+  paintHome(); show('home');
 });
 
 const sheet = $('sheet'), scrim = $('scrim'), rEmail = $('reset-email');
 $('forgot').onclick = () => { rEmail.value = email.value; $('reset-form').hidden = false; $('reset-done').hidden = true; sheet.classList.add('open'); scrim.classList.add('open'); };
 const closeSheet = () => { [sheet, langSheet, $('photo-sheet'), $('phsrc-sheet'), $('pick-sheet'), $('ex-sheet'), $('prog-sheet'), $('rec-sheet'), $('opt-sheet'), $('ph-sheet'), $('menu-sheet'), $('confirm-sheet')].forEach(x => x.classList.remove('open')); scrim.classList.remove('open'); };
 scrim.onclick = closeSheet; $('done').onclick = closeSheet;
-$('send').onclick = () => { $('sent-text').textContent = L().sent(rEmail.value.trim()); $('reset-form').hidden = true; $('reset-done').hidden = false; };
+$('send').onclick = async () => { if (window.cloud) { const err = await window.cloud.reset(rEmail.value.trim()); if (err) { toast(err); return; } } $('sent-text').textContent = L().sent(rEmail.value.trim()); $('reset-form').hidden = true; $('reset-done').hidden = false; };
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
 // photo & name
@@ -3198,7 +3202,7 @@ function paintStats() {
 // sample records for the prototype: added by hand, one of them for an exercise that is no longer in any program
 let recordsSeeded = false;
 function seedRecords() {
-  if (recordsSeeded) return; recordsSeeded = true;
+  if (recordsSeeded || window.cloud?.user()) return; recordsSeeded = true;
   const day = 86400000, now = Date.now();
   [['bench', 90, 1, 9], ['squat', 120, 5, 23], ['pullup', 20, 6, 41], ['deadlift', 160, 2, 420]].forEach(([id, w, reps, ago]) => {
     if (libById(id)) RECORDS[id] = { w, reps, timed: false, at: now - ago * day, manual: true };
@@ -3430,9 +3434,45 @@ $('u-lang').onclick = openLang;
 document.querySelectorAll('.lang-opt[data-lang]').forEach(b => b.addEventListener('click', () => setTimeout(() => { if (curScreen === 'user') paintUser(); }, 0)));
 $('u-units').onclick = () => openOptions(UPL().uUnits, [['kg', UPL().unitKg], ['lb', UPL().unitLb]], body.unit, v => { body.unit = v; paintBody(); });
 // data: a JSON backup (progress photos stay out)
+// the whole account state as plain JSON: the same object goes to the cloud and into the backup file
+function appState() {
+  syncProgs();
+  const done = new Set(home.done); if (home.todayCount > 0) done.add(key(new Date()));
+  const ph = $('photo-preview');
+  return { app: 'training-log', version: 1, at: new Date().toISOString(), name: nameIn.value.trim(), gender, body: { ...body }, lang,
+    photo: photoSet && (ph.src || '').startsWith('data:') ? smallPhoto(ph) : null,
+    programs: progs.map(p => ({ ...p, eq: [...(p.eq || [])] })), activeId, progSeq, done: [...done], extra: [...home.extra], records: RECORDS };
+}
+// profile photo for the cloud: 240px JPEG, a few KB (Cloud Storage needs a paid plan)
+function smallPhoto(img) {
+  if (img._small && img._small.from === img.src) return img._small.url;
+  if (img.naturalWidth && img.naturalWidth <= 240) return img.src;
+  const c = document.createElement('canvas'); c.width = c.height = 240;
+  try { c.getContext('2d').drawImage(img, 0, 0, 240, 240); } catch { return null; }
+  const url = c.toDataURL('image/jpeg', 0.82); img._small = { from: img.src, url }; return url;
+}
+function applyState(d) {
+  d = d || {};
+  nameIn.value = d.name || '';
+  gender = d.gender || null;
+  document.querySelectorAll('.choice').forEach(x => x.setAttribute('aria-checked', x.dataset.gender === gender));
+  document.querySelector('.choices').classList.toggle('picked', !!gender); $('gender-next').disabled = !gender;
+  Object.assign(body, { unit: 'kg', height: null, weightKg: null, birth: null }, d.body || {});
+  if (d.lang) lang = d.lang;
+  const ph = $('photo-preview');
+  if (d.photo) { ph.src = d.photo; ph.hidden = false; photoSet = true; src = d.photo; } else { ph.hidden = true; ph.removeAttribute('src'); photoSet = false; src = null; }
+  progs = (d.programs || []).map(p => ({ ...p, eq: new Set(p.eq || []) }));
+  activeId = d.activeId ?? null;
+  progSeq = Math.max(d.progSeq || 0, 0, ...progs.map(p => +p.id || 0));
+  prog = progs.find(p => p.id === activeId) || progs[0] || blankProg();
+  home.hasProgram = false; home.todayCount = 0; home.todayDays = [];
+  home.done = new Set(d.done || []); home.extra = new Set(d.extra || []);
+  Object.keys(RECORDS).forEach(k => delete RECORDS[k]); Object.assign(RECORDS, d.records || {});
+  render(); paintAvatar(); paintBody(); paintHome();
+}
+window.appState = appState; window.applyState = applyState;
 $('u-export').onclick = () => {
-  const data = { app: 'training-log', version: 1, at: new Date().toISOString(), name: nameIn.value.trim(), gender, body, lang,
-    programs: progs.map(p => ({ ...p, eq: [...(p.eq || [])] })), activeId, records: RECORDS };
+  const data = appState();
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
   a.download = `lifly-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   toast(UPL().exported);
@@ -3440,12 +3480,18 @@ $('u-export').onclick = () => {
 $('u-import').onclick = () => $('u-import-file').click();
 $('u-import-file').onchange = () => {
   const f = $('u-import-file').files[0]; $('u-import-file').value = ''; if (!f) return;
-  confirmSheet(UPL().importQ, UPL().importText, UPL().importOk, () => toast(UPL().imported));
+  confirmSheet(UPL().importQ, UPL().importText, UPL().importOk, async () => {
+    try { const d = JSON.parse(await f.text()); if (d.app !== 'training-log' || !Array.isArray(d.programs)) throw 0;
+      applyState(d); paintUser(); window.cloud?.saveNow(); toast(UPL().imported);
+    } catch { toast(lang === 'uk' ? 'Цей файл не схожий на бекап Lifly' : 'This file does not look like a Lifly backup'); }
+  });
 };
 // account
 $('u-pass').onclick = () => { rEmail.value = email.value; $('reset-form').hidden = false; $('reset-done').hidden = true; sheet.classList.add('open'); scrim.classList.add('open'); };
-$('u-logout').onclick = () => confirmSheet(UPL().logoutQ, UPL().logoutText, UPL().logoutOk, () => { document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === 'home')); mode = 'in'; render(); show('welcome'); });
-$('u-delete').onclick = () => confirmSheet(UPL().deleteQ, UPL().deleteText, UPL().deleteOk, () => { protoReset(); });
+$('u-logout').onclick = () => confirmSheet(UPL().logoutQ, UPL().logoutText, UPL().logoutOk, async () => { if (window.cloud?.user()) { await window.cloud.signOut(); location.reload(); return; } document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === 'home')); mode = 'in'; render(); show('welcome'); });
+$('u-delete').onclick = () => confirmSheet(UPL().deleteQ, UPL().deleteText, UPL().deleteOk, async () => {
+  if (window.cloud?.user()) { const err = await window.cloud.deleteAccount(); if (err) { toast(err); return; } location.reload(); return; }
+  protoReset(); });
 
 function protoReset() {
   mode = 'in'; busy = false; photoSet = false; src = null; gender = null;
@@ -3536,3 +3582,5 @@ window.addEventListener('resize', () => { const el = $('day-mus'); if (el.datase
 </script>
 <!-- calorie reference: its own two screens (list and food card) -->
 <script type="module" src="food-screen.js?v=h5"></script>
+<!-- accounts and data: Firebase (sign-in by e-mail, one Firestore record per account) -->
+<script type="module" src="cloud.js?v=1"></script>
