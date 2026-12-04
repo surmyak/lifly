@@ -1385,8 +1385,8 @@ input, textarea { caret-color: var(--accent); }
 @media (max-width: 500px) { #s-day .day-page { padding-top: calc(70px + var(--sat)); } }
 #s-day .top-nav { position: absolute; top: 0; left: 0; right: 0; z-index: 6; }
 /* red round delete button (Day screen: delete is its only action) */
-/* every delete control is the same red; the id rules for Day / Program back buttons would otherwise paint it grey glass */
-.back.del, .exc .back.del, .pv .back.del, #s-day .back.del, #s-prog .back.del { background: rgba(255,69,58,.14); border-color: rgba(255,69,58,.24); color: var(--danger); -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
+/* round bin buttons look exactly like the Back button next to them (same surface in every context); only the icon is the delete red */
+.back.del, .exc .back.del, .pv .back.del, #s-day .back.del, #s-prog .back.del { color: var(--danger); }
 .back.del svg { margin-left: 0; }
 .back.back-pill { width: auto; max-width: 220px; padding: 0 16px 0 10px; gap: 4px; display: inline-flex; align-items: center; border-radius: 999px; color: var(--fg); }
 .back-pill svg { width: 20px; height: 20px; flex: none; }
