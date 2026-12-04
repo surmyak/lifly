@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/app-icon-180.png">
 <link rel="icon" type="image/png" href="img/app-icon-192.png">
-<meta name="theme-color" content="#1F1F22">
+<meta name="theme-color" content="#1C1C1E">
 <title>Lifly — вхід</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@500;600;700&display=swap">
@@ -38,7 +38,8 @@ body { background: var(--page); color: var(--fg); font-family: var(--sys); margi
   margin: calc((var(--fit, 1) - 1) * 422px) calc((var(--fit, 1) - 1) * 195px); /* shrink the layout box to the scaled size */ background: var(--bg); border-radius: 50px; overflow: hidden; overflow: clip; box-shadow: 0 0 0 9px #161618, 0 0 0 10px #2a2a2d, 0 40px 90px rgba(0,0,0,.7); }
 @media (max-width: 500px) {
   /* dvh, not %: in iPhone Safari 100% can be taller than what is visible, so the tab bar slid off the bottom */
-  html, body { height: 100dvh; overflow: hidden; }
+  /* grey, not near-black: whatever shows past the app edge (system bars, a taller viewport) matches the screens */
+  html, body { height: 100dvh; overflow: hidden; background: #1c1c1e; }
   .stage { padding: 0; place-items: stretch; height: 100dvh; min-height: 0; grid-template-rows: 1fr; }
   .app { width: 100%; height: 100%; transform: none; margin: 0; border-radius: 0; box-shadow: none; }
 }
@@ -625,7 +626,7 @@ button.chip:active { background: rgba(255,255,255,.12); }
 #s-day, #s-prog { background: linear-gradient(180deg, #28282b 0%, #202023 40%, #19191b 72%, #121213 100%); }
 #s-welcome { background: #1c1c1e; }
 #s-welcome .hero-photo img { object-position: 50% 18%; filter: brightness(.95) saturate(1.02) contrast(1.03); }
-#s-welcome .hero-photo::after { background: linear-gradient(180deg, rgba(28,28,30,.35) 0%, rgba(28,28,30,0) 14%, rgba(28,28,30,0) 44%, rgba(28,28,30,.72) 62%, #1c1c1e 80%); }
+#s-welcome .hero-photo::after { background: linear-gradient(180deg, #1c1c1e 0%, rgba(28,28,30,.5) 7%, rgba(28,28,30,0) 18%, rgba(28,28,30,0) 44%, rgba(28,28,30,.72) 62%, #1c1c1e 80%); }
 .day-hero::after { background: linear-gradient(180deg, rgba(30,30,33,.35) 0%, rgba(30,30,33,0) 24%, rgba(30,30,33,.1) 50%, rgba(40,40,44,.7) 100%); }
 /* onboarding collage: colour photos, still faint */
 .ob-collage { opacity: .09; }
@@ -2012,6 +2013,8 @@ const ORDER = ['welcome', 'auth', 'name', 'gender', 'body', 'home', 'stats', 'us
 function show(id) {
   const prevScreen = curScreen;
   curScreen = id;
+  // Android paints its status and navigation bars with theme-color: match the screen so no grey frame shows around it
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', id === 'welcome' ? '#1C1C1E' : '#28282B');
   if (id === 'home' && $('s-prog')) { $('s-prog').classList.remove('as-tab'); document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === 'home')); }
   const k = ORDER.indexOf(id);
   // deeper screens always sit above shallower ones, whatever their order in the markup
