@@ -943,7 +943,7 @@ input[type="search"] { -webkit-appearance: none; appearance: none; }
 
 /* program cards: no chevron; swipe left to reveal delete */
 .swipe { position: relative; border-radius: 22px; overflow: hidden; }
-.swipe .prog-row { position: relative; z-index: 1; transition: transform .25s cubic-bezier(.2,.8,.2,1); touch-action: pan-y; }
+.swipe .prog-row, .swipe .sw-row { position: relative; z-index: 1; transition: transform .25s cubic-bezier(.2,.8,.2,1); touch-action: pan-y; }
 .swipe-del { position: absolute; top: 0; right: 0; bottom: 0; width: 96px; z-index: 0; border: 0; background: var(--danger); color: #fff; display: grid; place-content: center; justify-items: center; gap: 4px; font: 600 13px var(--sys); cursor: pointer; border-radius: 0 22px 22px 0; }
 .swipe-del svg { width: 20px; height: 20px; }
 .prog-row .meta { right: 16px; }
@@ -1389,7 +1389,9 @@ input, textarea { caret-color: var(--accent); }
    the wrapper clips with clip-path so the sliding card's photo corners stay rounded on the left too */
 .swipe { clip-path: inset(0 round 22px); isolation: isolate; }
 .swipe-del { width: 140px; padding-left: 44px; border-radius: 22px; }
-.swipe .prog-row { border-radius: 22px; }
+.swipe .prog-row, .swipe .sw-row { border-radius: 22px; }
+/* day rows are see-through glass: in a swipe wrapper they get the same look, but solid, so the red layer stays hidden behind */
+.swipe .sw-row:not(.prog-row) { background: linear-gradient(180deg, #2f2f32, #28282b); -webkit-backdrop-filter: none; backdrop-filter: none; }
 </style>
 
 <div class="stage">
@@ -2555,8 +2557,11 @@ function paintProg() {
   $('prog-meta').innerHTML = (!ready ? `<span class="badge-pill"><span>${L().draft}</span></span>` : active ? `<span class="badge-pill on">${CHECK}<span>${L().active}</span></span>` : `<button type="button" class="badge-pill make-active" id="make-active">${MAKE_ACTIVE_ICON}<span>${L().makeActive}</span></button>`) + `<span class="badge-pill">${prog.place === 'gym' ? DUMBBELL : HOUSE}<span>${prog.place === 'gym' ? L().gym : L().homePlace}${eqTxt}</span></span>`;
   const n = prog.days.length;
   $('days-note').textContent = n > 1 ? L().daysOrder : '';
-  $('day-list').innerHTML = prog.days.map((d, i) => `<button type="button" class="day-row glass" data-day="${i}"><i class="day-num">${i + 1}</i><span><b></b><small>${d.ex.length ? L().exN(d.ex.length) : L().noEx}</small></span>${CHEV.r.replace('<svg', '<svg class="chev"')}</button>`).join('');
-  $('day-list').querySelectorAll('[data-day]').forEach(b => { b.querySelector('b').textContent = prog.days[+b.dataset.day].name; b.onclick = () => openDay(+b.dataset.day); });
+  // swipe a day left to reveal «Видалити», like the program cards
+  $('day-list').innerHTML = prog.days.map((d, i) => `<div class="swipe"><button type="button" class="swipe-del" data-del-day="${i}">${TRASH}<span>${L().delete}</span></button><button type="button" class="day-row glass sw-row" data-day="${i}"><i class="day-num">${i + 1}</i><span><b></b><small>${d.ex.length ? L().exN(d.ex.length) : L().noEx}</small></span>${CHEV.r.replace('<svg', '<svg class="chev"')}</button></div>`).join('');
+  $('day-list').querySelectorAll('[data-day]').forEach(b => { b.querySelector('b').textContent = prog.days[+b.dataset.day].name; b.onclick = () => { if (b.dataset.swiped) { delete b.dataset.swiped; return; } if (closeSwipes()) return; openDay(+b.dataset.day); }; });
+  $('day-list').querySelectorAll('[data-del-day]').forEach(b => b.onclick = () => { const i = +b.dataset.delDay; confirmSheet(L().delDayQ(prog.days[i].name), L().delDayText, L().delete, () => { deleteDayAt(i); paintProg(); toast(L().dayDeleted); }); });
+  $('day-list').querySelectorAll('.swipe').forEach(enableSwipe);
   $('days-empty').hidden = n > 0; $('add-day-more').hidden = n === 0;
 }
 function fitTitle(inp = $('day-name')) {
@@ -2654,8 +2659,13 @@ $('prog-more').onclick = () => openMenu(prog.name, [
       if (from === 'list') { paintProgs(); show('progs'); } else { home.hasProgram = false; paintHome(); show('home'); } toast(L().progDeleted); }) },
 ]);
 // the day has only one action (delete), so the button opens the confirm sheet directly
+// removing a day keeps the queue on the same next day (or the one after it, if the next day itself goes)
+function deleteDayAt(i) {
+  prog.days.splice(i, 1); if ((prog.next || 0) > i) prog.next--; prog.next = prog.days.length ? (prog.next || 0) % prog.days.length : 0; prog.cur = 0;
+  syncProgs?.();
+}
 $('day-more').onclick = () => confirmSheet(L().delDayQ(curDay().name), L().delDayText, L().delete, () => {
-      prog.days.splice(prog.cur, 1); if ((prog.next || 0) > prog.cur) prog.next--; if (prog.days.length) prog.next = (prog.next || 0) % prog.days.length; prog.cur = 0;
+      deleteDayAt(prog.cur);
       paintProg(); if (dayFrom === 'home') { paintHome(); show('home'); } else show('prog'); toast(L().dayDeleted); });
 $('create-prog').onclick = () => {
   if (home.emptyMode === 'choose') return setTab('prog');
@@ -2726,7 +2736,7 @@ function paintProgs() {
     const place = p.place === 'gym' ? L().gym : L().homePlace;
     const pill = !isReady(p) ? `<span class="badge-pill">${L().draft}</span>` : p.id === activeId ? `<span class="badge-pill on">${CHECK}<span>${L().active}</span></span>` : '';
     ensureProgCover(p); p.days.forEach(ensureDayCover); const photo = p.photo;
-    return `<div class="swipe" data-swipe="${p.id}"><button type="button" class="swipe-del" data-del="${p.id}">${TRASH}<span>${L().delete}</span></button><button type="button" class="day-row glass prog-row" data-prog="${p.id}"><img class="prog-bg" src="${photo}" alt="" aria-hidden="true"><span><b></b><small>${place} · ${L().daysN(p.days.length)} · ${L().exN(exCount(p))}</small></span><span class="meta">${pill}</span></button></div>`;
+    return `<div class="swipe" data-swipe="${p.id}"><button type="button" class="swipe-del" data-del="${p.id}">${TRASH}<span>${L().delete}</span></button><button type="button" class="day-row glass prog-row sw-row" data-prog="${p.id}"><img class="prog-bg" src="${photo}" alt="" aria-hidden="true"><span><b></b><small>${place} · ${L().daysN(p.days.length)} · ${L().exN(exCount(p))}</small></span><span class="meta">${pill}</span></button></div>`;
   }).join('');
   $('progs-list').querySelectorAll('[data-prog]').forEach(b => { const p = progs.find(x => x.id === +b.dataset.prog); b.querySelector('b').textContent = p.name; b.onclick = () => { if (b.dataset.swiped) { delete b.dataset.swiped; return; } if (closeSwipes()) return; prog = p; progFrom = 'list'; paintProg(); show('prog'); }; });
   $('progs-list').querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const p = progs.find(x => x.id === +b.dataset.del); confirmSheet(L().delProgQ(p.name), L().delProgText, L().delete, () => deleteProgram(p)); });
@@ -2742,9 +2752,9 @@ function deleteProgram(p) {
 }
 // swipe a program card left to reveal «Видалити»; another tap or swipe back closes it
 const SWIPE_W = 96;
-function closeSwipes(except) { let any = false; document.querySelectorAll('.swipe.open').forEach(w => { if (w !== except) { w.classList.remove('open'); w.querySelector('.prog-row').style.transform = ''; setTimeout(() => w.classList.remove('sliding'), 260); any = true; } }); return any; }
+function closeSwipes(except) { let any = false; document.querySelectorAll('.swipe.open').forEach(w => { if (w !== except) { w.classList.remove('open'); w.querySelector('.sw-row').style.transform = ''; setTimeout(() => w.classList.remove('sliding'), 260); any = true; } }); return any; }
 function enableSwipe(wrap) {
-  const row = wrap.querySelector('.prog-row'); let x0 = 0, y0 = 0, dx = 0, base = 0, active = false, horiz = null;
+  const row = wrap.querySelector('.sw-row'); let x0 = 0, y0 = 0, dx = 0, base = 0, active = false, horiz = null;
   row.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; dx = 0; base = wrap.classList.contains('open') ? -SWIPE_W : 0; active = true; horiz = null; row.style.transition = 'none'; });
   row.addEventListener('pointermove', e => {
     if (!active) return; const mx = e.clientX - x0, my = e.clientY - y0;
